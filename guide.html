@@ -821,71 +821,87 @@
       -webkit-user-drag: none;
     }
 
-    /* Barre flottante unique en haut à droite (ne masque plus E1 / P2 / P3 en bas) */
+    /* Barre d'outils placée SOUS le plan (ne masque jamais le tracé ni les entrées) */
     .map-toolbar {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 6px 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    .map-toolbar-group {
       display: flex;
       align-items: center;
       gap: 4px;
-      background: rgba(11, 13, 16, 0.84);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .map-tool-btn {
-      height: 30px;
-      min-width: 30px;
-      padding: 0 8px;
-      border-radius: 7px;
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      font-size: 0.75rem;
+      height: 34px;
+      min-width: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.76rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
     }
 
     .map-tool-btn:hover, .map-tool-btn:active {
-      background: rgba(255, 255, 255, 0.14);
+      background: #2E3545;
+      border-color: var(--border-strong);
+    }
+
+    .map-tool-btn.primary {
+      background: var(--accent-soft);
+      border-color: rgba(166, 28, 36, 0.4);
+      color: var(--text);
+      padding: 0 12px;
+    }
+
+    .map-tool-btn.primary:hover, .map-tool-btn.primary:active {
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
     .map-tool-sep {
       width: 1px;
       height: 16px;
-      background: rgba(255, 255, 255, 0.18);
+      background: var(--border);
     }
 
-    /* Pastilles calibrées sur la carte */
+    /* Pastilles calibrées et discrètes sur la carte (masquées en mode "Plan seul") */
     .map-pin {
       position: absolute;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: 2px solid #ffffff;
       transform: translate(-50%, -50%);
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       color: #ffffff;
       cursor: pointer;
       z-index: 10;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-      transition: transform 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     @media (max-width: 500px) {
-      .map-pin { width: 22px; height: 22px; font-size: 0.58rem; border-width: 1.5px; }
+      .map-pin { width: 19px; height: 19px; font-size: 0.54rem; border-width: 1.5px; }
     }
 
     .map-pin:hover, .map-pin.selected {
@@ -1494,18 +1510,92 @@
       flex-shrink: 0;
     }
 
+    /* Visionneuse plein écran sombre (style galerie photo native, sans bande blanche) */
+    .modal-backdrop.modal-lightbox {
+      background: #07090C;
+      backdrop-filter: none;
+      padding: 0;
+    }
+
+    .modal-backdrop.modal-lightbox .modal-sheet {
+      width: 100%;
+      max-width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      border: none;
+      background: #07090C;
+      box-shadow: none;
+    }
+
+    @media (min-width: 820px) {
+      .modal-backdrop.modal-lightbox {
+        background: rgba(0, 0, 0, 0.88);
+        backdrop-filter: blur(8px);
+        padding: 20px;
+      }
+      .modal-backdrop.modal-lightbox .modal-sheet {
+        max-width: 1120px;
+        height: 90vh;
+        max-height: 90vh;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-strong);
+      }
+    }
+
     .modal-body-map {
-      background: #ffffff;
+      background: #07090C;
       overflow: auto;
       flex: 1;
-      min-height: 62vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+
+    .modal-body-map.is-zoomed {
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 0;
     }
 
     .modal-body-map img {
       width: 100%;
+      max-width: 100%;
+      max-height: 100%;
       height: auto;
-      transition: width 0.2s ease;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+      transition: width 0.16s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .modal-body-map.is-zoomed img {
+      max-width: none;
+      max-height: none;
+      border-radius: 0;
+    }
+
+    .modal-zoom-pct {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-2);
+      min-width: 40px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-map-hint {
+      padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+      background: #0B0D10;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.73rem;
+      color: var(--text-3);
     }
 
     .video-ratio {
@@ -2118,10 +2208,10 @@
         <button type="button" class="icon-btn" onclick="shareGuide()" aria-label="Partager ce guide" title="Partager le guide">
           <i class="fa-solid fa-arrow-up-from-bracket"></i>
         </button>
-        <a href="https://www.instagram.com/usvern.cyclisme" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
+        <a href="https://www.instagram.com/usvern.cyclisme/" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram" onclick="return openNativeApp(event, this.href, 'instagram')">
           <i class="fa-brands fa-instagram"></i>
         </a>
-        <a href="https://www.facebook.com/usverncyclisme35" target="_blank" rel="noopener" class="icon-btn" aria-label="Facebook">
+        <a href="https://www.facebook.com/usverncyclisme35" target="_blank" rel="noopener" class="icon-btn" aria-label="Facebook" onclick="return openNativeApp(event, this.href, 'facebook')">
           <i class="fa-brands fa-facebook-f"></i>
         </a>
         <a href="championnat-bzh.html" class="icon-btn" aria-label="Page principale" title="Site de l'événement">
@@ -2338,9 +2428,9 @@
         <button type="button" class="seg-btn" id="btnMapCoureurs" onclick="switchMapSource('photo/plan-acces-coureurs.jpg', 'photo/plan-coureurs.jpg', 'Plan Parkings Coureurs', false, this)">Parkings Coureurs</button>
       </div>
 
-      <!-- FILTRES DU PLAN CIRCUIT (MASQUÉS SUR LES PLANS PARKINGS) -->
+      <!-- FILTRES DU PLAN CIRCUIT (PLAN SEUL PAR DÉFAUT = ZÉRO SURCHARGE SUR TÉLÉPHONE) -->
       <div class="pills-row" id="mapFilterBar">
-        <button type="button" class="pill active" onclick="focusCategory('all', this)">Tout voir</button>
+        <button type="button" class="pill active" onclick="focusCategory('none', this)">Plan seul</button>
         <button type="button" class="pill" onclick="focusCategory('food', this)">Buvettes &amp; Repas</button>
         <button type="button" class="pill" onclick="focusCategory('wc', this)">Toilettes</button>
         <button type="button" class="pill" onclick="focusCategory('gate', this)">6 Entrées</button>
@@ -2348,15 +2438,6 @@
       </div>
 
       <div class="map-box" id="mapViewport">
-        <!-- BARRE D'OUTILS UNIQUE EN HAUT À DROITE -->
-        <div class="map-toolbar">
-          <button type="button" class="map-tool-btn" onclick="zoomMap(-0.4)" aria-label="Dézoomer"><i class="fa-solid fa-minus"></i></button>
-          <button type="button" class="map-tool-btn" onclick="zoomMap(0.4)" aria-label="Zoomer"><i class="fa-solid fa-plus"></i></button>
-          <button type="button" class="map-tool-btn" onclick="resetZoom()" aria-label="Réinitialiser le zoom"><i class="fa-solid fa-rotate-left"></i></button>
-          <span class="map-tool-sep"></span>
-          <button type="button" class="map-tool-btn" onclick="openMapModal()"><i class="fa-solid fa-expand"></i> Agrandir</button>
-        </div>
-
         <div class="map-stage" id="mapZoomLayer">
           <img src="photo/plan-circuit-2-7km.jpg" alt="Plan officiel du circuit 2,7 km" id="circuitMapImg" onerror="this.onerror=null;this.src='photo/plan.png';">
 
@@ -2368,25 +2449,19 @@
             <i class="fa-solid fa-restroom"></i>
           </button>
 
-          <!-- BUVETTE DU HAUT (PRESSION) & BUVETTE DU BAS (BOISSONS + REPAS) -->
+          <!-- 2 BUVETTES BIEN SÉPARÉES (HAUT : PRESSION / BAS : BOISSONS + REPAS & FOOD-TRUCKS) -->
           <button type="button" class="map-pin pin-food" data-cat="food" data-pin="buvette_haut" style="top: 38.00%; left: 49.80%;" onclick="selectPin('buvette_haut', this)" aria-label="Buvette du haut">
             <i class="fa-solid fa-beer-mug-empty"></i>
           </button>
-          <button type="button" class="map-pin pin-food" data-cat="food" data-pin="buvette_bas" style="top: 61.00%; left: 35.40%;" onclick="selectPin('buvette_bas', this)" aria-label="Buvette du bas">
-            <i class="fa-solid fa-beer-mug-empty"></i>
-          </button>
-          <button type="button" class="map-pin pin-food" data-cat="food" data-pin="restauration_bas" style="top: 62.50%; left: 38.10%;" onclick="selectPin('restauration_bas', this)" aria-label="Restauration chaude en bas">
+          <button type="button" class="map-pin pin-food" data-cat="food" data-pin="restauration_bas" style="top: 61.60%; left: 36.80%;" onclick="selectPin('restauration_bas', this)" aria-label="Buvette du bas et restauration">
             <i class="fa-solid fa-utensils"></i>
           </button>
 
-          <!-- POINTS CLÉS SPORTIFS -->
-          <button type="button" class="map-pin pin-sport" data-cat="sport" data-pin="village" style="top: 37.45%; left: 24.85%;" onclick="selectPin('village', this)" aria-label="Village Partenaires">
+          <!-- POINTS CLÉS SPORTIFS (ESPACÉS POUR RESTER LISIBLES SUR MOBILE) -->
+          <button type="button" class="map-pin pin-sport" data-cat="sport" data-pin="village" style="top: 37.45%; left: 24.85%;" onclick="selectPin('village', this)" aria-label="Village Partenaires & VIP">
             <i class="fa-solid fa-tent"></i>
           </button>
-          <button type="button" class="map-pin pin-sport" data-cat="sport" data-pin="podium" style="top: 47.00%; left: 25.30%;" onclick="selectPin('podium', this)" aria-label="Podium">
-            <i class="fa-solid fa-medal"></i>
-          </button>
-          <button type="button" class="map-pin pin-sport" data-cat="sport" data-pin="arrivee" style="top: 50.25%; left: 26.35%;" onclick="selectPin('arrivee', this)" aria-label="Arrivée">
+          <button type="button" class="map-pin pin-sport" data-cat="sport" data-pin="arrivee" style="top: 49.50%; left: 26.20%;" onclick="selectPin('arrivee', this)" aria-label="Arrivée & Podium">
             <i class="fa-solid fa-flag-checkered"></i>
           </button>
           <button type="button" class="map-pin pin-sport" data-cat="sport" data-pin="planches" style="top: 52.80%; left: 34.25%;" onclick="selectPin('planches', this)" aria-label="Les Planches">
@@ -2421,11 +2496,23 @@
         </div>
       </div>
 
+      <!-- BARRE D'OUTILS SOUS LE PLAN (NE CACHE RIEN SUR LA CARTE) -->
+      <div class="map-toolbar">
+        <div class="map-toolbar-group">
+          <button type="button" class="map-tool-btn" onclick="zoomMap(-0.4)" aria-label="Dézoomer"><i class="fa-solid fa-minus"></i></button>
+          <button type="button" class="map-tool-btn" onclick="zoomMap(0.4)" aria-label="Zoomer"><i class="fa-solid fa-plus"></i></button>
+          <button type="button" class="map-tool-btn" onclick="resetZoom()" aria-label="Réinitialiser le zoom"><i class="fa-solid fa-rotate-left"></i></button>
+        </div>
+        <button type="button" class="map-tool-btn primary" onclick="openMapModal()">
+          <i class="fa-solid fa-expand"></i> Plein écran
+        </button>
+      </div>
+
       <!-- TIROIR D'INFO DU REPÈRE SÉLECTIONNÉ -->
       <div class="pin-drawer" id="mapInfoDrawer">
         <div class="pin-drawer-text">
-          <div class="pin-drawer-title" id="pinTitle">Touchez un repère sur le plan</div>
-          <div class="pin-drawer-desc" id="pinDesc">Sélectionnez un point (buvettes, toilettes, entrées, obstacles) pour voir les infos pratiques.</div>
+          <div class="pin-drawer-title" id="pinTitle">Plan affiché sans surcharge</div>
+          <div class="pin-drawer-desc" id="pinDesc">Choisissez un filtre ci-dessus (Buvettes, Toilettes, 6 Entrées, Parcours) pour afficher uniquement les repères utiles.</div>
           <div class="pin-drawer-dist hidden" id="pinDistLine"></div>
         </div>
         <button type="button" id="pinGpsBtn" class="btn-nav hidden" onclick="goSelectedPin()">
@@ -2715,7 +2802,7 @@
         <div class="after-desc">Identifiez <strong>@usvern.cyclisme</strong> dans vos stories, retrouvez le replay vidéo et les reportages de <strong>Le Télégramme</strong>.</div>
       </div>
       <div class="after-actions">
-        <a href="https://www.instagram.com/usvern.cyclisme" target="_blank" rel="noopener" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.76rem;">
+        <a href="https://www.instagram.com/usvern.cyclisme/" target="_blank" rel="noopener" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.76rem;" onclick="return openNativeApp(event, this.href, 'instagram')">
           <i class="fa-brands fa-instagram"></i> @usvern.cyclisme
         </a>
         <button type="button" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.76rem;" onclick="openTelegramme()">
@@ -2729,9 +2816,9 @@
   <!-- FOOTER (AVEC ACCÈS CACHÉ BÉNÉVOLES) -->
   <footer class="footer">
     <div class="footer-socials">
-      <a href="https://www.instagram.com/usvern.cyclisme" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a href="https://www.facebook.com/usverncyclisme35" target="_blank" rel="noopener" class="icon-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-      <a href="https://www.linkedin.com/in/us-vern-cyclisme-270074350/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="https://www.instagram.com/usvern.cyclisme/" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram" onclick="return openNativeApp(event, this.href, 'instagram')"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://www.facebook.com/usverncyclisme35" target="_blank" rel="noopener" class="icon-btn" aria-label="Facebook" onclick="return openNativeApp(event, this.href, 'facebook')"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://www.linkedin.com/in/us-vern-cyclisme-270074350/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn" onclick="return openNativeApp(event, this.href, 'linkedin')"><i class="fa-brands fa-linkedin-in"></i></a>
     </div>
     <div>&copy; 2026 Championnat de Bretagne de Cyclo-Cross · Vallée de la Seiche, 35770 Vern-sur-Seiche · <a href="championnat-bzh.html" style="color:var(--text);font-weight:700;">US Vern Cyclisme</a></div>
     <div>
@@ -2767,21 +2854,23 @@
     </div>
   </nav>
 
-  <!-- MODALE 1 : PLAN PLEIN ÉCRAN ZOOMABLE -->
-  <div class="modal-backdrop" id="mapModal" onclick="if(event.target===this) closeMapModal()">
+  <!-- MODALE 1 : PLAN PLEIN ÉCRAN SOMBRE (STYLE GALERIE PHOTO) -->
+  <div class="modal-backdrop modal-lightbox" id="mapModal" onclick="if(event.target===this) closeMapModal()">
     <div class="modal-sheet">
       <div class="modal-head">
         <h3 class="modal-title" id="mapModalTitle">Circuit 2,7 km</h3>
         <div class="modal-tools">
-          <button type="button" class="icon-btn" onclick="zoomModalImg(-0.35)" aria-label="Dézoomer"><i class="fa-solid fa-minus"></i></button>
-          <button type="button" class="icon-btn" onclick="zoomModalImg(0.35)" aria-label="Zoomer"><i class="fa-solid fa-plus"></i></button>
+          <button type="button" class="icon-btn" onclick="zoomModalImg(-45)" aria-label="Dézoomer"><i class="fa-solid fa-minus"></i></button>
+          <span class="modal-zoom-pct" id="mapModalZoomPct">100%</span>
+          <button type="button" class="icon-btn" onclick="zoomModalImg(45)" aria-label="Zoomer"><i class="fa-solid fa-plus"></i></button>
           <a id="mapModalDownload" href="photo/plan-circuit-2-7km.jpg" download class="icon-btn" aria-label="Télécharger"><i class="fa-solid fa-download"></i></a>
           <button type="button" class="icon-btn" onclick="closeMapModal()" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
         </div>
       </div>
-      <div class="modal-body-map">
+      <div class="modal-body-map" id="mapModalBody">
         <img id="mapModalImg" src="photo/plan-circuit-2-7km.jpg" alt="Plan en plein écran">
       </div>
+      <div class="modal-map-hint">Touchez 2× ou utilisez + / − pour zoomer · Glissez pour déplacer</div>
     </div>
   </div>
 
@@ -2802,10 +2891,10 @@
       <div class="modal-foot">
         <span id="liveModalCaption">Diffusion officielle · US Vern Cyclisme</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a id="liveFbLink" href="https://fb.me/e/a5A5AYCsl" target="_blank" rel="noopener" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.76rem;">
+          <a id="liveFbLink" href="https://fb.me/e/a5A5AYCsl" target="_blank" rel="noopener" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.76rem;" onclick="return openNativeApp(event, this.href, 'facebook')">
             <i class="fa-brands fa-facebook-f"></i> Facebook Live
           </a>
-          <a id="liveExternalLink" href="https://youtube.com/live/D4LTBnsrHk4" target="_blank" rel="noopener" class="btn-primary" style="min-height:36px;padding:7px 14px;font-size:0.76rem;">
+          <a id="liveExternalLink" href="https://www.youtube.com/watch?v=D4LTBnsrHk4" target="_blank" rel="noopener" class="btn-primary" style="min-height:36px;padding:7px 14px;font-size:0.76rem;" onclick="return openNativeApp(event, this.href, 'youtube')">
             <i class="fa-brands fa-youtube"></i> Ouvrir sur YouTube
           </a>
         </div>
@@ -2922,7 +3011,7 @@
       sat: {
         dayLabel: "Samedi 5 déc. · Relais Mixte",
         youtubeId: "D4LTBnsrHk4",
-        youtubeUrl: "https://youtube.com/live/D4LTBnsrHk4",
+        youtubeUrl: "https://www.youtube.com/watch?v=D4LTBnsrHk4",
         fbUrl: "https://fb.me/e/a5A5AYCsl",
         startIso: "2026-12-05T15:00:00+01:00",
         endIso: "2026-12-05T16:30:00+01:00"
@@ -2930,7 +3019,7 @@
       sun: {
         dayLabel: "Dimanche 6 déc. · Championnats",
         youtubeId: "64KFYvtpnDw",
-        youtubeUrl: "https://youtube.com/live/64KFYvtpnDw",
+        youtubeUrl: "https://www.youtube.com/watch?v=64KFYvtpnDw",
         fbUrl: "https://fb.me/e/lHjHpeKOn",
         startIso: "2026-12-06T10:45:00+01:00",
         endIso: "2026-12-06T16:45:00+01:00"
@@ -3022,8 +3111,38 @@
     }
 
     /* =========================================================================
-       2. NAVIGATION GPS UNIFIÉE (APPLI PRÉFÉRÉE DU TÉLÉPHONE)
+       2. OUVERTURE DES APPLIS NATIVES (YOUTUBE, INSTA, FACEBOOK, LINKEDIN) & GPS
        ========================================================================= */
+    function openNativeApp(ev, webUrl, app) {
+      const ua = navigator.userAgent || "";
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (!isAndroid && !isIOS) return true; // Sur PC : comportement normal (nouvel onglet)
+
+      if (ev) ev.preventDefault();
+
+      if (isAndroid) {
+        const packages = {
+          youtube: "com.google.android.youtube",
+          instagram: "com.instagram.android",
+          facebook: "com.facebook.katana",
+          linkedin: "com.linkedin.android"
+        };
+        const pkg = packages[app];
+        if (pkg) {
+          const clean = webUrl.replace(/^https?:\/\//, "");
+          const fallback = encodeURIComponent(webUrl);
+          window.location.href = `intent://${clean}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${fallback};end`;
+          return false;
+        }
+      }
+
+      // Sur iOS (et repli Android) : navigation directe sans target="_blank" pour déclencher les Universal Links
+      window.location.href = webUrl;
+      return false;
+    }
+
+    /* Navigation GPS unifiée */
     function openGPS(lat, lon, label, mode) {
       const ua = navigator.userAgent || "";
       const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -3063,8 +3182,8 @@
         lat: 48.036850, lon: -1.607100
       },
       restauration_bas: {
-        title: "Restauration chaude (En bas, près de l'arrivée) · Dimanche",
-        desc: "Galettes-saucisses, frites, sandwichs et crêpes juste à côté de la buvette du bas.",
+        title: "Buvette du bas, Restauration & Food-trucks · Dimanche",
+        desc: "Boissons fraîches/chaudes + galettes-saucisses, frites, sandwichs, crêpes et food-trucks près de l'arrivée. CB & espèces.",
         lat: 48.036850, lon: -1.607100
       },
       village: {
@@ -3078,8 +3197,8 @@
         lat: 48.037600, lon: -1.607700
       },
       arrivee: {
-        title: "Ligne d'Arrivée",
-        desc: "Sprint final le long de l'étang de la Seiche (110 m de l'Entrée 3).",
+        title: "Ligne d'Arrivée & Podium Protocolaire",
+        desc: "Sprint final le long de l'étang de la Seiche et remise des maillots de Champions de Bretagne (à 110 m de l'Entrée 3).",
         lat: 48.037392, lon: -1.607483
       },
       planches: { title: "Les Planches", desc: "Double obstacle au cœur du circuit : franchissement à vélo ou à pied." },
@@ -3301,14 +3420,17 @@
     function goDirectToPin(pinKey) {
       const target = document.getElementById("section-plan");
       if (target) target.scrollIntoView({ behavior: "smooth" });
-      openCircuitAndFocus("all", pinKey);
+      const pinEl = document.querySelector(`[data-pin="${pinKey}"]`);
+      const cat = pinEl ? pinEl.dataset.cat : "food";
+      openCircuitAndFocus(cat, pinKey);
     }
 
     /* =========================================================================
-       4. GESTION DES PLANS & REPÈRES INTERACTIFS
+       4. GESTION DES PLANS & REPÈRES INTERACTIFS (ÉPURÉS SUR MOBILE)
        ========================================================================= */
     let selectedPinData = null;
     let selectedPinKey = null;
+    let activeMapCat = "none";
     let currentZoom = 1;
     let startDist = 0;
     let currentMapSrc = "photo/plan-circuit-2-7km.jpg";
@@ -3360,6 +3482,7 @@
     }
 
     function focusCategory(cat, btnEl) {
+      activeMapCat = cat;
       const pills = document.querySelectorAll("#mapFilterBar .pill");
       pills.forEach(p => p.classList.remove("active"));
       if (btnEl) {
@@ -3370,9 +3493,8 @@
       }
 
       document.querySelectorAll(".map-pin").forEach(pin => {
-        const ok = (cat === "all" || pin.dataset.cat === cat);
-        pin.style.opacity = ok ? "1" : "0.15";
-        pin.style.pointerEvents = ok ? "auto" : "none";
+        const show = isCircuitMapActive && cat !== "none" && pin.dataset.cat === cat;
+        pin.style.display = show ? "flex" : "none";
       });
 
       if (cat === "wc") {
@@ -3382,7 +3504,7 @@
         document.querySelectorAll(".map-pin").forEach(p => p.classList.remove("selected"));
         updateDrawer(
           "Buvettes & Restauration (Dimanche uniquement)",
-          "En haut : bière pression & boissons uniquement. En bas (près de l'arrivée) : boissons + restauration chaude.",
+          "En haut : bière pression & boissons uniquement. En bas (près de l'arrivée) : boissons, repas chauds et food-trucks.",
           PIN_DATA.restauration_bas
         );
       } else if (cat === "gate") {
@@ -3390,15 +3512,15 @@
         document.querySelectorAll(".map-pin").forEach(p => p.classList.remove("selected"));
         updateDrawer(
           "Les 6 entrées du circuit (6 € dimanche)",
-          "E1 Départ · E2 Pont 4 voies · E3 Base Kayak · E4 Sud (CB/QR) · E5 Collège · E6 Passerelle derrière Le Volume (P1 Pharmacie).",
+          "E1 Départ · E2 Pont 4 voies · E3 Base Kayak · E4 Sud (Officiels/VIP, CB/QR) · E5 Collège · E6 Passerelle derrière Le Volume.",
           null
         );
       } else if (cat === "sport") {
-        selectPin("podium", document.querySelector('[data-pin="podium"]'));
+        selectPin("arrivee", document.querySelector('[data-pin="arrivee"]'));
       } else {
         selectedPinKey = null;
         document.querySelectorAll(".map-pin").forEach(p => p.classList.remove("selected"));
-        updateDrawer("Touchez un repère sur le plan", "Sélectionnez un point (buvettes, toilettes, entrées, obstacles) pour voir les infos pratiques.", null);
+        updateDrawer("Plan affiché sans surcharge", "Choisissez un filtre ci-dessus (Buvettes, Toilettes, 6 Entrées, Parcours) pour afficher uniquement les repères utiles.", null);
       }
     }
 
@@ -3429,15 +3551,14 @@
       resetZoom();
 
       document.getElementById("mapFilterBar").classList.toggle("hidden", !showPins);
-      document.querySelectorAll(".map-pin").forEach(p => p.style.display = showPins ? "flex" : "none");
       updateUserMapDot();
 
       if (!showPins) {
+        document.querySelectorAll(".map-pin").forEach(p => p.style.display = "none");
         selectedPinKey = null;
-        updateDrawer(title, "Touchez « Agrandir » en haut à droite du plan pour zoomer en plein écran.", null);
+        updateDrawer(title, "Touchez « Plein écran » juste sous la carte pour zoomer confortablement.", null);
       } else {
-        selectedPinKey = null;
-        updateDrawer("Touchez un repère sur le plan", "Sélectionnez un point (buvettes, toilettes, entrées, obstacles) pour voir les infos pratiques.", null);
+        focusCategory("none");
       }
     }
 
@@ -3449,7 +3570,7 @@
       document.getElementById("section-plan").scrollIntoView({ behavior: "smooth" });
     }
 
-    // Pinch-to-zoom sur mobile
+    // Pinch-to-zoom sur la carte intégrée
     mapViewport.addEventListener("touchstart", e => {
       if (e.touches.length === 2) {
         startDist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
@@ -3465,13 +3586,26 @@
       }
     }, { passive: true });
 
-    // Modale Plan plein écran
-    let modalImgWidth = 100;
-    function openMapModal() {
-      modalImgWidth = 100;
+    // Modale Plan plein écran sombre (zoom fluide + double-tap + pinch-to-zoom)
+    let modalZoomPct = 100;
+    let modalPinchDist = 0;
+    let lastModalTap = 0;
+
+    function applyModalZoom(pct) {
+      modalZoomPct = Math.min(Math.max(100, Math.round(pct)), 320);
+      const body = document.getElementById("mapModalBody");
       const img = document.getElementById("mapModalImg");
-      img.style.width = "100%";
+      const label = document.getElementById("mapModalZoomPct");
+      const zoomed = modalZoomPct > 100;
+      body.classList.toggle("is-zoomed", zoomed);
+      img.style.width = modalZoomPct + "%";
+      if (label) label.textContent = modalZoomPct + "%";
+    }
+
+    function openMapModal() {
+      const img = document.getElementById("mapModalImg");
       img.src = currentMapSrc;
+      applyModalZoom(100);
       document.getElementById("mapModalTitle").textContent = currentMapTitle;
       document.getElementById("mapModalDownload").href = currentMapSrc;
       document.getElementById("mapModal").classList.add("open");
@@ -3483,9 +3617,35 @@
       document.body.style.overflow = "";
     }
 
-    function zoomModalImg(step) {
-      modalImgWidth = Math.min(Math.max(100, Math.round(modalImgWidth + step * 100)), 300);
-      document.getElementById("mapModalImg").style.width = modalImgWidth + "%";
+    function zoomModalImg(deltaPct) {
+      applyModalZoom(modalZoomPct + deltaPct);
+    }
+
+    const modalBodyEl = document.getElementById("mapModalBody");
+    if (modalBodyEl) {
+      modalBodyEl.addEventListener("touchstart", e => {
+        if (e.touches.length === 2) {
+          modalPinchDist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+        }
+      }, { passive: true });
+
+      modalBodyEl.addEventListener("touchmove", e => {
+        if (e.touches.length === 2 && modalPinchDist > 0) {
+          const d = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+          applyModalZoom(modalZoomPct + (d - modalPinchDist) * 0.45);
+          modalPinchDist = d;
+        }
+      }, { passive: true });
+
+      modalBodyEl.addEventListener("touchend", e => {
+        if (e.touches.length === 0 && e.changedTouches.length === 1) {
+          const now = Date.now();
+          if (now - lastModalTap < 280) {
+            applyModalZoom(modalZoomPct > 110 ? 100 : 220);
+          }
+          lastModalTap = now;
+        }
+      }, { passive: true });
     }
 
     /* =========================================================================
