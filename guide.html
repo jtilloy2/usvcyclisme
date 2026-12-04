@@ -1130,7 +1130,7 @@
     }
 
     /* =========================================================================
-       9. LISTE DES ENGAGÉS (SANS DOSSARDS)
+       9. LISTE DES ENGAGÉS (AVEC DOSSARDS OFFICIELS)
        ========================================================================= */
     .search-box {
       position: relative;
@@ -1182,7 +1182,31 @@
       min-width: 0;
     }
 
-    .rider-info { min-width: 0; }
+    .rider-bib {
+      min-width: 38px;
+      height: 32px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rider-row.is-usv .rider-bib {
+      background: var(--accent-soft);
+      border-color: rgba(166, 28, 36, 0.55);
+      color: var(--accent-text);
+    }
+
+    .rider-info { flex: 1; min-width: 0; }
+
 
     .rider-name {
       font-size: 0.88rem;
@@ -2189,6 +2213,56 @@
       border-color: var(--border-strong);
     }
 
+
+    .vol-urgences {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: rgba(166, 28, 36, 0.22);
+      border: 1px solid rgba(235, 103, 112, 0.4);
+      border-radius: 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #FECACA;
+    }
+
+    .vol-urg-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .vol-urg-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .vol-tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .menu-subhead {
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-3);
+      margin: 10px 0 4px;
+    }
+
+    .menu-subhead:first-of-type { margin-top: 2px; }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -2526,14 +2600,14 @@
           <i class="fa-solid fa-beer-mug-empty"></i>
           <div>
             <strong>Buvette du haut · Dimanche</strong>
-            <span>Bière pression &amp; boissons uniquement (pas de restauration).</span>
+            <span>Bière pression (3 €), vin chaud, softs &amp; café · Boissons uniquement.</span>
           </div>
         </div>
         <div class="buvette-chip" onclick="openCircuitAndFocus('food', 'restauration_bas')">
           <i class="fa-solid fa-utensils"></i>
           <div>
             <strong>Buvette du bas &amp; Repas · Dimanche</strong>
-            <span>Boissons + restauration chaude et food-trucks (galettes-saucisses, frites, crêpes).</span>
+            <span>Galettes-saucisses, pain-saucisse, frites, crêpes, bière bouteille (2 €) &amp; food-trucks.</span>
           </div>
         </div>
       </div>
@@ -2571,7 +2645,7 @@
             <div class="schedule-time">15h00</div>
             <div>
               <div class="schedule-name">Relais Mixte des Clubs</div>
-              <div class="schedule-meta">~30 min · Équipes de 4 coureurs par club (14 clubs engagés) · 1 tour par relayeur.</div>
+              <div class="schedule-meta">~30 min · Équipes de 4 coureurs par club (13 clubs engagés) · 1 tour par relayeur.</div>
             </div>
           </div>
         </div>
@@ -2626,7 +2700,7 @@
     </section>
 
     <!-- =========================================================================
-         7. LISTE DES ENGAGÉS (SANS NUMÉROS DE DOSSARDS)
+         7. LISTE DES ENGAGÉS (AVEC DOSSARDS OFFICIELS)
          ========================================================================= -->
     <section id="section-engages" class="card nav-section">
       <div class="section-head">
@@ -2639,7 +2713,7 @@
 
       <div class="search-box">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="search" id="riderSearchInput" class="search-input" placeholder="Rechercher un coureur ou un club..." oninput="renderRiders()">
+        <input type="search" id="riderSearchInput" class="search-input" placeholder="Rechercher un dossard, un coureur ou un club..." oninput="renderRiders()">
       </div>
 
       <div class="pills-row" id="riderCatBar">
@@ -2658,7 +2732,7 @@
 
       <div class="program-paper-note">
         <i class="fa-regular fa-newspaper"></i>
-        <span>Les numéros de dossards complets sont disponibles dans le programme officiel imprimé vendu sur place.</span>
+        <span>Astuce bord de circuit : tapez directement un numéro de dossard (ex. <strong>26</strong>) pour identifier un coureur.</span>
       </div>
     </section>
 
@@ -2962,22 +3036,34 @@
       telegrammeUrl: ""
     };
 
-    // CARTE BUVETTES & RESTAURATION (DIMANCHE UNIQUEMENT) — À compléter avec Margot
+    // CARTE OFFICIELLE BUVETTES & RESTAURATION (DIMANCHE UNIQUEMENT)
     const BUVETTE_MENU = {
-      pricesPublished: false, // Passer à true une fois les prix remplis ci-dessous
-      paymentNote: "Paiement par CB sans contact et espèces aux deux points de vente.",
-      consigneNote: "", // Ex: "Gobelet réutilisable consigné 1 €" (laisser vide s'il n'y a pas de consigne)
+      pricesPublished: true,
+      paymentNote: "Paiement par CB sans contact et espèces aux deux points de vente. Des food-trucks sont également présents sur site.",
+      consigneNote: "",
       haut: [
-        { name: "Bière pression", price: "" },
-        { name: "Softs & eau", price: "" },
-        { name: "Café / chocolat chaud", price: "" }
+        { name: "Bière pression", price: "3,00 €" },
+        { name: "Vin chaud", price: "2,00 €" },
+        { name: "Vin (rosé, rouge, kir)", price: "2,00 €" },
+        { name: "Coca · Orangina · Ice Tea", price: "2,00 €" },
+        { name: "Eau (50 cl)", price: "1,00 €" },
+        { name: "Café", price: "1,00 €" }
       ],
       basRepas: [
-        { name: "Galette-saucisse", price: "" },
-        { name: "Barquette de frites", price: "" },
-        { name: "Sandwich", price: "" },
-        { name: "Crêpe", price: "" },
-        { name: "Boissons (pression, softs, chaud)", price: "" }
+        { name: "Saucisse Frites", price: "4,00 €" },
+        { name: "Galette-saucisse", price: "3,50 €" },
+        { name: "Pain-saucisse", price: "3,50 €" },
+        { name: "Frites", price: "2,50 €" },
+        { name: "Crêpe (nature, confiture ou Nutella)", price: "1,00 €" },
+        { name: "Pack de 5 crêpes", price: "4,00 €" }
+      ],
+      basBoissons: [
+        { name: "Bière (bouteille)", price: "2,00 €" },
+        { name: "Vin chaud", price: "2,00 €" },
+        { name: "Vin (rosé, rouge, kir)", price: "2,00 €" },
+        { name: "Coca · Orangina · Ice Tea", price: "2,00 €" },
+        { name: "Eau (50 cl)", price: "1,00 €" },
+        { name: "Café", price: "1,00 €" }
       ]
     };
 
@@ -2990,16 +3076,18 @@
       depannage: "Arrêté préfectoral : aucun poste de lavage et aucun bidon d'eau personnel autorisé sur le site, au poste ou sur les parkings. Nettoyage à sec uniquement (brosses et chiffons autorisés)."
     };
 
-    // ESPACE BÉNÉVOLES (?benevole=1) — Comité d'Organisation officiel (numéros à ajouter ce soir)
+    // ESPACE BÉNÉVOLES (?benevole=1) — Contacts officiels du badge & outils Entrées
     const VOLUNTEER_CONFIG = {
       contacts: [
-        { role: "Président / Organisation", name: "Mickaël Guillard", phone: "" },
-        { role: "Responsable Circuit", name: "Eliot Collilieux Arena", phone: "" },
-        { role: "Responsables Bénévoles", name: "Martial Cherel · Yves Gourmelon", phone: "" },
-        { role: "Bénévoles, Entrées, TPE & QR", name: "Julien Tilloy", phone: "" },
-        { role: "Responsable Restauration", name: "Fred Crublet", phone: "" },
-        { role: "Responsable Sécurité", name: "Yann Helary", phone: "" }
+        { role: "Coordination", name: "Mickaël Guillard", phone: "06 81 89 20 83" },
+        { role: "Circuit & Logistique", name: "Eliot Collilieux Arena", phone: "06 30 08 45 38" },
+        { role: "Responsable Bénévoles", name: "Martial Cherel", phone: "06 23 74 80 84" },
+        { role: "Responsable Entrées (TPE / QR)", name: "Julien Tilloy", phone: "06 23 43 74 05" },
+        { role: "Responsable Secours", name: "Sylvie Crublet", phone: "06 89 31 08 91" }
       ],
+      qrScanUrl: "https://us-vern-cyclisme-6554a7a96f529.assoconnect.com/collect/bar/742611",
+      t2pAndroidUrl: "https://play.google.com/store/apps/details?id=com.assoconnect.t2p",
+      t2pIosUrl: "https://apps.apple.com/fr/app/assoconnect-tap-to-pay/id6743760346",
       accueilNote: "Rendez-vous dimanche matin à 8h00 précises à l'accueil bénévoles (retrait des gilets, badges, feuilles de poste et consignes).",
       repasNote: "Café et repas bénévoles prévus sur site dimanche (suivez les consignes de votre responsable de secteur pour les rotations)."
     };
@@ -3173,7 +3261,7 @@
       },
       buvette_haut: {
         title: "Buvette du haut (Centre du circuit) · Dimanche",
-        desc: "Bière pression et boissons uniquement (pas de restauration). À 115 m de l'Entrée 5.",
+        desc: "Bière pression (3 €), vin chaud, vin, softs (2 €), eau et café (1 €). Boissons uniquement, à 115 m de l'Entrée 5.",
         lat: 48.037826, lon: -1.605763
       },
       buvette_bas: {
@@ -3183,7 +3271,7 @@
       },
       restauration_bas: {
         title: "Buvette du bas, Restauration & Food-trucks · Dimanche",
-        desc: "Boissons fraîches/chaudes + galettes-saucisses, frites, sandwichs, crêpes et food-trucks près de l'arrivée. CB & espèces.",
+        desc: "Galettes-saucisses & pain-saucisse (3,50 €), saucisse-frites (4 €), frites (2,50 €), crêpes (1 € / 5 pour 4 €), bière bouteille (2 €), vin chaud, softs et food-trucks. CB & espèces.",
         lat: 48.036850, lon: -1.607100
       },
       village: {
@@ -3669,9 +3757,9 @@
     }
 
     /* =========================================================================
-       6. LISTE OFFICIELLE DES ENGAGÉS (357 ENGAGEMENTS · SANS DOSSARDS)
+       6. LISTE OFFICIELLE DES ENGAGÉS (357 ENGAGEMENTS · DOSSARDS OFFICIELS)
        ========================================================================= */
-    const ENGAGES_LIST = [{"n":"BATTEUX Yoann","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Open 2","g":"elite_open"},{"n":"BAUDEMONT Theo","c":"EMERAUDE CYCLING TEAM","k":"Open 3","g":"elite_open"},{"n":"BOSCHER Joris","c":"TEAM SPRINT ENERGY","k":"Open 1","g":"elite_open"},{"n":"BOURHIS Julien","c":"VS SCAEROIS","k":"Open 3","g":"elite_open"},{"n":"COUGOULAT LE STUNFF Noé","c":"OC LOCMINE","k":"Open 3","g":"elite_open"},{"n":"DAVID Nicolas","c":"CC ERGUE GABERIC","k":"Open 1","g":"elite_open"},{"n":"DERVILY Romain","c":"EMERAUDE CYCLING TEAM","k":"Open 3","g":"elite_open"},{"n":"DREANO Victor","c":"VC PAYS DE LORIENT","k":"Open 1","g":"elite_open"},{"n":"FILLAUT Miguel","c":"TEAM SPRINT ENERGY","k":"Open 2","g":"elite_open"},{"n":"GARNIER Matteo","c":"VC PAYS DE LOUDEAC","k":"Open 1","g":"elite_open"},{"n":"GUEDARD Sam","c":"TEAM SPRINT ENERGY","k":"Open 3","g":"elite_open"},{"n":"GUERILLON Enzo","c":"TEAM SPRINT ENERGY","k":"Open 1","g":"elite_open"},{"n":"GUEROC Alexis","c":"VC PLELANAIS","k":"Open 3","g":"elite_open"},{"n":"GUILLEMET Axel","c":"EC QUEVENOISE","k":"Open 2","g":"elite_open"},{"n":"GUILLEMET Timothe","c":"EC QUEVENOISE","k":"Open 2","g":"elite_open"},{"n":"GUILLEMOT Nathan","c":"EC QUEVENOISE","k":"Open 2","g":"elite_open"},{"n":"HENRYE SEYDOUX Oswald","c":"CC LIFFRE","k":"Open 1","g":"elite_open"},{"n":"HUBY Thomas","c":"CC UZELAIS","k":"Open 2","g":"elite_open"},{"n":"JESTIN Nolan","c":"VS DRENNECOIS","k":"Open 3","g":"elite_open"},{"n":"JOUANOLLE Mael","c":"TEAM LA CREPE DE BROCELIANDE","k":"Open 1","g":"elite_open"},{"n":"JUTEL Paul François","c":"VELOPLAIZ","k":"Élite","g":"elite_open"},{"n":"LE BIGOT Alexandre","c":"AC PAYS DE BAUD","k":"Open 2","g":"elite_open"},{"n":"LE BITTER Youenn","c":"CC RENNES METROPOLE","k":"Open 3","g":"elite_open"},{"n":"LE BOURHIS Pierre","c":"VC PAYS DE LOUDEAC","k":"Open 1","g":"elite_open"},{"n":"LE DEVEHAT Yoann","c":"EC QUEVENOISE","k":"Open 2","g":"elite_open"},{"n":"LE FUR Dylan","c":"VC PAYS DE LORIENT","k":"Open 2","g":"elite_open"},{"n":"LE GOFF Hugo","c":"VC PAYS DE LOUDEAC","k":"Open 2","g":"elite_open"},{"n":"LE PALLEC Mathis","c":"OC LOCMINE","k":"Open 3","g":"elite_open"},{"n":"LECLERCQ Julien","c":"CC GUIDELOIS","k":"Open 3","g":"elite_open"},{"n":"LESGO Mathias","c":"DYNAMIC BIKE LOCMINE","k":"Open 3","g":"elite_open"},{"n":"LUCAS Maël","c":"VC PLELANAIS","k":"Open 2","g":"elite_open"},{"n":"LUCAS Timeo","c":"US VERN CYCLISME","k":"Open 2","g":"elite_open"},{"n":"MAUDOUIT Olivier","c":"ASPTT RENNES CYCLISME","k":"Open 2","g":"elite_open"},{"n":"MELLIER Alexandre","c":"TEAM SPRINT ENERGY","k":"Open 2","g":"elite_open"},{"n":"MOISAN Killian","c":"OC LOCMINE","k":"Open 2","g":"elite_open"},{"n":"MONTREUIL Nolan","c":"VC PLELANAIS","k":"Open 2","g":"elite_open"},{"n":"OLLIVIER Gurvan","c":"TEAM SPRINT ENERGY","k":"Open 2","g":"elite_open"},{"n":"PASCO Victor","c":"VS QUIMPEROIS","k":"Open 2","g":"elite_open"},{"n":"PAVOINE Julien","c":"VELOCE VANNETAIS CYCLISME","k":"Open 3","g":"elite_open"},{"n":"PERRAUD Christopher","c":"VELOCE VANNETAIS CYCLISME","k":"Open 3","g":"elite_open"},{"n":"PITHON Karl","c":"LA CLIQUE CYCLING TEAM","k":"Open 2","g":"elite_open"},{"n":"PRUD'HOMME Herve","c":"TEAM COTE DE GRANIT ROSE","k":"Open 3","g":"elite_open"},{"n":"ROUINSARD Felix","c":"VC PAYS DE LOUDEAC","k":"Open 1","g":"elite_open"},{"n":"TANGUY Louis","c":"TEAM SPORTBREIZH","k":"Open 1","g":"elite_open"},{"n":"AVELINE Christophe","c":"KICLOS BREST METROPOLE CYCLISME","k":"Access 4","g":"access"},{"n":"BACHELOT Gérard","c":"ASPTT RENNES CYCLISME","k":"Access 4","g":"access"},{"n":"BENIS Nicolas","c":"VELO CLUB DU GOLFE SURZUR","k":"Access 3","g":"access"},{"n":"BRAULT Antoine","c":"US LA GACILLY CYCLISME","k":"Access 1","g":"access"},{"n":"CARRIOU Thomas","c":"UC QUIMPERLOISE","k":"Access 1","g":"access"},{"n":"CARUSO Hadrien","c":"TEAM ARKEA","k":"Access 3","g":"access"},{"n":"CHENARD Frederic","c":"VCS BETTONNAIS","k":"Access 4","g":"access"},{"n":"CHEVREL Jerome","c":"VCS BETTONNAIS","k":"Access 3","g":"access"},{"n":"CHOUPAUX Ronan","c":"EC PLUVIGNOISE","k":"Access 1","g":"access"},{"n":"COLINEAUX Maxime","c":"TEAM PODIOCOM JANZE","k":"Access 1","g":"access"},{"n":"COLOMBEL Theo","c":"VCS BETTONNAIS","k":"Access 1","g":"access"},{"n":"DELABYE Théo","c":"CC BOURG BLANC","k":"Access 2","g":"access"},{"n":"DERVILY Benoit","c":"EMERAUDE CYCLING TEAM","k":"Access 4","g":"access"},{"n":"DIAS Aurelien","c":"TEAM SPRINT ENERGY","k":"Access 3","g":"access"},{"n":"FAISANT Jerome","c":"CC LIFFRE","k":"Access 4","g":"access"},{"n":"GERARD Franck","c":"VCS BETTONNAIS","k":"Access 4","g":"access"},{"n":"GOAREGUER Killian","c":"TEAM XC DU LEGUER","k":"Access 4","g":"access"},{"n":"GUILLO Fabien","c":"EC QUEVENOISE","k":"Access 2","g":"access"},{"n":"HERVE Thibault","c":"TEAM SPRINT ENERGY","k":"Access 2","g":"access"},{"n":"HUBY Jean Michel","c":"CC UZELAIS","k":"Access 1","g":"access"},{"n":"KERLOUET Erwan","c":"HERMINE CYC. DU TREGOR","k":"Access 3","g":"access"},{"n":"KERLOUET Vincent","c":"HERMINE CYC. DU TREGOR","k":"Access 3","g":"access"},{"n":"LE CLEC'H Julien","c":"VC PAYS DE GUINGAMP 22","k":"Access 3","g":"access"},{"n":"LE GALLIC Ludovic","c":"CHASSEURS DE GOURIN","k":"Access 3","g":"access"},{"n":"LE PARC Quentin","c":"OC LOCMINE","k":"Access 1","g":"access"},{"n":"LEDUC Fabien","c":"OBOBIKE","k":"Access 1","g":"access"},{"n":"LOIZEAU Stephane","c":"TEAM SPRINT ENERGY","k":"Access 1","g":"access"},{"n":"MADEC Élie","c":"VS PLOUMAGOAR","k":"Access 3","g":"access"},{"n":"MICHEL Julien","c":"VCS BETTONNAIS","k":"Access 3","g":"access"},{"n":"MOREAU Maxime","c":"CC BOURG BLANC","k":"Access 3","g":"access"},{"n":"OLIVRY Manuel","c":"TEAM TED DIT AUTISME","k":"Access 3","g":"access"},{"n":"ORAIN Aristide","c":"VC PLELANAIS","k":"Access 1","g":"access"},{"n":"PATY Mickael","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Access 4","g":"access"},{"n":"PAVOINE Stephane","c":"VELOCE VANNETAIS CYCLISME","k":"Access 1","g":"access"},{"n":"QUELEN Benoit","c":"HERMINE CYC. DU TREGOR","k":"Access 3","g":"access"},{"n":"SOURDIN Matthieu","c":"CC LIFFRE","k":"Access 3","g":"access"},{"n":"SUET Cédric","c":"CC LIFFRE","k":"Access 3","g":"access"},{"n":"TARDIVEL Clement","c":"TEAM LA GODASSE","k":"Access 2","g":"access"},{"n":"TIGEOT Bernard","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Access 4","g":"access"},{"n":"TOULLEC David","c":"TEAM ALLROADS 56","k":"Access 1","g":"access"},{"n":"AGUILLON Penelope","c":"US VERN CYCLISME","k":"Femmes 17+","g":"femmes"},{"n":"AMICE Florine","c":"TEAM MEGRIT","k":"Femmes 17+","g":"femmes"},{"n":"ANNEZO Valentine","c":"VELOCE VANNETAIS CYCLISME","k":"U17 F","g":"femmes"},{"n":"AVELINE Enora","c":"OC LOCMINE","k":"Femmes 17+","g":"femmes"},{"n":"BASSET Camille","c":"VC PAYS DE LOUDEAC","k":"Femmes 17+","g":"femmes"},{"n":"BEUVE Maëlys","c":"ECOLE VTT DU LIE","k":"Femmes 17+","g":"femmes"},{"n":"BOUETARD RICHER Albane","c":"US VERN CYCLISME","k":"U17 F","g":"femmes"},{"n":"BREDARD Alice","c":"REDON OC","k":"Femmes 17+","g":"femmes"},{"n":"CHEDALEUX Alana","c":"VELOCE VANNETAIS CYCLISME","k":"U17 F","g":"femmes"},{"n":"CHEVREL Lina","c":"VCS BETTONNAIS","k":"U17 F","g":"femmes"},{"n":"CONANEC Ines","c":"LA PETITE REINE DU LOCH","k":"Femmes 17+","g":"femmes"},{"n":"CUTULLIC Morgane","c":"MOELAN CYCLO CLUB","k":"U17 F","g":"femmes"},{"n":"FERIR Katell","c":"VC LAILLE VALLONS DE VILAINE","k":"U17 F","g":"femmes"},{"n":"GLON Manuella","c":"OUST LANVAUX VTT","k":"Femmes 17+","g":"femmes"},{"n":"JESTIN Lea","c":"VS DRENNECOIS","k":"U17 F","g":"femmes"},{"n":"KERLOC'H DAGORN Erell","c":"LA PETITE REINE DU LOCH","k":"Femmes 17+","g":"femmes"},{"n":"KLEINCLAUSS Coline","c":"MOELAN CYCLO CLUB","k":"Femmes 17+","g":"femmes"},{"n":"LE COUEDIC HENIN Noemie","c":"VC PAYS DE LOUDEAC","k":"Femmes 17+","g":"femmes"},{"n":"LE GUILLOUX Lana","c":"OC LOCMINE","k":"Femmes 17+","g":"femmes"},{"n":"LE HIR Alexa","c":"T.OXYGENE PLOUDAL PORTSALL","k":"Femmes 17+","g":"femmes"},{"n":"LEBRETON Eloane","c":"VC PAYS DE LOUDEAC","k":"Femmes 17+","g":"femmes"},{"n":"LEPRESTRE Emma","c":"OC CYCL.CESSONNAIS","k":"U17 F","g":"femmes"},{"n":"MARTIN Emeline","c":"TEAM PAYS DINAN GUINEFORT","k":"Femmes 17+","g":"femmes"},{"n":"MELLIER Zélia","c":"TEAM TED DIT AUTISME","k":"U17 F","g":"femmes"},{"n":"POTTIER Camille","c":"VC DE L'EVRON COETMIEUX","k":"Femmes 17+","g":"femmes"},{"n":"RIGAUX Alizee","c":"TEAM SPRINT ENERGY","k":"Femmes 17+","g":"femmes"},{"n":"ROUILLON Lilwenn","c":"UC ALREENNE","k":"U17 F","g":"femmes"},{"n":"YANNIC Erell","c":"EC LANDERNEAU","k":"U17 F","g":"femmes"},{"n":"ANDRE Loen","c":"TEAM XC DU LEGUER","k":"U19 H","g":"u19"},{"n":"AVELINE Lilian","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"n":"BALBOUS Nathanael","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"n":"BESNARD Antoine","c":"VS QUIMPEROIS","k":"U19 H","g":"u19"},{"n":"BOURBIGOT Tom","c":"CC ERGUE GABERIC","k":"U19 H","g":"u19"},{"n":"BRIAND Come","c":"AC NOYAL/CHATILLON FORMATION","k":"U19 H","g":"u19"},{"n":"CALVEZ Robin","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"n":"CHEMILLÉ Nathan","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"n":"CONAN Enzo","c":"VS SCAEROIS","k":"U19 H","g":"u19"},{"n":"COURTIN Matis","c":"CC RENNES METROPOLE","k":"U19 H","g":"u19"},{"n":"DESMOTS Achille","c":"VC LAILLE VALLONS DE VILAINE","k":"U19 H","g":"u19"},{"n":"FERIR Arthur","c":"VC LAILLE VALLONS DE VILAINE","k":"U19 H","g":"u19"},{"n":"GERARD MARTIN Ewen","c":"US VERN CYCLISME","k":"U19 H","g":"u19"},{"n":"GIRARD Lou","c":"VC PAYS DE LOUDEAC","k":"U19 H","g":"u19"},{"n":"GLÉAU Nathaël","c":"CC RENNES METROPOLE","k":"U19 H","g":"u19"},{"n":"GUERILLON Jules","c":"US LA GACILLY CYCLISME","k":"U19 H","g":"u19"},{"n":"GUÉHO Axel","c":"AC LANESTER 56","k":"U19 H","g":"u19"},{"n":"HAQUIN Timael","c":"TEAM BIKERS 22","k":"U19 H","g":"u19"},{"n":"HUBY Pierre","c":"CC UZELAIS","k":"U19 H","g":"u19"},{"n":"IHUEL Soen","c":"CC ERGUE GABERIC","k":"U19 H","g":"u19"},{"n":"KERISIT Nolan","c":"VC PAYS DE LOUDEAC","k":"U19 H","g":"u19"},{"n":"LAOUENAN Robin","c":"VS SCAEROIS","k":"U19 H","g":"u19"},{"n":"LE BARH Kylann","c":"VS SCAEROIS","k":"U19 H","g":"u19"},{"n":"LE BELLEC LEENAERT Louis","c":"TEAM COTE DE GRANIT ROSE","k":"U19 H","g":"u19"},{"n":"LE BRAS Bastien","c":"US LA GACILLY CYCLISME","k":"U19 H","g":"u19"},{"n":"LE DU Thomas","c":"VS SCAEROIS","k":"U19 H","g":"u19"},{"n":"LE FOLL Teo","c":"AULNE OLYMPIQUE CYCLISTE","k":"U19 H","g":"u19"},{"n":"LE LAY Mathéo","c":"UC BRIOCHINE","k":"U19 H","g":"u19"},{"n":"LOHEZIC Mael","c":"CAMORS VTT","k":"U19 H","g":"u19"},{"n":"LUCAS Axel","c":"CC UZELAIS","k":"U19 H","g":"u19"},{"n":"MADEC Rafael","c":"VS PLOUMAGOAR","k":"U19 H","g":"u19"},{"n":"MOREL Nolan","c":"US VERN CYCLISME","k":"U19 H","g":"u19"},{"n":"PINARD Pierre Alexis","c":"AC NOYAL/CHATILLON FORMATION","k":"U19 H","g":"u19"},{"n":"POIRIER Ethan","c":"VC LAILLE VALLONS DE VILAINE","k":"U19 H","g":"u19"},{"n":"POUPON Lilian","c":"AC NOYAL/CHATILLON FORMATION","k":"U19 H","g":"u19"},{"n":"ROPARS Glenn","c":"TEAM XC DU LEGUER","k":"U19 H","g":"u19"},{"n":"ROUE Timeo","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"n":"SIMON Mathis","c":"LANDIVISIENNE CYCLISTE","k":"U19 H","g":"u19"},{"n":"THEAU Pacome","c":"VS RIEUXOIS 56","k":"U19 H","g":"u19"},{"n":"TRÉMELO Léopold","c":"VELOCE VANNETAIS CYCLISME","k":"U19 H","g":"u19"},{"n":"VAUGRENARD Léandre","c":"VELOCE VANNETAIS CYCLISME","k":"U19 H","g":"u19"},{"n":"ABGRALL Loen","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"n":"ATUG Bayram","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"n":"BARBIER Timothe","c":"US VERN CYCLISME","k":"U17 H","g":"u17h"},{"n":"BATAILLE Tristan","c":"US LA GACILLY CYCLISME","k":"U17 H","g":"u17h"},{"n":"BAZILLON Mewen","c":"PAYS DE FOUGERES CYCLISME","k":"U17 H","g":"u17h"},{"n":"BESNARD COLAS Ismael","c":"CC MONCONTOUR","k":"U17 H","g":"u17h"},{"n":"BINARD Ehoarn","c":"US LA GACILLY CYCLISME","k":"U17 H","g":"u17h"},{"n":"BOCQUENE Maël","c":"VELO TAUPONT","k":"U17 H","g":"u17h"},{"n":"BOISHARDY Lohan","c":"ECOLE VTT DU LIE","k":"U17 H","g":"u17h"},{"n":"BOSCHER Corentin","c":"UC BRIOCHINE","k":"U17 H","g":"u17h"},{"n":"BOUDARD Yann","c":"CC VITREEN","k":"U17 H","g":"u17h"},{"n":"CARUSO Ewen","c":"VS SCAEROIS","k":"U17 H","g":"u17h"},{"n":"CHALMEL Romain","c":"TEAM SPRINT ENERGY","k":"U17 H","g":"u17h"},{"n":"CHARRIER Titouan","c":"VC LAILLE VALLONS DE VILAINE","k":"U17 H","g":"u17h"},{"n":"CHENARD Ethan","c":"VCS BETTONNAIS","k":"U17 H","g":"u17h"},{"n":"CHEROT ZHU Odilon","c":"CC LIFFRE","k":"U17 H","g":"u17h"},{"n":"CHOFFAT Justin","c":"REDON OC","k":"U17 H","g":"u17h"},{"n":"CLEMENT Emilien","c":"AC NOYAL/CHATILLON FORMATION","k":"U17 H","g":"u17h"},{"n":"CLOVIS Noham","c":"VELOCE VANNETAIS CYCLISME","k":"U17 H","g":"u17h"},{"n":"COLIN Theo","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"n":"CONAN Nolan","c":"VS SCAEROIS","k":"U17 H","g":"u17h"},{"n":"GALLOU Alexis","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"n":"GAUVRY Sacha","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"n":"GLOUX Cassandre","c":"VCS BETTONNAIS","k":"U17 H","g":"u17h"},{"n":"GOAREGUER Dewi","c":"TEAM XC DU LEGUER","k":"U17 H","g":"u17h"},{"n":"GROLIER Baptiste","c":"TEAM SPRINT ENERGY","k":"U17 H","g":"u17h"},{"n":"GROUSSAIN Enzo","c":"CYCLISME LANGUEUX TREGUEUX","k":"U17 H","g":"u17h"},{"n":"GUILLERY Warren","c":"TEAM SPRINT ENERGY","k":"U17 H","g":"u17h"},{"n":"GUILLOUX Tristan","c":"CC RENNES METROPOLE","k":"U17 H","g":"u17h"},{"n":"GÉRARD Edgar","c":"VCS BETTONNAIS","k":"U17 H","g":"u17h"},{"n":"HALL Leandre","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"n":"HAQUIN Ewen","c":"TEAM BIKERS 22","k":"U17 H","g":"u17h"},{"n":"HELO Louis","c":"UC QUIMPERLOISE","k":"U17 H","g":"u17h"},{"n":"HOUSSAIS Samuel","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"n":"JANNELLO Yann","c":"UC ALREENNE","k":"U17 H","g":"u17h"},{"n":"JEHANNO Lucas","c":"OC LOCMINE","k":"U17 H","g":"u17h"},{"n":"LABORY Ewen","c":"VS SCAEROIS","k":"U17 H","g":"u17h"},{"n":"LE BIHAN Clement","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"n":"LE BIHAN Evann","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"n":"LE COZ OLLIVIER Gaël","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"n":"LE DEVENTEC Liam","c":"TEAM SPRINT ENERGY","k":"U17 H","g":"u17h"},{"n":"LE DORS Melaine","c":"UC QUIMPERLOISE","k":"U17 H","g":"u17h"},{"n":"LE MOING Théo","c":"UC ALREENNE","k":"U17 H","g":"u17h"},{"n":"LEICK Matilin","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"n":"LOGODIN Youenn","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"n":"MACE Matheo","c":"TEAM PAYS DINAN GUINEFORT","k":"U17 H","g":"u17h"},{"n":"MAUBEC Mahé","c":"CC RENNES METROPOLE","k":"U17 H","g":"u17h"},{"n":"MESSIN Lucas","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U17 H","g":"u17h"},{"n":"ORAND BRESSET Axel","c":"ECOLE VTT DU LIE","k":"U17 H","g":"u17h"},{"n":"ORTEGA MARTIN Clement","c":"VELOCE VANNETAIS CYCLISME","k":"U17 H","g":"u17h"},{"n":"PACHOCINSKI Enzo","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U17 H","g":"u17h"},{"n":"PAJOT ORAIN Milo","c":"VC LAILLE VALLONS DE VILAINE","k":"U17 H","g":"u17h"},{"n":"PEDRON Solal","c":"CLUB CYCLISTE CHATEAUGIRON","k":"U17 H","g":"u17h"},{"n":"PINARD Baudouin","c":"AC NOYAL/CHATILLON FORMATION","k":"U17 H","g":"u17h"},{"n":"QUERO Alexis","c":"CYCLISME LANGUEUX TREGUEUX","k":"U17 H","g":"u17h"},{"n":"QUINTIN Leon","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"n":"RANNOU LE BLOAS Glenn","c":"UC CARHAIX","k":"U17 H","g":"u17h"},{"n":"RANNOU Raphael","c":"CC ERGUE GABERIC","k":"U17 H","g":"u17h"},{"n":"ROMEUR Elouan","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U17 H","g":"u17h"},{"n":"ROUDAUT Melvin","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U17 H","g":"u17h"},{"n":"SALGUES Noe","c":"AC NOYAL/CHATILLON FORMATION","k":"U17 H","g":"u17h"},{"n":"SAUVE Louison","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"n":"TREHIN Lucas","c":"OC LOCMINE","k":"U17 H","g":"u17h"},{"n":"VAILLANT Sacha","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"n":"BAZILLON Manoe","c":"PAYS DE FOUGERES CYCLISME","k":"U15 H","g":"u15"},{"n":"BECU HEULOT Solène","c":"OC CYCL.CESSONNAIS","k":"U15 F","g":"u15"},{"n":"BELLANGER Romain","c":"UC PAYS DE JOSSELIN","k":"U15 H","g":"u15"},{"n":"BESNARD Clement","c":"VS QUIMPEROIS","k":"U15 H","g":"u15"},{"n":"BLANCHARD Eloann","c":"VTT COTES D'ARMOR HILLION","k":"U15 H","g":"u15"},{"n":"BONNET Louis","c":"VC PLELANAIS","k":"U15 H","g":"u15"},{"n":"BOUEDO BURBAN Gabin","c":"OC LOCMINE","k":"U15 H","g":"u15"},{"n":"BOURET Neal","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"n":"BROUARD Elie","c":"VTT COTES D'ARMOR HILLION","k":"U15 H","g":"u15"},{"n":"BROUARD Naomie","c":"VTT COTES D'ARMOR HILLION","k":"U15 F","g":"u15"},{"n":"CHALMEL Noah","c":"VC DINANNAIS","k":"U15 H","g":"u15"},{"n":"CHENEVIERE Kleo","c":"CLUB CYCLISTE CHATEAUGIRON","k":"U15 F","g":"u15"},{"n":"CHEVREL Théo","c":"VCS BETTONNAIS","k":"U15 H","g":"u15"},{"n":"COTTEAUX Eli","c":"CLUB CYCLISTE CHATEAUGIRON","k":"U15 H","g":"u15"},{"n":"CUTULLIC Léon","c":"MOELAN CYCLO CLUB","k":"U15 H","g":"u15"},{"n":"EUDES Hippolyte","c":"VTT ST THURIAL BROCELIANDE","k":"U15 H","g":"u15"},{"n":"FLAGEUL Briac","c":"VC PAYS DE LOUDEAC","k":"U15 H","g":"u15"},{"n":"GARIDO ALLEE Axelle","c":"AC PAYS DE BAUD","k":"U15 F","g":"u15"},{"n":"GARNIER Pierre","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"n":"GAUVRY Agathe","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 F","g":"u15"},{"n":"GAUVRY Juliette","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 F","g":"u15"},{"n":"GERARD MARTIN Sohann","c":"TEAM SPRINT ENERGY","k":"U15 H","g":"u15"},{"n":"GREAUX Noah","c":"VS SCAEROIS","k":"U15 H","g":"u15"},{"n":"GRIMAULT Axel","c":"PAYS DE FOUGERES CYCLISME","k":"U15 H","g":"u15"},{"n":"GUILLERME Gaëtan","c":"CC RENNES METROPOLE","k":"U15 H","g":"u15"},{"n":"GUILLOT Mathis","c":"CLUB CYCLISTE CHATEAUGIRON","k":"U15 H","g":"u15"},{"n":"HENRY Olympe","c":"CC ERGUE GABERIC","k":"U15 F","g":"u15"},{"n":"HENRYE SEYDOUX Capucin","c":"CC LIFFRE","k":"U15 H","g":"u15"},{"n":"JAGLIN Corentin","c":"CC UZELAIS","k":"U15 H","g":"u15"},{"n":"JAGLIN Étienne","c":"CC UZELAIS","k":"U15 H","g":"u15"},{"n":"JAOUEN Mathieu","c":"TEAM SPRINT ENERGY","k":"U15 H","g":"u15"},{"n":"JOUVROT Nils","c":"CC MONCONTOUR","k":"U15 H","g":"u15"},{"n":"JUBERT Apolline","c":"CC ERGUE GABERIC","k":"U15 F","g":"u15"},{"n":"KERLOUET Jules","c":"EC PLESTIN PAYS TREGOR","k":"U15 H","g":"u15"},{"n":"KERSUZAN Eden","c":"EC PLUVIGNOISE","k":"U15 H","g":"u15"},{"n":"LAVIGNE Valentine","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 F","g":"u15"},{"n":"LE BRAS Imran","c":"EC PLESTIN PAYS TREGOR","k":"U15 H","g":"u15"},{"n":"LE CORRE Nathéo","c":"CC PLANCOETIN","k":"U15 H","g":"u15"},{"n":"LE DROGUEN Tyago","c":"VELOCE VANNETAIS CYCLISME","k":"U15 H","g":"u15"},{"n":"LE FOLL Arthur","c":"AULNE OLYMPIQUE CYCLISTE","k":"U15 H","g":"u15"},{"n":"LE GALL Ewen","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 H","g":"u15"},{"n":"LE GALLOUDEC Aodran","c":"AC PAYS DE BAUD","k":"U15 H","g":"u15"},{"n":"LE GOFF Timeo","c":"CC ERGUE GABERIC","k":"U15 H","g":"u15"},{"n":"LE HIR Maëly","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U15 F","g":"u15"},{"n":"LE MARRE Soan","c":"AC LANESTER 56","k":"U15 H","g":"u15"},{"n":"LE MOIGNE Maxence","c":"VS SCAEROIS","k":"U15 H","g":"u15"},{"n":"LE MOING Maël","c":"UC ALREENNE","k":"U15 H","g":"u15"},{"n":"LEGROUX Lenny","c":"UC CARHAIX","k":"U15 H","g":"u15"},{"n":"LEPRESTRE Elwann","c":"OC CYCL.CESSONNAIS","k":"U15 H","g":"u15"},{"n":"LERAY Jules","c":"US VERN CYCLISME","k":"U15 H","g":"u15"},{"n":"LIGER Timothee","c":"OC CYCL.CESSONNAIS","k":"U15 H","g":"u15"},{"n":"LOISANCE Louwen","c":"CC LIFFRE","k":"U15 H","g":"u15"},{"n":"LOUPIAC Alexis","c":"CC ERGUE GABERIC","k":"U15 H","g":"u15"},{"n":"LUCAS Antoine","c":"CC UZELAIS","k":"U15 H","g":"u15"},{"n":"MAUGER Lucas","c":"CC LIFFRE","k":"U15 H","g":"u15"},{"n":"MOREAU Robin","c":"TEAM SPRINT ENERGY","k":"U15 H","g":"u15"},{"n":"MORVAN Louann","c":"EC PAYS DU LEFF","k":"U15 F","g":"u15"},{"n":"MOUSSU Hugo","c":"CC VITREEN","k":"U15 H","g":"u15"},{"n":"OLIVRY Aodren","c":"TEAM TED DIT AUTISME","k":"U15 H","g":"u15"},{"n":"OLLIVIER Victor","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"n":"PALMEN Adam","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"n":"PASQUE PIED Paul","c":"US VERN CYCLISME","k":"U15 H","g":"u15"},{"n":"PEURON Baptiste","c":"AC PAYS DE BAUD","k":"U15 H","g":"u15"},{"n":"PICOL Nathan","c":"MOELAN CYCLO CLUB","k":"U15 H","g":"u15"},{"n":"POTTIER Ruben","c":"CC PLANCOETIN","k":"U15 H","g":"u15"},{"n":"QUERO Maël","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 H","g":"u15"},{"n":"RIOT Félicien","c":"UC ALREENNE","k":"U15 H","g":"u15"},{"n":"RUZ Amaël","c":"VELOCE VANNETAIS CYCLISME","k":"U15 H","g":"u15"},{"n":"THEAU Julian","c":"VS RIEUXOIS 56","k":"U15 H","g":"u15"},{"n":"TILLY Josselin","c":"EC PLESTIN PAYS TREGOR","k":"U15 H","g":"u15"},{"n":"VERARDO Ronan","c":"UC QUIMPERLOISE","k":"U15 H","g":"u15"},{"n":"VERRON Marc","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"n":"JUBERT Apolline","c":"CC ERGUE GABERIC","k":"Relais Mixte","g":"relais"},{"n":"IHUEL Soen","c":"CC ERGUE GABERIC","k":"Relais Mixte","g":"relais"},{"n":"LOUPIAC Alexis","c":"CC ERGUE GABERIC","k":"Relais Mixte","g":"relais"},{"n":"RANNOU Raphael","c":"CC ERGUE GABERIC","k":"Relais Mixte","g":"relais"},{"n":"PERRIN Idriel","c":"CC LIFFRE","k":"Relais Mixte","g":"relais"},{"n":"BIORET Martin","c":"CC LIFFRE","k":"Relais Mixte","g":"relais"},{"n":"CHEROT ZHU Odilon","c":"CC LIFFRE","k":"Relais Mixte","g":"relais"},{"n":"HENRYE SEYDOUX Oswald","c":"CC LIFFRE","k":"Relais Mixte","g":"relais"},{"n":"CHENEVIERE Kleo","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Relais Mixte","g":"relais"},{"n":"GUILLOT Mathis","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Relais Mixte","g":"relais"},{"n":"PEDRON Solal","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Relais Mixte","g":"relais"},{"n":"TIGEOT Bernard","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Relais Mixte","g":"relais"},{"n":"GAUVRY Juliette","c":"CYCLISME LANGUEUX TREGUEUX","k":"Relais Mixte","g":"relais"},{"n":"GROUSSAIN Enzo","c":"CYCLISME LANGUEUX TREGUEUX","k":"Relais Mixte","g":"relais"},{"n":"QUERO Alexis","c":"CYCLISME LANGUEUX TREGUEUX","k":"Relais Mixte","g":"relais"},{"n":"QUERO Maël","c":"CYCLISME LANGUEUX TREGUEUX","k":"Relais Mixte","g":"relais"},{"n":"YANNIC Erell","c":"EC LANDERNEAU","k":"Relais Mixte","g":"relais"},{"n":"ABGRALL Loen","c":"EC LANDERNEAU","k":"Relais Mixte","g":"relais"},{"n":"GALLOU Alexis","c":"EC LANDERNEAU","k":"Relais Mixte","g":"relais"},{"n":"VAILLANT Sacha","c":"EC LANDERNEAU","k":"Relais Mixte","g":"relais"},{"n":"LEICK Matilin","c":"EC LANDERNEAU","k":"Relais · Remp.","g":"relais"},{"n":"YANNIC Erwan","c":"EC LANDERNEAU","k":"Relais · Remp.","g":"relais"},{"n":"AVELINE Enora","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"LE GUILLOUX Lana","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"LOHEZIC LE PALLEC Léa","c":"OC LOCMINE","k":"Relais · Remp.","g":"relais"},{"n":"BALBOUS Nathanael","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"BOUEDO BURBAN Gabin","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"CHEMILLÉ Nathan","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"COUGOULAT LE STUNFF Noé","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"LE PALLEC Mathis","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"TREHIN Lucas","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"CALVEZ Robin","c":"OC LOCMINE","k":"Relais · Remp.","g":"relais"},{"n":"RIGAUX Alizee","c":"TEAM SPRINT ENERGY","k":"Relais Mixte","g":"relais"},{"n":"GROLIER Baptiste","c":"TEAM SPRINT ENERGY","k":"Relais Mixte","g":"relais"},{"n":"GUILLERY Warren","c":"TEAM SPRINT ENERGY","k":"Relais Mixte","g":"relais"},{"n":"OLLIVIER Gurvan","c":"TEAM SPRINT ENERGY","k":"Relais Mixte","g":"relais"},{"n":"BOSCHER Joris","c":"TEAM SPRINT ENERGY","k":"Relais · Remp.","g":"relais"},{"n":"MELLIER Zélia","c":"TEAM TED DIT AUTISME","k":"Relais Mixte","g":"relais"},{"n":"FORTIN Jules","c":"TEAM TED DIT AUTISME","k":"Relais Mixte","g":"relais"},{"n":"OLIVRY Aodren","c":"TEAM TED DIT AUTISME","k":"Relais Mixte","g":"relais"},{"n":"OLIVRY Manuel","c":"TEAM TED DIT AUTISME","k":"Relais Mixte","g":"relais"},{"n":"PARLOT Thibaut","c":"TEAM TED DIT AUTISME","k":"Relais · Remp.","g":"relais"},{"n":"ROUILLON Lilwenn","c":"UC ALREENNE","k":"Relais Mixte","g":"relais"},{"n":"JANNELLO Yann","c":"UC ALREENNE","k":"Relais Mixte","g":"relais"},{"n":"LE MOING Théo","c":"UC ALREENNE","k":"Relais Mixte","g":"relais"},{"n":"MARCHAND Antonin","c":"UC ALREENNE","k":"Relais Mixte","g":"relais"},{"n":"AGUILLON Penelope","c":"US VERN CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"BARBIER Timothe","c":"US VERN CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"GERARD MARTIN Ewen","c":"US VERN CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"LUCAS Timeo","c":"US VERN CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"POULY Quentin","c":"VC DE L'EVRON COETMIEUX","k":"Relais Mixte","g":"relais"},{"n":"FERIR Katell","c":"VC LAILLE VALLONS DE VILAINE","k":"Relais Mixte","g":"relais"},{"n":"FERIR Arthur","c":"VC LAILLE VALLONS DE VILAINE","k":"Relais Mixte","g":"relais"},{"n":"GARNIER Pierre","c":"VC LAILLE VALLONS DE VILAINE","k":"Relais Mixte","g":"relais"},{"n":"PAJOT ORAIN Milo","c":"VC LAILLE VALLONS DE VILAINE","k":"Relais Mixte","g":"relais"},{"n":"LE COUEDIC HENIN Noemie","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"LEBRETON Eloane","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"ATUG Bayram","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"FLAGEUL Briac","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"GARNIER Matteo","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"GIRARD Lou","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"LE GOFF Hugo","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"SAUVE Louison","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"CHEDALEUX Alana","c":"VELOCE VANNETAIS CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"ORTEGA MARTIN Clement","c":"VELOCE VANNETAIS CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"PERRAUD Christopher","c":"VELOCE VANNETAIS CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"TRÉMELO Léopold","c":"VELOCE VANNETAIS CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"ORTEGA MARTIN Thibault","c":"VELOCE VANNETAIS CYCLISME","k":"Relais · Remp.","g":"relais"}];
+    const ENGAGES_LIST = [{"d":1,"n":"JUTEL Paul François","c":"VELOPLAIZ","k":"Élite","g":"elite_open"},{"d":2,"n":"DAVID Nicolas","c":"CC ERGUE GABERIC","k":"Open 1","g":"elite_open"},{"d":3,"n":"HENRYE SEYDOUX Oswald","c":"CC LIFFRE","k":"Open 1","g":"elite_open"},{"d":4,"n":"JOUANOLLE Mael","c":"TEAM LA CREPE DE BROCELIANDE","k":"Open 1","g":"elite_open"},{"d":5,"n":"TANGUY Louis","c":"ACT CYCLING","k":"Open 1","g":"elite_open"},{"d":6,"n":"BOSCHER Joris","c":"TEAM SPRINT ENERGY","k":"Open 1","g":"elite_open"},{"d":7,"n":"GUERILLON Enzo","c":"TEAM SPRINT ENERGY","k":"Open 1","g":"elite_open"},{"d":8,"n":"POULY Quentin","c":"VC DE L'EVRON COETMIEUX","k":"Open 1","g":"elite_open"},{"d":9,"n":"DREANO Victor","c":"VC PAYS DE LORIENT","k":"Open 1","g":"elite_open"},{"d":10,"n":"GARNIER Matteo","c":"VC PAYS DE LOUDEAC","k":"Open 1","g":"elite_open"},{"d":11,"n":"LE BOURHIS Pierre","c":"VC PAYS DE LOUDEAC","k":"Open 1","g":"elite_open"},{"d":12,"n":"ROUINSARD Felix","c":"VC PAYS DE LOUDEAC","k":"Open 1","g":"elite_open"},{"d":13,"n":"LE BIGOT Alexandre","c":"AC PAYS DE BAUD","k":"Open 2","g":"elite_open"},{"d":14,"n":"MAUDOUIT Olivier","c":"ASPTT RENNES CYCLISME","k":"Open 2","g":"elite_open"},{"d":15,"n":"HUBY Thomas","c":"CC UZELAIS","k":"Open 2","g":"elite_open"},{"d":16,"n":"BATTEUX Yoann","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Open 2","g":"elite_open"},{"d":17,"n":"GUILLEMET Axel","c":"EC QUEVENOISE","k":"Open 2","g":"elite_open"},{"d":18,"n":"GUILLEMET Timothe","c":"EC QUEVENOISE","k":"Open 2","g":"elite_open"},{"d":19,"n":"GUILLEMOT Nathan","c":"EC QUEVENOISE","k":"Open 2","g":"elite_open"},{"d":20,"n":"LE DEVEHAT Yoann","c":"EC QUEVENOISE","k":"Open 2","g":"elite_open"},{"d":21,"n":"PITHON Karl","c":"LA CLIQUE CYCLING TEAM","k":"Open 2","g":"elite_open"},{"d":22,"n":"MOISAN Killian","c":"OC LOCMINE","k":"Open 2","g":"elite_open"},{"d":23,"n":"FILLAUT Miguel","c":"TEAM SPRINT ENERGY","k":"Open 2","g":"elite_open"},{"d":24,"n":"MELLIER Alexandre","c":"TEAM SPRINT ENERGY","k":"Open 2","g":"elite_open"},{"d":25,"n":"OLLIVIER Gurvan","c":"TEAM SPRINT ENERGY","k":"Open 2","g":"elite_open"},{"d":26,"n":"LUCAS Timeo","c":"US VERN CYCLISME","k":"Open 2","g":"elite_open"},{"d":27,"n":"LE FUR Dylan","c":"VC PAYS DE LORIENT","k":"Open 2","g":"elite_open"},{"d":28,"n":"LE GOFF Hugo","c":"VC PAYS DE LOUDEAC","k":"Open 2","g":"elite_open"},{"d":29,"n":"LUCAS Maël","c":"VC PLELANAIS","k":"Open 2","g":"elite_open"},{"d":30,"n":"MONTREUIL Nolan","c":"VC PLELANAIS","k":"Open 2","g":"elite_open"},{"d":31,"n":"PASCO Victor","c":"VS QUIMPEROIS","k":"Open 2","g":"elite_open"},{"d":32,"n":"LECLERCQ Julien","c":"CC GUIDELOIS","k":"Open 3","g":"elite_open"},{"d":33,"n":"LE BITTER Youenn","c":"CC RENNES METROPOLE","k":"Open 3","g":"elite_open"},{"d":34,"n":"LESGO Mathias","c":"DYNAMIC BIKE LOCMINE","k":"Open 3","g":"elite_open"},{"d":35,"n":"BAUDEMONT Theo","c":"EMERAUDE CYCLING TEAM","k":"Open 3","g":"elite_open"},{"d":36,"n":"DERVILY Romain","c":"EMERAUDE CYCLING TEAM","k":"Open 3","g":"elite_open"},{"d":37,"n":"COUGOULAT LE STUNFF Noé","c":"OC LOCMINE","k":"Open 3","g":"elite_open"},{"d":38,"n":"LE PALLEC Mathis","c":"OC LOCMINE","k":"Open 3","g":"elite_open"},{"d":39,"n":"PRUD'HOMME Herve","c":"TEAM COTE DE GRANIT ROSE","k":"Open 3","g":"elite_open"},{"d":40,"n":"GUEDARD Sam","c":"TEAM SPRINT ENERGY","k":"Open 3","g":"elite_open"},{"d":41,"n":"GUEROC Alexis","c":"VC PLELANAIS","k":"Open 3","g":"elite_open"},{"d":42,"n":"PAVOINE Julien","c":"VELOCE VANNETAIS CYCLISME","k":"Open 3","g":"elite_open"},{"d":43,"n":"PERRAUD Christopher","c":"VELOCE VANNETAIS CYCLISME","k":"Open 3","g":"elite_open"},{"d":44,"n":"JESTIN Nolan","c":"VS DRENNECOIS","k":"Open 3","g":"elite_open"},{"d":45,"n":"BOURHIS Julien","c":"VS SCAEROIS","k":"Open 3","g":"elite_open"},{"d":50,"n":"HUBY Jean Michel","c":"CC UZELAIS","k":"Access 1","g":"access"},{"d":51,"n":"CHOUPAUX Ronan","c":"EC PLUVIGNOISE","k":"Access 1","g":"access"},{"d":52,"n":"LEDUC Fabien","c":"OBOBIKE","k":"Access 1","g":"access"},{"d":53,"n":"LE PARC Quentin","c":"OC LOCMINE","k":"Access 1","g":"access"},{"d":54,"n":"TOULLEC David","c":"TEAM ALLROADS 56","k":"Access 1","g":"access"},{"d":55,"n":"COLINEAUX Maxime","c":"TEAM PODIOCOM JANZE","k":"Access 1","g":"access"},{"d":56,"n":"LOIZEAU Stephane","c":"TEAM SPRINT ENERGY","k":"Access 1","g":"access"},{"d":57,"n":"CARRIOU Thomas","c":"UC QUIMPERLOISE","k":"Access 1","g":"access"},{"d":58,"n":"BRAULT Antoine","c":"US LA GACILLY CYCLISME","k":"Access 1","g":"access"},{"d":59,"n":"ORAIN Aristide","c":"VC PLELANAIS","k":"Access 1","g":"access"},{"d":60,"n":"COLOMBEL Theo","c":"VCS BETTONNAIS","k":"Access 1","g":"access"},{"d":61,"n":"PAVOINE Stephane","c":"VELOCE VANNETAIS CYCLISME","k":"Access 1","g":"access"},{"d":62,"n":"DELABYE Théo","c":"CC BOURG BLANC","k":"Access 2","g":"access"},{"d":63,"n":"GUILLO Fabien","c":"EC QUEVENOISE","k":"Access 2","g":"access"},{"d":64,"n":"TARDIVEL Clement","c":"TEAM LA GODASSE","k":"Access 2","g":"access"},{"d":65,"n":"HERVE Thibault","c":"TEAM SPRINT ENERGY","k":"Access 2","g":"access"},{"d":66,"n":"MOREAU Maxime","c":"CC BOURG BLANC","k":"Access 3","g":"access"},{"d":67,"n":"SOURDIN Matthieu","c":"CC LIFFRE","k":"Access 3","g":"access"},{"d":68,"n":"SUET Cédric","c":"CC LIFFRE","k":"Access 3","g":"access"},{"d":69,"n":"LE GALLIC Ludovic","c":"CHASSEURS DE GOURIN","k":"Access 3","g":"access"},{"d":70,"n":"KERLOUET Erwan","c":"HERMINE CYC. DU TREGOR","k":"Access 3","g":"access"},{"d":71,"n":"KERLOUET Vincent","c":"HERMINE CYC. DU TREGOR","k":"Access 3","g":"access"},{"d":72,"n":"QUELEN Benoit","c":"HERMINE CYC. DU TREGOR","k":"Access 3","g":"access"},{"d":73,"n":"CARUSO Hadrien","c":"TEAM ARKEA","k":"Access 3","g":"access"},{"d":74,"n":"DIAS Aurelien","c":"TEAM SPRINT ENERGY","k":"Access 3","g":"access"},{"d":75,"n":"OLIVRY Manuel","c":"TEAM TED DIT AUTISME","k":"Access 3","g":"access"},{"d":76,"n":"LE CLEC'H Julien","c":"VC PAYS DE GUINGAMP 22","k":"Access 3","g":"access"},{"d":77,"n":"CHEVREL Jerome","c":"VCS BETTONNAIS","k":"Access 3","g":"access"},{"d":78,"n":"MICHEL Julien","c":"VCS BETTONNAIS","k":"Access 3","g":"access"},{"d":79,"n":"BENIS Nicolas","c":"VELO CLUB DU GOLFE SURZUR","k":"Access 3","g":"access"},{"d":80,"n":"MADEC Élie","c":"VS PLOUMAGOAR","k":"Access 3","g":"access"},{"d":81,"n":"BACHELOT Gérard","c":"ASPTT RENNES CYCLISME","k":"Access 4","g":"access"},{"d":82,"n":"FAISANT Jerome","c":"CC LIFFRE","k":"Access 4","g":"access"},{"d":83,"n":"PATY Mickael","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Access 4","g":"access"},{"d":84,"n":"TIGEOT Bernard","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Access 4","g":"access"},{"d":85,"n":"DERVILY Benoit","c":"EMERAUDE CYCLING TEAM","k":"Access 4","g":"access"},{"d":86,"n":"AVELINE Christophe","c":"KICLOS BREST METROPOLE CYCLISME","k":"Access 4","g":"access"},{"d":87,"n":"GOAREGUER Killian","c":"TEAM XC DU LEGUER","k":"Access 4","g":"access"},{"d":88,"n":"CHENARD Frederic","c":"VCS BETTONNAIS","k":"Access 4","g":"access"},{"d":89,"n":"GERARD Franck","c":"VCS BETTONNAIS","k":"Access 4","g":"access"},{"d":1,"n":"AGUILLON Penelope","c":"US VERN CYCLISME","k":"Femmes 17+","g":"femmes"},{"d":2,"n":"BASSET Camille","c":"VC PAYS DE LOUDEAC","k":"Femmes 17+","g":"femmes"},{"d":3,"n":"LE COUEDIC HENIN Noemie","c":"VC PAYS DE LOUDEAC","k":"Femmes 17+","g":"femmes"},{"d":4,"n":"LEBRETON Eloane","c":"VC PAYS DE LOUDEAC","k":"Femmes 17+","g":"femmes"},{"d":5,"n":"CONANEC Ines","c":"LA PETITE REINE DU LOCH","k":"Femmes 17+","g":"femmes"},{"d":6,"n":"KERLOC'H DAGORN Erell","c":"LA PETITE REINE DU LOCH","k":"Femmes 17+","g":"femmes"},{"d":7,"n":"AVELINE Enora","c":"OC LOCMINE","k":"Femmes 17+","g":"femmes"},{"d":8,"n":"LE GUILLOUX Lana","c":"OC LOCMINE","k":"Femmes 17+","g":"femmes"},{"d":9,"n":"BEUVE Maëlys","c":"ECOLE VTT DU LIE","k":"Femmes 17+","g":"femmes"},{"d":10,"n":"KLEINCLAUSS Coline","c":"MOELAN CYCLO CLUB","k":"Femmes 17+","g":"femmes"},{"d":11,"n":"GLON Manuella","c":"OUST LANVAUX VTT","k":"Femmes 17+","g":"femmes"},{"d":12,"n":"BREDARD Alice","c":"REDON OC","k":"Femmes 17+","g":"femmes"},{"d":13,"n":"LE HIR Alexa","c":"T.OXYGENE PLOUDAL PORTSALL","k":"Femmes 17+","g":"femmes"},{"d":14,"n":"AMICE Florine","c":"TEAM MEGRIT","k":"Femmes 17+","g":"femmes"},{"d":15,"n":"MARTIN Emeline","c":"TEAM PAYS DINAN GUINEFORT","k":"Femmes 17+","g":"femmes"},{"d":16,"n":"RIGAUX Alizee","c":"TEAM SPRINT ENERGY","k":"Femmes 17+","g":"femmes"},{"d":17,"n":"POTTIER Camille","c":"VC DE L'EVRON COETMIEUX","k":"Femmes 17+","g":"femmes"},{"d":21,"n":"BOUETARD RICHER Albane","c":"US VERN CYCLISME","k":"U17 F","g":"femmes"},{"d":22,"n":"ANNEZO Valentine","c":"VELOCE VANNETAIS CYCLISME","k":"U17 F","g":"femmes"},{"d":23,"n":"CHEDALEUX Alana","c":"VELOCE VANNETAIS CYCLISME","k":"U17 F","g":"femmes"},{"d":24,"n":"YANNIC Erell","c":"EC LANDERNEAU","k":"U17 F","g":"femmes"},{"d":25,"n":"CUTULLIC Morgane","c":"MOELAN CYCLO CLUB","k":"U17 F","g":"femmes"},{"d":26,"n":"LEPRESTRE Emma","c":"OC CYCL.CESSONNAIS","k":"U17 F","g":"femmes"},{"d":27,"n":"MELLIER Zélia","c":"TEAM TED DIT AUTISME","k":"U17 F","g":"femmes"},{"d":28,"n":"ROUILLON Lilwenn","c":"UC ALREENNE","k":"U17 F","g":"femmes"},{"d":29,"n":"FERIR Katell","c":"VC LAILLE VALLONS DE VILAINE","k":"U17 F","g":"femmes"},{"d":30,"n":"CHEVREL Lina","c":"VCS BETTONNAIS","k":"U17 F","g":"femmes"},{"d":31,"n":"JESTIN Lea","c":"VS DRENNECOIS","k":"U17 F","g":"femmes"},{"d":1,"n":"GERARD MARTIN Ewen","c":"US VERN CYCLISME","k":"U19 H","g":"u19"},{"d":2,"n":"MOREL Nolan","c":"US VERN CYCLISME","k":"U19 H","g":"u19"},{"d":3,"n":"AVELINE Lilian","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"d":4,"n":"BALBOUS Nathanael","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"d":5,"n":"CALVEZ Robin","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"d":6,"n":"CHEMILLÉ Nathan","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"d":7,"n":"ROUE Timeo","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"d":8,"n":"CONAN Enzo","c":"VS SCAEROIS","k":"U19 H","g":"u19"},{"d":9,"n":"LAOUENAN Robin","c":"VS SCAEROIS","k":"U19 H","g":"u19"},{"d":10,"n":"LE BARH Kylann","c":"VS SCAEROIS","k":"U19 H","g":"u19"},{"d":11,"n":"LE DU Thomas","c":"VS SCAEROIS","k":"U19 H","g":"u19"},{"d":12,"n":"BRIAND Come","c":"AC NOYAL/CHATILLON FORMATION","k":"U19 H","g":"u19"},{"d":13,"n":"PINARD Pierre Alexis","c":"AC NOYAL/CHATILLON FORMATION","k":"U19 H","g":"u19"},{"d":14,"n":"POUPON Lilian","c":"AC NOYAL/CHATILLON FORMATION","k":"U19 H","g":"u19"},{"d":15,"n":"DESMOTS Achille","c":"VC LAILLE VALLONS DE VILAINE","k":"U19 H","g":"u19"},{"d":16,"n":"FERIR Arthur","c":"VC LAILLE VALLONS DE VILAINE","k":"U19 H","g":"u19"},{"d":17,"n":"POIRIER Ethan","c":"VC LAILLE VALLONS DE VILAINE","k":"U19 H","g":"u19"},{"d":18,"n":"BOURBIGOT Tom","c":"CC ERGUE GABERIC","k":"U19 H","g":"u19"},{"d":19,"n":"IHUEL Soen","c":"CC ERGUE GABERIC","k":"U19 H","g":"u19"},{"d":20,"n":"COURTIN Matis","c":"CC RENNES METROPOLE","k":"U19 H","g":"u19"},{"d":21,"n":"GLÉAU Nathaël","c":"CC RENNES METROPOLE","k":"U19 H","g":"u19"},{"d":22,"n":"HUBY Pierre","c":"CC UZELAIS","k":"U19 H","g":"u19"},{"d":23,"n":"LUCAS Axel","c":"CC UZELAIS","k":"U19 H","g":"u19"},{"d":24,"n":"ANDRE Loen","c":"TEAM XC DU LEGUER","k":"U19 H","g":"u19"},{"d":25,"n":"ROPARS Glenn","c":"TEAM XC DU LEGUER","k":"U19 H","g":"u19"},{"d":26,"n":"GUERILLON Jules","c":"US LA GACILLY CYCLISME","k":"U19 H","g":"u19"},{"d":27,"n":"LE BRAS Bastien","c":"US LA GACILLY CYCLISME","k":"U19 H","g":"u19"},{"d":28,"n":"GIRARD Lou","c":"VC PAYS DE LOUDEAC","k":"U19 H","g":"u19"},{"d":29,"n":"KERISIT Nolan","c":"VC PAYS DE LOUDEAC","k":"U19 H","g":"u19"},{"d":30,"n":"TRÉMELO Léopold","c":"VELOCE VANNETAIS CYCLISME","k":"U19 H","g":"u19"},{"d":31,"n":"VAUGRENARD Léandre","c":"VELOCE VANNETAIS CYCLISME","k":"U19 H","g":"u19"},{"d":32,"n":"GUÉHO Axel","c":"AC LANESTER 56","k":"U19 H","g":"u19"},{"d":33,"n":"LE FOLL Teo","c":"AULNE OLYMPIQUE CYCLISTE","k":"U19 H","g":"u19"},{"d":34,"n":"LOHEZIC Mael","c":"CAMORS VTT","k":"U19 H","g":"u19"},{"d":35,"n":"SIMON Mathis","c":"LANDIVISIENNE CYCLISTE","k":"U19 H","g":"u19"},{"d":36,"n":"HAQUIN Timael","c":"TEAM BIKERS 22","k":"U19 H","g":"u19"},{"d":37,"n":"LE BELLEC LEENAERT Louis","c":"TEAM COTE DE GRANIT ROSE","k":"U19 H","g":"u19"},{"d":38,"n":"LE LAY Mathéo","c":"UC BRIOCHINE","k":"U19 H","g":"u19"},{"d":39,"n":"MADEC Rafael","c":"VS PLOUMAGOAR","k":"U19 H","g":"u19"},{"d":40,"n":"BESNARD Antoine","c":"VS QUIMPEROIS","k":"U19 H","g":"u19"},{"d":41,"n":"THEAU Pacome","c":"VS RIEUXOIS 56","k":"U19 H","g":"u19"},{"d":1,"n":"BARBIER Timothe","c":"US VERN CYCLISME","k":"U17 H","g":"u17h"},{"d":2,"n":"ABGRALL Loen","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"d":3,"n":"GALLOU Alexis","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"d":4,"n":"HALL Leandre","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"d":5,"n":"LEICK Matilin","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"d":6,"n":"VAILLANT Sacha","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"d":7,"n":"ATUG Bayram","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"d":8,"n":"GAUVRY Sacha","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"d":9,"n":"LE BIHAN Clement","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"d":10,"n":"LE BIHAN Evann","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"d":11,"n":"SAUVE Louison","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"d":12,"n":"COLIN Theo","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"d":13,"n":"HOUSSAIS Samuel","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"d":14,"n":"LE COZ OLLIVIER Gaël","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"d":15,"n":"LOGODIN Youenn","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"d":16,"n":"QUINTIN Leon","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"d":17,"n":"MESSIN Lucas","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U17 H","g":"u17h"},{"d":18,"n":"PACHOCINSKI Enzo","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U17 H","g":"u17h"},{"d":19,"n":"ROMEUR Elouan","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U17 H","g":"u17h"},{"d":20,"n":"ROUDAUT Melvin","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U17 H","g":"u17h"},{"d":21,"n":"CHALMEL Romain","c":"TEAM SPRINT ENERGY","k":"U17 H","g":"u17h"},{"d":22,"n":"GROLIER Baptiste","c":"TEAM SPRINT ENERGY","k":"U17 H","g":"u17h"},{"d":23,"n":"GUILLERY Warren","c":"TEAM SPRINT ENERGY","k":"U17 H","g":"u17h"},{"d":24,"n":"LE DEVENTEC Liam","c":"TEAM SPRINT ENERGY","k":"U17 H","g":"u17h"},{"d":25,"n":"CLEMENT Emilien","c":"AC NOYAL/CHATILLON FORMATION","k":"U17 H","g":"u17h"},{"d":26,"n":"PINARD Baudouin","c":"AC NOYAL/CHATILLON FORMATION","k":"U17 H","g":"u17h"},{"d":27,"n":"SALGUES Noe","c":"AC NOYAL/CHATILLON FORMATION","k":"U17 H","g":"u17h"},{"d":28,"n":"CHENARD Ethan","c":"VCS BETTONNAIS","k":"U17 H","g":"u17h"},{"d":29,"n":"GÉRARD Edgar","c":"VCS BETTONNAIS","k":"U17 H","g":"u17h"},{"d":30,"n":"GLOUX Cassandre","c":"VCS BETTONNAIS","k":"U17 H","g":"u17h"},{"d":31,"n":"CARUSO Ewen","c":"VS SCAEROIS","k":"U17 H","g":"u17h"},{"d":32,"n":"CONAN Nolan","c":"VS SCAEROIS","k":"U17 H","g":"u17h"},{"d":33,"n":"LABORY Ewen","c":"VS SCAEROIS","k":"U17 H","g":"u17h"},{"d":34,"n":"GUILLOUX Tristan","c":"CC RENNES METROPOLE","k":"U17 H","g":"u17h"},{"d":35,"n":"MAUBEC Mahé","c":"CC RENNES METROPOLE","k":"U17 H","g":"u17h"},{"d":36,"n":"GROUSSAIN Enzo","c":"CYCLISME LANGUEUX TREGUEUX","k":"U17 H","g":"u17h"},{"d":37,"n":"QUERO Alexis","c":"CYCLISME LANGUEUX TREGUEUX","k":"U17 H","g":"u17h"},{"d":38,"n":"BOISHARDY Lohan","c":"ECOLE VTT DU LIE","k":"U17 H","g":"u17h"},{"d":39,"n":"ORAND BRESSET Axel","c":"ECOLE VTT DU LIE","k":"U17 H","g":"u17h"},{"d":40,"n":"JEHANNO Lucas","c":"OC LOCMINE","k":"U17 H","g":"u17h"},{"d":41,"n":"TREHIN Lucas","c":"OC LOCMINE","k":"U17 H","g":"u17h"},{"d":42,"n":"JANNELLO Yann","c":"UC ALREENNE","k":"U17 H","g":"u17h"},{"d":43,"n":"LE MOING Théo","c":"UC ALREENNE","k":"U17 H","g":"u17h"},{"d":44,"n":"HELO Louis","c":"UC QUIMPERLOISE","k":"U17 H","g":"u17h"},{"d":45,"n":"LE DORS Melaine","c":"UC QUIMPERLOISE","k":"U17 H","g":"u17h"},{"d":46,"n":"BATAILLE Tristan","c":"US LA GACILLY CYCLISME","k":"U17 H","g":"u17h"},{"d":47,"n":"BINARD Ehoarn","c":"US LA GACILLY CYCLISME","k":"U17 H","g":"u17h"},{"d":48,"n":"CHARRIER Titouan","c":"VC LAILLE VALLONS DE VILAINE","k":"U17 H","g":"u17h"},{"d":49,"n":"PAJOT ORAIN Milo","c":"VC LAILLE VALLONS DE VILAINE","k":"U17 H","g":"u17h"},{"d":50,"n":"CLOVIS Noham","c":"VELOCE VANNETAIS CYCLISME","k":"U17 H","g":"u17h"},{"d":51,"n":"ORTEGA MARTIN Clement","c":"VELOCE VANNETAIS CYCLISME","k":"U17 H","g":"u17h"},{"d":52,"n":"RANNOU Raphael","c":"CC ERGUE GABERIC","k":"U17 H","g":"u17h"},{"d":53,"n":"CHEROT ZHU Odilon","c":"CC LIFFRE","k":"U17 H","g":"u17h"},{"d":54,"n":"BESNARD COLAS Ismael","c":"CC MONCONTOUR","k":"U17 H","g":"u17h"},{"d":55,"n":"BOUDARD Yann","c":"CC VITREEN","k":"U17 H","g":"u17h"},{"d":56,"n":"PEDRON Solal","c":"CLUB CYCLISTE CHATEAUGIRON","k":"U17 H","g":"u17h"},{"d":57,"n":"BAZILLON Mewen","c":"PAYS DE FOUGERES CYCLISME","k":"U17 H","g":"u17h"},{"d":58,"n":"CHOFFAT Justin","c":"REDON OC","k":"U17 H","g":"u17h"},{"d":59,"n":"HAQUIN Ewen","c":"TEAM BIKERS 22","k":"U17 H","g":"u17h"},{"d":60,"n":"MACE Matheo","c":"TEAM PAYS DINAN GUINEFORT","k":"U17 H","g":"u17h"},{"d":61,"n":"GOAREGUER Dewi","c":"TEAM XC DU LEGUER","k":"U17 H","g":"u17h"},{"d":62,"n":"BOSCHER Corentin","c":"UC BRIOCHINE","k":"U17 H","g":"u17h"},{"d":63,"n":"RANNOU LE BLOAS Glenn","c":"UC CARHAIX","k":"U17 H","g":"u17h"},{"d":64,"n":"BOCQUENE Maël","c":"VELO TAUPONT","k":"U17 H","g":"u17h"},{"d":1,"n":"GARIDO ALLEE Axelle","c":"AC PAYS DE BAUD","k":"U15 F","g":"u15"},{"d":2,"n":"HENRY Olympe","c":"CC ERGUE GABERIC","k":"U15 F","g":"u15"},{"d":3,"n":"JUBERT Apolline","c":"CC ERGUE GABERIC","k":"U15 F","g":"u15"},{"d":4,"n":"CHENEVIERE Kleo","c":"CLUB CYCLISTE CHATEAUGIRON","k":"U15 F","g":"u15"},{"d":5,"n":"GAUVRY Agathe","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 F","g":"u15"},{"d":6,"n":"GAUVRY Juliette","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 F","g":"u15"},{"d":7,"n":"LAVIGNE Valentine","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 F","g":"u15"},{"d":8,"n":"MORVAN Louann","c":"EC PAYS DU LEFF","k":"U15 F","g":"u15"},{"d":9,"n":"BECU HEULOT Solène","c":"OC CYCL.CESSONNAIS","k":"U15 F","g":"u15"},{"d":10,"n":"LE HIR Maëly","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U15 F","g":"u15"},{"d":11,"n":"BROUARD Naomie","c":"VTT COTES D'ARMOR HILLION","k":"U15 F","g":"u15"},{"d":21,"n":"LE MARRE Soan","c":"AC LANESTER 56","k":"U15 H","g":"u15"},{"d":22,"n":"LE GALLOUDEC Aodran","c":"AC PAYS DE BAUD","k":"U15 H","g":"u15"},{"d":23,"n":"PEURON Baptiste","c":"AC PAYS DE BAUD","k":"U15 H","g":"u15"},{"d":24,"n":"LE FOLL Arthur","c":"AULNE OLYMPIQUE CYCLISTE","k":"U15 H","g":"u15"},{"d":25,"n":"LE GOFF Timeo","c":"CC ERGUE GABERIC","k":"U15 H","g":"u15"},{"d":26,"n":"LOUPIAC Alexis","c":"CC ERGUE GABERIC","k":"U15 H","g":"u15"},{"d":27,"n":"HENRYE SEYDOUX Capucin","c":"CC LIFFRE","k":"U15 H","g":"u15"},{"d":28,"n":"LOISANCE Louwen","c":"CC LIFFRE","k":"U15 H","g":"u15"},{"d":29,"n":"MAUGER Lucas","c":"CC LIFFRE","k":"U15 H","g":"u15"},{"d":30,"n":"JOUVROT Nils","c":"CC MONCONTOUR","k":"U15 H","g":"u15"},{"d":31,"n":"LE CORRE Nathéo","c":"CC PLANCOETIN","k":"U15 H","g":"u15"},{"d":32,"n":"POTTIER Ruben","c":"CC PLANCOETIN","k":"U15 H","g":"u15"},{"d":33,"n":"GUILLERME Gaëtan","c":"CC RENNES METROPOLE","k":"U15 H","g":"u15"},{"d":34,"n":"JAGLIN Corentin","c":"CC UZELAIS","k":"U15 H","g":"u15"},{"d":35,"n":"JAGLIN Étienne","c":"CC UZELAIS","k":"U15 H","g":"u15"},{"d":36,"n":"LUCAS Antoine","c":"CC UZELAIS","k":"U15 H","g":"u15"},{"d":37,"n":"MOUSSU Hugo","c":"CC VITREEN","k":"U15 H","g":"u15"},{"d":38,"n":"COTTEAUX Eli","c":"CLUB CYCLISTE CHATEAUGIRON","k":"U15 H","g":"u15"},{"d":39,"n":"GUILLOT Mathis","c":"CLUB CYCLISTE CHATEAUGIRON","k":"U15 H","g":"u15"},{"d":40,"n":"LE GALL Ewen","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 H","g":"u15"},{"d":41,"n":"QUERO Maël","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 H","g":"u15"},{"d":42,"n":"KERLOUET Jules","c":"EC PLESTIN PAYS TREGOR","k":"U15 H","g":"u15"},{"d":43,"n":"LE BRAS Imran","c":"EC PLESTIN PAYS TREGOR","k":"U15 H","g":"u15"},{"d":44,"n":"TILLY Josselin","c":"EC PLESTIN PAYS TREGOR","k":"U15 H","g":"u15"},{"d":45,"n":"KERSUZAN Eden","c":"EC PLUVIGNOISE","k":"U15 H","g":"u15"},{"d":46,"n":"CUTULLIC Léon","c":"MOELAN CYCLO CLUB","k":"U15 H","g":"u15"},{"d":47,"n":"PICOL Nathan","c":"MOELAN CYCLO CLUB","k":"U15 H","g":"u15"},{"d":48,"n":"LEPRESTRE Elwann","c":"OC CYCL.CESSONNAIS","k":"U15 H","g":"u15"},{"d":49,"n":"LIGER Timothee","c":"OC CYCL.CESSONNAIS","k":"U15 H","g":"u15"},{"d":50,"n":"BOUEDO BURBAN Gabin","c":"OC LOCMINE","k":"U15 H","g":"u15"},{"d":51,"n":"BAZILLON Manoe","c":"PAYS DE FOUGERES CYCLISME","k":"U15 H","g":"u15"},{"d":52,"n":"GRIMAULT Axel","c":"PAYS DE FOUGERES CYCLISME","k":"U15 H","g":"u15"},{"d":53,"n":"GERARD MARTIN Sohann","c":"TEAM SPRINT ENERGY","k":"U15 H","g":"u15"},{"d":54,"n":"JAOUEN Mathieu","c":"TEAM SPRINT ENERGY","k":"U15 H","g":"u15"},{"d":55,"n":"MOREAU Robin","c":"TEAM SPRINT ENERGY","k":"U15 H","g":"u15"},{"d":56,"n":"OLIVRY Aodren","c":"TEAM TED DIT AUTISME","k":"U15 H","g":"u15"},{"d":57,"n":"LE MOING Maël","c":"UC ALREENNE","k":"U15 H","g":"u15"},{"d":58,"n":"RIOT Félicien","c":"UC ALREENNE","k":"U15 H","g":"u15"},{"d":59,"n":"LEGROUX Lenny","c":"UC CARHAIX","k":"U15 H","g":"u15"},{"d":60,"n":"BELLANGER Romain","c":"UC PAYS DE JOSSELIN","k":"U15 H","g":"u15"},{"d":61,"n":"VERARDO Ronan","c":"UC QUIMPERLOISE","k":"U15 H","g":"u15"},{"d":62,"n":"LERAY Jules","c":"US VERN CYCLISME","k":"U15 H","g":"u15"},{"d":63,"n":"PASQUE PIED Paul","c":"US VERN CYCLISME","k":"U15 H","g":"u15"},{"d":64,"n":"CHALMEL Noah","c":"VC DINANNAIS","k":"U15 H","g":"u15"},{"d":65,"n":"BOURET Neal","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"d":66,"n":"GARNIER Pierre","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"d":67,"n":"OLLIVIER Victor","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"d":68,"n":"PALMEN Adam","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"d":69,"n":"VERRON Marc","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"d":70,"n":"FLAGEUL Briac","c":"VC PAYS DE LOUDEAC","k":"U15 H","g":"u15"},{"d":71,"n":"BONNET Louis","c":"VC PLELANAIS","k":"U15 H","g":"u15"},{"d":72,"n":"CHEVREL Théo","c":"VCS BETTONNAIS","k":"U15 H","g":"u15"},{"d":73,"n":"LE DROGUEN Tyago","c":"VELOCE VANNETAIS CYCLISME","k":"U15 H","g":"u15"},{"d":74,"n":"RUZ Amaël","c":"VELOCE VANNETAIS CYCLISME","k":"U15 H","g":"u15"},{"d":75,"n":"BESNARD Clement","c":"VS QUIMPEROIS","k":"U15 H","g":"u15"},{"d":76,"n":"THEAU Julian","c":"VS RIEUXOIS 56","k":"U15 H","g":"u15"},{"d":77,"n":"GREAUX Noah","c":"VS SCAEROIS","k":"U15 H","g":"u15"},{"d":78,"n":"LE MOIGNE Maxence","c":"VS SCAEROIS","k":"U15 H","g":"u15"},{"d":79,"n":"BLANCHARD Eloann","c":"VTT COTES D'ARMOR HILLION","k":"U15 H","g":"u15"},{"d":80,"n":"BROUARD Elie","c":"VTT COTES D'ARMOR HILLION","k":"U15 H","g":"u15"},{"d":81,"n":"EUDES Hippolyte","c":"VTT ST THURIAL BROCELIANDE","k":"U15 H","g":"u15"},{"d":1,"n":"AGUILLON Penelope","c":"US VERN CYCLISME","k":"Relais Mixte","g":"relais"},{"d":2,"n":"BARBIER Timothe","c":"US VERN CYCLISME","k":"Relais Mixte","g":"relais"},{"d":3,"n":"GERARD MARTIN Ewen","c":"US VERN CYCLISME","k":"Relais Mixte","g":"relais"},{"d":4,"n":"LUCAS Timeo","c":"US VERN CYCLISME","k":"Relais Mixte","g":"relais"},{"d":10,"n":"PERRIN Idriel","c":"CC LIFFRE","k":"Relais Mixte","g":"relais"},{"d":11,"n":"BIORET Martin","c":"CC LIFFRE","k":"Relais Mixte","g":"relais"},{"d":12,"n":"CHEROT ZHU Odilon","c":"CC LIFFRE","k":"Relais Mixte","g":"relais"},{"d":13,"n":"HENRYE SEYDOUX Oswald","c":"CC LIFFRE","k":"Relais Mixte","g":"relais"},{"d":15,"n":"CHENEVIERE Kleo","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Relais Mixte","g":"relais"},{"d":16,"n":"GUILLOT Mathis","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Relais Mixte","g":"relais"},{"d":17,"n":"PEDRON Solal","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Relais Mixte","g":"relais"},{"d":18,"n":"TIGEOT Bernard","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Relais Mixte","g":"relais"},{"d":20,"n":"FERIR Katell","c":"VC LAILLE VALLONS DE VILAINE","k":"Relais Mixte","g":"relais"},{"d":21,"n":"FERIR Arthur","c":"VC LAILLE VALLONS DE VILAINE","k":"Relais Mixte","g":"relais"},{"d":22,"n":"GARNIER Pierre","c":"VC LAILLE VALLONS DE VILAINE","k":"Relais Mixte","g":"relais"},{"d":23,"n":"PAJOT ORAIN Milo","c":"VC LAILLE VALLONS DE VILAINE","k":"Relais Mixte","g":"relais"},{"d":25,"n":"GAUVRY Juliette","c":"CYCLISME LANGUEUX TREGUEUX","k":"Relais Mixte","g":"relais"},{"d":26,"n":"GROUSSAIN Enzo","c":"CYCLISME LANGUEUX TREGUEUX","k":"Relais Mixte","g":"relais"},{"d":27,"n":"QUERO Alexis","c":"CYCLISME LANGUEUX TREGUEUX","k":"Relais Mixte","g":"relais"},{"d":28,"n":"QUERO Maël","c":"CYCLISME LANGUEUX TREGUEUX","k":"Relais Mixte","g":"relais"},{"d":30,"n":"JUBERT Apolline","c":"CC ERGUE GABERIC","k":"Relais Mixte","g":"relais"},{"d":31,"n":"IHUEL Soen","c":"CC ERGUE GABERIC","k":"Relais Mixte","g":"relais"},{"d":32,"n":"LOUPIAC Alexis","c":"CC ERGUE GABERIC","k":"Relais Mixte","g":"relais"},{"d":33,"n":"RANNOU Raphael","c":"CC ERGUE GABERIC","k":"Relais Mixte","g":"relais"},{"d":35,"n":"ROUILLON Lilwenn","c":"UC ALREENNE","k":"Relais Mixte","g":"relais"},{"d":36,"n":"JANNELLO Yann","c":"UC ALREENNE","k":"Relais Mixte","g":"relais"},{"d":37,"n":"LE MOING Théo","c":"UC ALREENNE","k":"Relais Mixte","g":"relais"},{"d":38,"n":"MARCHAND Antonin","c":"UC ALREENNE","k":"Relais Mixte","g":"relais"},{"d":40,"n":"RIGAUX Alizee","c":"TEAM SPRINT ENERGY","k":"Relais Mixte","g":"relais"},{"d":41,"n":"GROLIER Baptiste","c":"TEAM SPRINT ENERGY","k":"Relais Mixte","g":"relais"},{"d":42,"n":"GUILLERY Warren","c":"TEAM SPRINT ENERGY","k":"Relais Mixte","g":"relais"},{"d":43,"n":"OLLIVIER Gurvan","c":"TEAM SPRINT ENERGY","k":"Relais Mixte","g":"relais"},{"d":44,"n":"BOSCHER Joris","c":"TEAM SPRINT ENERGY","k":"Relais Mixte","g":"relais"},{"d":50,"n":"MELLIER Zélia","c":"TEAM TED DIT AUTISME","k":"Relais Mixte","g":"relais"},{"d":51,"n":"FORTIN Jules","c":"TEAM TED DIT AUTISME","k":"Relais Mixte","g":"relais"},{"d":52,"n":"OLIVRY Aodren","c":"TEAM TED DIT AUTISME","k":"Relais Mixte","g":"relais"},{"d":53,"n":"OLIVRY Manuel","c":"TEAM TED DIT AUTISME","k":"Relais Mixte","g":"relais"},{"d":54,"n":"PARLOT Thibaut","c":"TEAM TED DIT AUTISME","k":"Relais Mixte","g":"relais"},{"d":60,"n":"CHEDALEUX Alana","c":"VELOCE VANNETAIS CYCLISME","k":"Relais Mixte","g":"relais"},{"d":61,"n":"ORTEGA MARTIN Clement","c":"VELOCE VANNETAIS CYCLISME","k":"Relais Mixte","g":"relais"},{"d":62,"n":"PERRAUD Christopher","c":"VELOCE VANNETAIS CYCLISME","k":"Relais Mixte","g":"relais"},{"d":63,"n":"TRÉMELO Léopold","c":"VELOCE VANNETAIS CYCLISME","k":"Relais Mixte","g":"relais"},{"d":64,"n":"ORTEGA MARTIN Thibault","c":"VELOCE VANNETAIS CYCLISME","k":"Relais Mixte","g":"relais"},{"d":70,"n":"YANNIC Erell","c":"EC LANDERNEAU","k":"Relais Mixte","g":"relais"},{"d":71,"n":"ABGRALL Loen","c":"EC LANDERNEAU","k":"Relais Mixte","g":"relais"},{"d":72,"n":"GALLOU Alexis","c":"EC LANDERNEAU","k":"Relais Mixte","g":"relais"},{"d":73,"n":"VAILLANT Sacha","c":"EC LANDERNEAU","k":"Relais Mixte","g":"relais"},{"d":74,"n":"LEICK Matilin","c":"EC LANDERNEAU","k":"Relais Mixte","g":"relais"},{"d":75,"n":"YANNIC Erwan","c":"EC LANDERNEAU","k":"Relais Mixte","g":"relais"},{"d":81,"n":"LE COUEDIC HENIN Noemie","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"d":82,"n":"FLAGEUL Briac","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"d":83,"n":"ATUG Bayram","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"d":84,"n":"LE GOFF Hugo","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"d":90,"n":"LEBRETON Eloane","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"d":91,"n":"GARNIER Matteo","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"d":92,"n":"GIRARD Lou","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"d":93,"n":"SAUVE Louison","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"d":100,"n":"AVELINE Enora","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"d":101,"n":"COUGOULAT LE STUNFF Noé","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"d":102,"n":"TREHIN Lucas","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"d":103,"n":"CHEMILLÉ Nathan","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"d":105,"n":"LE GUILLOUX Lana","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"d":106,"n":"BALBOUS Nathanael","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"d":107,"n":"LE PALLEC Mathis","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"d":108,"n":"BOUEDO BURBAN Gabin","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"d":110,"n":"LOHEZIC LE PALLEC Léa","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"d":111,"n":"CALVEZ Robin","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"}];
 
     let activeRiderCat = "all";
     let ridersLimit = 12;
@@ -3704,12 +3792,24 @@
       const moreBtn = document.getElementById("ridersMoreBtn");
       const q = normStr(document.getElementById("riderSearchInput").value).trim();
 
-      const list = ENGAGES_LIST.filter(r => {
+      const cleanQ = q.replace(/^#/, "");
+      const isNumQ = /^\d+$/.test(cleanQ);
+
+      let list = ENGAGES_LIST.filter(r => {
         const matchCat = activeRiderCat === "all" || r.g === activeRiderCat;
         if (!matchCat) return false;
-        if (!q) return true;
-        return normStr(r.n).includes(q) || normStr(r.c).includes(q) || normStr(r.k).includes(q);
+        if (!cleanQ) return true;
+        const bibStr = String(r.d);
+        return bibStr === cleanQ || bibStr.includes(cleanQ) || normStr(r.n).includes(cleanQ) || normStr(r.c).includes(cleanQ) || normStr(r.k).includes(cleanQ);
       });
+
+      if (isNumQ) {
+        list = list.slice().sort((a, b) => {
+          const aExact = String(a.d) === cleanQ ? 0 : 1;
+          const bExact = String(b.d) === cleanQ ? 0 : 1;
+          return aExact - bExact || a.d - b.d;
+        });
+      }
 
       badge.textContent = `${list.length} engagé${list.length > 1 ? "s" : ""}`;
 
@@ -3719,13 +3819,14 @@
         return;
       }
 
-      const cap = q ? 80 : ridersLimit;
+      const cap = cleanQ ? 80 : ridersLimit;
       const visible = list.slice(0, cap);
 
       box.innerHTML = visible.map(r => {
         const isUsv = r.c.toUpperCase().includes("US VERN");
         return `
         <div class="rider-row${isUsv ? " is-usv" : ""}">
+          <span class="rider-bib" title="Dossard ${r.d}">${r.d}</span>
           <div class="rider-info">
             <div class="rider-name">${isUsv ? '<span class="usv-dot" title="US Vern Cyclisme"></span>' : ""}${r.n}</div>
             <div class="rider-club">${r.c}</div>
@@ -3956,7 +4057,7 @@
         <div class="menu-block">
           <div class="menu-block-head">
             <span class="menu-block-title"><i class="fa-solid fa-beer-mug-empty" style="color:var(--accent-text);margin-right:6px;"></i>Buvette du haut (Centre circuit)</span>
-            <span class="menu-block-tag">Boissons uniquement</span>
+            <span class="menu-block-tag">Pression &amp; boissons</span>
           </div>
           ${BUVETTE_MENU.haut.map(rowHtml).join("")}
         </div>
@@ -3965,7 +4066,10 @@
             <span class="menu-block-title"><i class="fa-solid fa-utensils" style="color:var(--accent-text);margin-right:6px;"></i>Buvette du bas &amp; Restauration</span>
             <span class="menu-block-tag">Près arrivée</span>
           </div>
+          <div class="menu-subhead">Restauration chaude &amp; crêpes</div>
           ${BUVETTE_MENU.basRepas.map(rowHtml).join("")}
+          <div class="menu-subhead">Boissons (bière bouteille)</div>
+          ${BUVETTE_MENU.basBoissons.map(rowHtml).join("")}
         </div>
         <div class="menu-foot-note">
           ${showPrice ? "" : "Tarifs affichés sur place aux comptoirs. "}${BUVETTE_MENU.paymentNote}${BUVETTE_MENU.consigneNote ? " · " + BUVETTE_MENU.consigneNote : ""}
@@ -4019,7 +4123,7 @@
           <div class="vol-contact">
             <div class="vol-contact-info">
               <div class="vol-contact-role">${c.role}</div>
-              <div class="vol-contact-name">${c.name}</div>
+              <div class="vol-contact-name">${c.name}${hasPhone ? ` · <strong>${c.phone}</strong>` : ""}</div>
             </div>
             ${hasPhone
               ? `<a href="tel:${cleanTel}" class="vol-call-btn"><i class="fa-solid fa-phone"></i> Appeler</a>`
@@ -4029,8 +4133,36 @@
 
       body.innerHTML = `
         <div class="vol-box">
-          <div class="vol-box-title"><i class="fa-solid fa-phone-volume"></i> Contacts rapides terrain</div>
+          <div class="vol-box-title"><i class="fa-solid fa-phone-volume"></i> Contacts rapides terrain (Badge)</div>
           <div class="vol-contacts-grid">${contactsHtml}</div>
+          <div class="vol-urgences">
+            <span><i class="fa-solid fa-kit-medical" style="margin-right:6px;"></i>URGENCES</span>
+            <div class="vol-urg-btns">
+              <a href="tel:18" class="vol-urg-btn">18</a>
+              <a href="tel:15" class="vol-urg-btn">15</a>
+              <a href="tel:112" class="vol-urg-btn">112</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="vol-box">
+          <div class="vol-box-title"><i class="fa-solid fa-mobile-screen-button"></i> Outils Entrées — Tap to Pay (CB) &amp; Scan QR</div>
+          <ul class="vol-list">
+            <li><strong>Équipe par entrée :</strong> min. <strong>2 smartphones Tap to Pay (CB 6 €)</strong> + <strong>1 smartphone scan QR</strong>.</li>
+            <li><strong>Tap to Pay (CB) :</strong> smartphone NFC chargé (+ batterie externe). <strong>Aucun compte à créer</strong> — téléchargez l'appli puis envoyez un message privé à <strong>Julien</strong> pour recevoir votre code d'activation club (valable 24h, actif jusqu'à dimanche).</li>
+            <li><strong>Scan QR billets :</strong> aucune application nécessaire, ouvrez simplement le lien web ci-dessous.</li>
+          </ul>
+          <div class="vol-tools-row">
+            <a href="${VOLUNTEER_CONFIG.qrScanUrl}" target="_blank" rel="noopener" class="btn-primary" style="min-height:36px;padding:7px 13px;font-size:0.75rem;">
+              <i class="fa-solid fa-qrcode"></i> Scanner les billets (Web)
+            </a>
+            <a href="${VOLUNTEER_CONFIG.t2pAndroidUrl}" target="_blank" rel="noopener" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.75rem;">
+              <i class="fa-brands fa-android"></i> Tap to Pay Android
+            </a>
+            <a href="${VOLUNTEER_CONFIG.t2pIosUrl}" target="_blank" rel="noopener" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.75rem;">
+              <i class="fa-brands fa-apple"></i> Tap to Pay iPhone
+            </a>
+          </div>
         </div>
 
         <div class="vol-box">
