@@ -451,28 +451,79 @@
     }
 
     /* =========================================================================
-       4. HERO DIRECT VIDÉO
+       4. HERO DIRECT VIDÉO (AVEC PHOTO AÉRIENNE 12155.jpg ASSOMBRIE)
        ========================================================================= */
     .live-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
       background: linear-gradient(145deg, #171B23 0%, #12151B 100%);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 22px 18px;
       margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    /* Photo drone en arrière-plan (cherche photo/12155.jpg puis 12155.jpg à la racine) */
+    .live-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image: url('photo/12155.jpg'), url('photo/12162.jpg'), url('12155.jpg'), url('12162.jpg');
+      background-size: cover;
+      background-position: center 52%;
+      background-repeat: no-repeat;
+      filter: saturate(0.82) contrast(1.06);
+      transform: scale(1.02);
+    }
+
+    /* Voile sombre directionnel pour garantir une lisibilité parfaite du texte */
+    .live-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        102deg,
+        rgba(11, 13, 16, 0.93) 0%,
+        rgba(11, 13, 16, 0.82) 52%,
+        rgba(11, 13, 16, 0.56) 100%
+      );
     }
 
     @media (min-width: 600px) {
-      .live-card { padding: 20px 24px; margin-bottom: 22px; }
+      .live-card { padding: 26px 26px; margin-bottom: 22px; }
+    }
+
+    @media (max-width: 520px) {
+      .live-card::after {
+        background: linear-gradient(
+          180deg,
+          rgba(11, 13, 16, 0.88) 0%,
+          rgba(11, 13, 16, 0.74) 55%,
+          rgba(11, 13, 16, 0.90) 100%
+        );
+      }
     }
 
     .live-meta {
+      position: relative;
+      z-index: 1;
       min-width: 0;
       flex: 1 1 200px;
+    }
+
+    .live-card .btn-primary {
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
     }
 
     .status-pill {
@@ -485,14 +536,18 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      background: var(--surface-3);
-      color: var(--text-2);
-      margin-bottom: 8px;
+      background: rgba(11, 13, 16, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      margin-bottom: 9px;
     }
 
     .status-pill.is-live {
-      background: var(--accent-soft);
-      color: var(--accent-text);
+      background: rgba(166, 28, 36, 0.28);
+      border-color: rgba(235, 103, 112, 0.38);
+      color: #FCA5A5;
     }
 
     .status-dot {
@@ -520,18 +575,20 @@
 
     .live-title {
       margin: 0;
-      font-size: 1.02rem;
+      font-size: 1.06rem;
       font-weight: 800;
       letter-spacing: -0.015em;
       color: var(--text);
       line-height: 1.28;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
     }
 
     .live-sub {
       margin: 4px 0 0;
-      font-size: 0.8rem;
-      color: var(--text-2);
-      line-height: 1.4;
+      font-size: 0.81rem;
+      color: #CBD5E1;
+      line-height: 1.42;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
     }
 
     @media (max-width: 460px) {
@@ -1479,6 +1536,569 @@
       color: var(--text-2);
     }
 
+
+    /* =========================================================================
+       14. BANDEAU "EN CE MOMENT SUR LE CIRCUIT" & BADGE COURSE EN COURS
+       ========================================================================= */
+    .now-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .now-strip:hover, .now-strip:active {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    .now-strip.is-racing {
+      border-color: rgba(166, 28, 36, 0.42);
+      background: linear-gradient(90deg, rgba(166, 28, 36, 0.12) 0%, var(--surface) 70%);
+    }
+
+    .now-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .now-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warn-text);
+      flex-shrink: 0;
+    }
+
+    .now-strip.is-racing .now-dot {
+      background: #EF4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+      animation: livePulse 1.6s infinite;
+    }
+
+    .now-strip.is-done .now-dot {
+      background: #34D399;
+    }
+
+    .now-text {
+      font-size: 0.8rem;
+      color: var(--text-2);
+      line-height: 1.35;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .now-text strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .now-arrow {
+      color: var(--text-3);
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .schedule-row.is-current {
+      background: rgba(166, 28, 36, 0.09);
+      margin: 0 -10px;
+      padding: 13px 10px;
+      border-radius: 10px;
+      border-bottom-color: transparent;
+    }
+
+    .race-now-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: 7px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      vertical-align: middle;
+    }
+
+    /* =========================================================================
+       15. TIROIRS REPLIABLES (PREMIÈRE FOIS, INFOS COUREURS, CARTE BUVETTES)
+       ========================================================================= */
+    .acc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 6px 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 600px) {
+      .acc-card { padding: 8px 22px; margin-bottom: 24px; }
+    }
+
+    .acc-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .acc-item:last-child { border-bottom: none; }
+
+    .acc-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 15px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .acc-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .acc-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .acc-item.open .acc-ico {
+      color: var(--accent-text);
+      border-color: rgba(166, 28, 36, 0.35);
+      background: var(--accent-soft);
+    }
+
+    .acc-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .acc-sub {
+      font-size: 0.74rem;
+      color: var(--text-3);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .acc-chev {
+      color: var(--text-3);
+      font-size: 0.78rem;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .acc-item.open .acc-chev {
+      transform: rotate(180deg);
+      color: var(--text);
+    }
+
+    .acc-body {
+      display: none;
+      padding: 2px 0 18px;
+    }
+
+    .acc-item.open .acc-body { display: block; }
+
+    .info-bullets {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .info-bullets.two-col { grid-template-columns: 1fr 1fr; gap: 12px; }
+    }
+
+    .info-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+
+    .info-box strong {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .info-box p {
+      margin: 0;
+      font-size: 0.77rem;
+      color: var(--text-2);
+      line-height: 1.45;
+    }
+
+    .menu-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+
+    .menu-block:last-child { margin-bottom: 0; }
+
+    .menu-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-block-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .menu-block-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--surface-3);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .menu-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      font-size: 0.79rem;
+      color: var(--text-2);
+    }
+
+    .menu-row strong {
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .menu-foot-note {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: var(--text-3);
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       16. PROLONGER L'ÉVÉNEMENT & ACCÈS BÉNÉVOLES CACHÉ
+       ========================================================================= */
+    .after-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 600px) {
+      .after-strip { padding: 20px 24px; margin-bottom: 24px; }
+    }
+
+    .after-text { flex: 1 1 220px; min-width: 0; }
+    .after-title { font-size: 0.92rem; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+    .after-desc { font-size: 0.78rem; color: var(--text-2); line-height: 1.45; }
+    .after-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .footer-vol-link {
+      background: transparent;
+      border: none;
+      color: var(--text-3);
+      font-size: 0.72rem;
+      cursor: pointer;
+      padding: 6px 8px;
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.72;
+      transition: opacity 0.16s ease, color 0.16s ease;
+    }
+
+    .footer-vol-link:hover { opacity: 1; color: var(--text-2); }
+
+    /* Contenu Modale Bénévoles */
+    .vol-body {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .vol-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .vol-box.alert-box {
+      border-color: rgba(166, 28, 36, 0.35);
+      background: linear-gradient(180deg, rgba(166, 28, 36, 0.08) 0%, var(--surface-2) 100%);
+    }
+
+    .vol-box-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vol-box-title i { color: var(--accent-text); }
+
+    .vol-contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .vol-contacts-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .vol-contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .vol-contact-info { min-width: 0; }
+    .vol-contact-role { font-size: 0.78rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .vol-contact-name { font-size: 0.72rem; color: var(--text-2); margin-top: 2px; }
+
+    .vol-call-btn {
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .vol-call-btn:hover { background: var(--accent); border-color: var(--accent); }
+    .vol-call-btn.pending { opacity: 0.55; pointer-events: none; font-weight: 600; }
+
+    .vol-list {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 0.78rem;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .vol-list li { margin-bottom: 5px; }
+    .vol-list li:last-child { margin-bottom: 0; }
+    .vol-list strong { color: var(--text); }
+
+    .ticket-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .t-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .t-pill.spect { background: rgba(30, 58, 138, 0.35); border-color: rgba(96, 165, 250, 0.35); color: #DBEAFE; }
+    .t-pill.vip   { background: rgba(212, 175, 55, 0.14); border-color: rgba(212, 175, 55, 0.4); color: #FDE68A; }
+
+    /* Toast discret */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: #1E242E;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1500;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+
+    .live-modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .live-tab-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-2);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .live-tab-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(166, 28, 36, 0.5);
+      color: var(--text);
+    }
+
+    .results-links-list {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .result-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .result-link-card:hover {
+      background: var(--surface-3);
+      border-color: var(--border-strong);
+    }
+
+    .result-link-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .result-link-sub {
+      font-size: 0.75rem;
+      color: var(--text-2);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+
+    .rider-row.is-usv {
+      border-color: rgba(166, 28, 36, 0.42);
+      background: linear-gradient(90deg, rgba(166, 28, 36, 0.10) 0%, var(--surface-2) 60%);
+    }
+
+    .usv-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-text);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .riders-more-btn {
+      width: 100%;
+      margin-top: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .riders-more-btn:hover {
+      background: var(--surface-3);
+      border-color: var(--border-strong);
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1495,6 +2115,9 @@
         </div>
       </a>
       <div class="topbar-actions">
+        <button type="button" class="icon-btn" onclick="shareGuide()" aria-label="Partager ce guide" title="Partager le guide">
+          <i class="fa-solid fa-arrow-up-from-bracket"></i>
+        </button>
         <a href="https://www.instagram.com/usvern.cyclisme" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
           <i class="fa-brands fa-instagram"></i>
         </a>
@@ -1565,6 +2188,15 @@
       </button>
     </section>
 
+    <!-- 2 BIS. BANDEAU AUTOMATIQUE "EN CE MOMENT SUR LE CIRCUIT" -->
+    <div class="now-strip" id="nowStrip" onclick="document.getElementById('section-programme').scrollIntoView({behavior:'smooth'})" role="button" tabindex="0">
+      <div class="now-left">
+        <span class="now-dot" id="nowDot"></span>
+        <div class="now-text" id="nowText">Prochain temps fort : <strong>Relais Mixte des Clubs</strong> · Samedi 15h00</div>
+      </div>
+      <i class="fa-solid fa-chevron-right now-arrow"></i>
+    </div>
+
     <!-- 3. RACCOURCIS RAPIDES -->
     <div class="quick-grid">
       <a href="#section-plan" onclick="openCircuitAndFocus('food')" class="quick-item">
@@ -1618,6 +2250,75 @@
         </div>
       </div>
     </div>
+
+    <!-- 4 BIS. TIROIRS REPLIABLES (ZÉRO SURCHARGE VISUELLE, 100% UTILE) -->
+    <section class="acc-card" aria-label="Infos pratiques dépliables">
+
+      <!-- TIROIR 1 : PREMIÈRE FOIS EN CYCLO-CROSS ? -->
+      <div class="acc-item" id="accFirstTime">
+        <button type="button" class="acc-btn" onclick="toggleAcc('accFirstTime')" aria-expanded="false">
+          <div class="acc-head-left">
+            <span class="acc-ico"><i class="fa-regular fa-compass"></i></span>
+            <div>
+              <div class="acc-title">Première fois en cyclo-cross ?</div>
+              <div class="acc-sub">Comprendre les règles et les 3 meilleurs spots sur le circuit</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-down acc-chev"></i>
+        </button>
+        <div class="acc-body">
+          <div class="info-bullets two-col">
+            <div class="info-box">
+              <strong>Pourquoi une durée en minutes ?</strong>
+              <p>Les arbitres calculent le nombre exact de tours après les 2 premiers passages pour coller à la durée officielle (20 à 60 min selon la catégorie).</p>
+            </div>
+            <div class="info-box">
+              <strong>Changements de vélo façon F1</strong>
+              <p>À chaque tour, les coureurs peuvent passer au poste de dépannage pour échanger leur vélo en quelques secondes (nettoyage à sec uniquement ce week-end).</p>
+            </div>
+            <div class="info-box">
+              <strong>Les 3 meilleurs spots spectateurs</strong>
+              <p><strong>1. Virage des supporters</strong> (au niveau des virages du dévers, ambiance garantie) · <strong>2. Planches &amp; escaliers</strong> (technique au cœur du tracé) · <strong>3. Allée d'arrivée &amp; podium</strong> (sprint final).</p>
+            </div>
+            <div class="info-box">
+              <strong>Sécurité sur le bord du tracé</strong>
+              <p>Restez toujours derrière les rubalises et traversez uniquement aux passages spectateurs indiqués entre deux coureurs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIROIR 2 : INFOS COUREURS & ÉQUIPES -->
+      <div class="acc-item" id="accRiders">
+        <button type="button" class="acc-btn" onclick="toggleAcc('accRiders')" aria-expanded="false">
+          <div class="acc-head-left">
+            <span class="acc-ico"><i class="fa-solid fa-person-biking"></i></span>
+            <div>
+              <div class="acc-title">Infos coureurs &amp; équipes</div>
+              <div class="acc-sub">Dossards, reconnaissances, appel, vestiaires &amp; poste technique</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-down acc-chev"></i>
+        </button>
+        <div class="acc-body" id="ridersInfoContainer"></div>
+      </div>
+
+      <!-- TIROIR 3 : CARTE BUVETTES & RESTAURATION (DIMANCHE) -->
+      <div class="acc-item" id="accMenu">
+        <button type="button" class="acc-btn" onclick="toggleAcc('accMenu')" aria-expanded="false">
+          <div class="acc-head-left">
+            <span class="acc-ico"><i class="fa-solid fa-utensils"></i></span>
+            <div>
+              <div class="acc-title">Carte Buvettes &amp; Restauration · Dimanche</div>
+              <div class="acc-sub">Buvette du haut (boissons) · Buvette du bas (repas chauds) · CB &amp; espèces</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-down acc-chev"></i>
+        </button>
+        <div class="acc-body" id="buvetteMenuContainer"></div>
+      </div>
+
+    </section>
 
     <!-- =========================================================================
          5. PLANS DU SITE (CIRCUIT 2,7 KM + PARKINGS PUBLIC + PARKINGS COUREURS)
@@ -1745,7 +2446,7 @@
           <i class="fa-solid fa-utensils"></i>
           <div>
             <strong>Buvette du bas &amp; Repas · Dimanche</strong>
-            <span>Boissons + restauration chaude (galettes-saucisses, frites, crêpes).</span>
+            <span>Boissons + restauration chaude et food-trucks (galettes-saucisses, frites, crêpes).</span>
           </div>
         </div>
       </div>
@@ -1760,67 +2461,70 @@
           <span class="eyebrow">Compétition FFC</span>
           <h2 class="section-title">Programme &amp; Horaires</h2>
         </div>
+        <button type="button" class="btn-ghost" style="min-height:34px;padding:6px 12px;font-size:0.75rem;" onclick="openResults()">
+          <i class="fa-solid fa-trophy"></i> Résultats
+        </button>
       </div>
 
       <div class="day-tabs">
-        <button type="button" class="day-tab" id="tabSat" onclick="switchDay('sat')">
+        <button type="button" class="day-tab active" id="tabSat" onclick="switchDay('sat')">
           <strong>Samedi 5 déc.</strong>
           <span>Entrée gratuite</span>
         </button>
-        <button type="button" class="day-tab active" id="tabSun" onclick="switchDay('sun')">
+        <button type="button" class="day-tab" id="tabSun" onclick="switchDay('sun')">
           <strong>Dimanche 6 déc.</strong>
           <span>6 € · Gratuit -12 ans</span>
         </button>
       </div>
 
       <!-- SAMEDI -->
-      <div id="panelSat" class="hidden">
+      <div id="panelSat">
         <div class="schedule-list">
-          <div class="schedule-row">
+          <div class="schedule-row" data-race-id="sat_relais">
             <div class="schedule-time">15h00</div>
             <div>
               <div class="schedule-name">Relais Mixte des Clubs</div>
-              <div class="schedule-meta">Équipes de 4 coureurs par club (U15/U17, U19, Féminine, Senior/U23) · 1 tour par relayeur.</div>
+              <div class="schedule-meta">~30 min · Équipes de 4 coureurs par club (14 clubs engagés) · 1 tour par relayeur.</div>
             </div>
           </div>
         </div>
         <div class="day-note">
-          Accès libre sans billet samedi après-midi. Les buvettes et la restauration seront ouvertes <strong>dimanche uniquement</strong>.
+          Accès libre sans billet samedi après-midi. Les buvettes, la restauration et les food-trucks seront ouverts <strong>dimanche uniquement</strong>.
         </div>
       </div>
 
       <!-- DIMANCHE -->
-      <div id="panelSun">
+      <div id="panelSun" class="hidden">
         <div class="schedule-list">
-          <div class="schedule-row">
+          <div class="schedule-row" data-race-id="sun_u15">
             <div class="schedule-time">11h00</div>
             <div>
               <div class="schedule-name">U15 Hommes &amp; U15 Femmes</div>
               <div class="schedule-meta">20 min · Départ U15 Femmes décalé de 2 min</div>
             </div>
           </div>
-          <div class="schedule-row">
+          <div class="schedule-row" data-race-id="sun_u17">
             <div class="schedule-time">11h45</div>
             <div>
               <div class="schedule-name">U17 Hommes</div>
               <div class="schedule-meta">30 min</div>
             </div>
           </div>
-          <div class="schedule-row">
+          <div class="schedule-row" data-race-id="sun_femmes">
             <div class="schedule-time">13h15</div>
             <div>
               <div class="schedule-name">Femmes 17+ &amp; U17 Femmes</div>
               <div class="schedule-meta">40 min (17+) · 30 min (U17 F, départ +2 min)</div>
             </div>
           </div>
-          <div class="schedule-row">
+          <div class="schedule-row" data-race-id="sun_u19">
             <div class="schedule-time">14h00</div>
             <div>
               <div class="schedule-name">U19 Hommes</div>
               <div class="schedule-meta">40 min</div>
             </div>
           </div>
-          <div class="schedule-row">
+          <div class="schedule-row" data-race-id="sun_elites">
             <div class="schedule-time">15h15</div>
             <div>
               <div class="schedule-name">Élites, Open &amp; Access Hommes</div>
@@ -1852,16 +2556,18 @@
       </div>
 
       <div class="pills-row" id="riderCatBar">
-        <button type="button" class="pill active" onclick="setRiderCat('all', this)">Toutes</button>
-        <button type="button" class="pill" onclick="setRiderCat('Élite / Open', this)">Élites / Open</button>
-        <button type="button" class="pill" onclick="setRiderCat('Access', this)">Access</button>
-        <button type="button" class="pill" onclick="setRiderCat('Femmes', this)">Femmes</button>
-        <button type="button" class="pill" onclick="setRiderCat('U19', this)">U19</button>
-        <button type="button" class="pill" onclick="setRiderCat('U17', this)">U17</button>
-        <button type="button" class="pill" onclick="setRiderCat('U15', this)">U15</button>
+        <button type="button" class="pill active" data-cat="all" onclick="setRiderCat('all', this)">Toutes</button>
+        <button type="button" class="pill" data-cat="relais" onclick="setRiderCat('relais', this)">Relais Mixte (Sam.)</button>
+        <button type="button" class="pill" data-cat="elite_open" onclick="setRiderCat('elite_open', this)">Élites / Open</button>
+        <button type="button" class="pill" data-cat="access" onclick="setRiderCat('access', this)">Access</button>
+        <button type="button" class="pill" data-cat="femmes" onclick="setRiderCat('femmes', this)">Femmes &amp; U17 F</button>
+        <button type="button" class="pill" data-cat="u19" onclick="setRiderCat('u19', this)">U19 H</button>
+        <button type="button" class="pill" data-cat="u17h" onclick="setRiderCat('u17h', this)">U17 H</button>
+        <button type="button" class="pill" data-cat="u15" onclick="setRiderCat('u15', this)">U15 H/F</button>
       </div>
 
       <div class="rider-list" id="ridersListContainer"></div>
+      <button type="button" class="riders-more-btn hidden" id="ridersMoreBtn" onclick="expandRidersList()"></button>
 
       <div class="program-paper-note">
         <i class="fa-regular fa-newspaper"></i>
@@ -2002,16 +2708,37 @@
       <div class="partners-all" id="partnersCategorizedContainer"></div>
     </section>
 
+    <!-- 10. PROLONGER L'ÉVÉNEMENT (STORIES, REPLAY & LE TÉLÉGRAMME) -->
+    <section class="after-strip" aria-label="Prolonger l'événement">
+      <div class="after-text">
+        <div class="after-title">Partagez vos photos &amp; vivez l'après-course</div>
+        <div class="after-desc">Identifiez <strong>@usvern.cyclisme</strong> dans vos stories, retrouvez le replay vidéo et les reportages de <strong>Le Télégramme</strong>.</div>
+      </div>
+      <div class="after-actions">
+        <a href="https://www.instagram.com/usvern.cyclisme" target="_blank" rel="noopener" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.76rem;">
+          <i class="fa-brands fa-instagram"></i> @usvern.cyclisme
+        </a>
+        <button type="button" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.76rem;" onclick="openTelegramme()">
+          <i class="fa-regular fa-newspaper"></i> Le Télégramme
+        </button>
+      </div>
+    </section>
+
   </main>
 
-  <!-- FOOTER -->
+  <!-- FOOTER (AVEC ACCÈS CACHÉ BÉNÉVOLES) -->
   <footer class="footer">
     <div class="footer-socials">
       <a href="https://www.instagram.com/usvern.cyclisme" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
       <a href="https://www.facebook.com/usverncyclisme35" target="_blank" rel="noopener" class="icon-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
       <a href="https://www.linkedin.com/in/us-vern-cyclisme-270074350/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
     </div>
-    <div>&copy; 2026 Championnat de Bretagne de Cyclo-Cross · <a href="championnat-bzh.html" style="color:var(--text);font-weight:700;">US Vern Cyclisme</a></div>
+    <div>&copy; 2026 Championnat de Bretagne de Cyclo-Cross · Vallée de la Seiche, 35770 Vern-sur-Seiche · <a href="championnat-bzh.html" style="color:var(--text);font-weight:700;">US Vern Cyclisme</a></div>
+    <div>
+      <button type="button" class="footer-vol-link" onclick="openVolunteerModal()">
+        <i class="fa-solid fa-vest"></i> Espace bénévoles
+      </button>
+    </div>
   </footer>
 
   <!-- NAVIGATION BASSE FIXE (CENTRÉE DANS MAX-WIDTH 780PX) -->
@@ -2058,35 +2785,162 @@
     </div>
   </div>
 
-  <!-- MODALE 2 : LECTEUR DIRECT YOUTUBE -->
+  <!-- MODALE 2 : LECTEUR DIRECT YOUTUBE (SAMEDI + DIMANCHE + FACEBOOK LIVE) -->
   <div class="modal-backdrop" id="liveModal" onclick="if(event.target===this) closeLiveModal()">
     <div class="modal-sheet" style="max-width: 820px;">
       <div class="modal-head">
         <h3 class="modal-title" id="liveModalTitle">Direct Vidéo — BZH Cyclo-Cross 2026</h3>
         <button type="button" class="icon-btn" onclick="closeLiveModal()" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
       </div>
+      <div class="live-modal-tabs">
+        <button type="button" class="live-tab-btn" id="liveTabSat" onclick="selectLiveStream('sat')">Samedi 5 déc. · Relais Mixte</button>
+        <button type="button" class="live-tab-btn" id="liveTabSun" onclick="selectLiveStream('sun')">Dimanche 6 déc. · Championnats</button>
+      </div>
       <div class="video-ratio">
-        <iframe id="liveIframe" src="" title="Direct YouTube BZH Cyclo-Cross 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe id="liveIframe" src="" title="Direct YouTube BZH Cyclo-Cross 2026" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       </div>
       <div class="modal-foot">
-        <span>Diffusion officielle · US Vern Cyclisme</span>
-        <a id="liveExternalLink" href="https://www.youtube.com" target="_blank" rel="noopener" class="btn-primary" style="min-height:36px;padding:7px 14px;font-size:0.76rem;">
-          <i class="fa-brands fa-youtube"></i> Ouvrir dans YouTube
+        <span id="liveModalCaption">Diffusion officielle · US Vern Cyclisme</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a id="liveFbLink" href="https://fb.me/e/a5A5AYCsl" target="_blank" rel="noopener" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.76rem;">
+            <i class="fa-brands fa-facebook-f"></i> Facebook Live
+          </a>
+          <a id="liveExternalLink" href="https://youtube.com/live/D4LTBnsrHk4" target="_blank" rel="noopener" class="btn-primary" style="min-height:36px;padding:7px 14px;font-size:0.76rem;">
+            <i class="fa-brands fa-youtube"></i> Ouvrir sur YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 2 BIS : RÉSULTATS & CLASSEMENTS OFFICIELS -->
+  <div class="modal-backdrop" id="resultsModal" onclick="if(event.target===this) closeResultsModal()">
+    <div class="modal-sheet" style="max-width: 540px;">
+      <div class="modal-head">
+        <h3 class="modal-title"><i class="fa-solid fa-trophy" style="color:var(--accent-text);margin-right:7px;"></i>Résultats &amp; Classements</h3>
+        <button type="button" class="icon-btn" onclick="closeResultsModal()" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="results-links-list">
+        <a href="https://www.directvelo.com/actualites/mot-cle/5310/cyclo-cross-de-vern-sur-seiche" target="_blank" rel="noopener" class="result-link-card">
+          <div>
+            <div class="result-link-title">DirectVelo — Vern-sur-Seiche</div>
+            <div class="result-link-sub">Classements complets, directs écrits et photos mis à jour automatiquement après chaque course.</div>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--text-2);flex-shrink:0;"></i>
+        </a>
+        <a href="https://www.cyclisme.bzh/championnats-de-bretagne-de-cyclo-cross/" target="_blank" rel="noopener" class="result-link-card">
+          <div>
+            <div class="result-link-title">Comité de Bretagne de Cyclisme (FFC)</div>
+            <div class="result-link-sub">Résultats officiels fédéraux et communiqués du Championnat de Bretagne.</div>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--text-2);flex-shrink:0;"></i>
         </a>
       </div>
     </div>
   </div>
 
+  <!-- MODALE 3 : ESPACE BÉNÉVOLES CACHÉ (?benevole=1 OU LIEN DISCRET PIED DE PAGE) -->
+  <div class="modal-backdrop" id="volunteerModal" onclick="if(event.target===this) closeVolunteerModal()">
+    <div class="modal-sheet" style="max-width: 680px;">
+      <div class="modal-head">
+        <h3 class="modal-title"><i class="fa-solid fa-vest" style="color:var(--accent-text);margin-right:7px;"></i>Mémo Équipe Bénévoles (130 pers.)</h3>
+        <button type="button" class="icon-btn" onclick="closeVolunteerModal()" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="vol-body" id="volunteerModalBody"></div>
+      <div class="modal-foot">
+        <span>Lien privé : <strong>guide.html?benevole=1</strong></span>
+        <button type="button" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.75rem;" onclick="copyVolunteerLink()">
+          <i class="fa-regular fa-copy"></i> Copier le lien bénévoles
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DISCRET -->
+  <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+
   <script>
     /* =========================================================================
-       1. CONFIGURATION DIRECT VIDÉO YOUTUBE (AVEC ARMAND)
+       0. CONFIGURATION CENTRALISÉE (À COMPLÉTER AVEC MARGOT, ELIOT & ARMAND)
        ========================================================================= */
-    const LIVE_CONFIG = {
-      status: "upcoming", // "upcoming" | "live" | "replay"
-      youtubeVideoId: "", // Coller l'ID YouTube dès que le live programmé est créé
-      youtubeUrl: "https://www.youtube.com/@usverncyclisme",
-      startIso: "2026-12-06T11:00:00+01:00"
+    const RESULTS_CONFIG = {
+      directVeloUrl: "https://www.directvelo.com/actualites/mot-cle/5310/cyclo-cross-de-vern-sur-seiche",
+      comiteBzhUrl: "https://www.cyclisme.bzh/championnats-de-bretagne-de-cyclo-cross/"
     };
+
+    const POST_EVENT_CONFIG = {
+      // Lien vers l'article ou la page spéciale Le Télégramme dès publication
+      telegrammeUrl: ""
+    };
+
+    // CARTE BUVETTES & RESTAURATION (DIMANCHE UNIQUEMENT) — À compléter avec Margot
+    const BUVETTE_MENU = {
+      pricesPublished: false, // Passer à true une fois les prix remplis ci-dessous
+      paymentNote: "Paiement par CB sans contact et espèces aux deux points de vente.",
+      consigneNote: "", // Ex: "Gobelet réutilisable consigné 1 €" (laisser vide s'il n'y a pas de consigne)
+      haut: [
+        { name: "Bière pression", price: "" },
+        { name: "Softs & eau", price: "" },
+        { name: "Café / chocolat chaud", price: "" }
+      ],
+      basRepas: [
+        { name: "Galette-saucisse", price: "" },
+        { name: "Barquette de frites", price: "" },
+        { name: "Sandwich", price: "" },
+        { name: "Crêpe", price: "" },
+        { name: "Boissons (pression, softs, chaud)", price: "" }
+      ]
+    };
+
+    // INFOS COUREURS & ÉQUIPES (ISSUES DU GUIDE TECHNIQUE OFFICIEL)
+    const RIDERS_INFO = {
+      permanence: "Salle de la Seiche (100 m Entrée 6) · <strong>Samedi : 13h00 – 15h00</strong> (par équipe pour le relais) · <strong>Dimanche : 9h30 – 14h45</strong> (à partir de 2h avant le départ). Aucun dossard délivré en dehors de ces horaires.",
+      enveloppe: "Contenu : 1 dossard, 1 transpondeur <em>(à laisser dans sa pochette plastique, ne pas fixer sur les vélos)</em>, 1 bracelet « Poste de dépannage », 1 bracelet « Départ/arrivée » + pour les <strong>U15/U17</strong> : 2 bracelets vélos (2 vélos max).",
+      retour: "Retour obligatoire du <strong>dossard ET du transpondeur</strong> à la Salle de la Seiche après votre course. <strong>Tout transpondeur non retourné dimanche soir sera facturé 100 €.</strong>",
+      podiums: "Protocole : les 3 premiers de chaque épreuve doivent se présenter dans un délai maximum de <strong>15 minutes</strong> (art. 1.2.112 FFC). Contrôle antidopage à la Salle de la Seiche.",
+      depannage: "Arrêté préfectoral : aucun poste de lavage et aucun bidon d'eau personnel autorisé sur le site, au poste ou sur les parkings. Nettoyage à sec uniquement (brosses et chiffons autorisés)."
+    };
+
+    // ESPACE BÉNÉVOLES (?benevole=1) — Comité d'Organisation officiel (numéros à ajouter ce soir)
+    const VOLUNTEER_CONFIG = {
+      contacts: [
+        { role: "Président / Organisation", name: "Mickaël Guillard", phone: "" },
+        { role: "Responsable Circuit", name: "Eliot Collilieux Arena", phone: "" },
+        { role: "Responsables Bénévoles", name: "Martial Cherel · Yves Gourmelon", phone: "" },
+        { role: "Bénévoles, Entrées, TPE & QR", name: "Julien Tilloy", phone: "" },
+        { role: "Responsable Restauration", name: "Fred Crublet", phone: "" },
+        { role: "Responsable Sécurité", name: "Yann Helary", phone: "" }
+      ],
+      accueilNote: "Rendez-vous dimanche matin à 8h00 précises à l'accueil bénévoles (retrait des gilets, badges, feuilles de poste et consignes).",
+      repasNote: "Café et repas bénévoles prévus sur site dimanche (suivez les consignes de votre responsable de secteur pour les rotations)."
+    };
+
+    /* =========================================================================
+       1. CONFIGURATION DIRECTS VIDÉO YOUTUBE & FACEBOOK (SAMEDI + DIMANCHE)
+       ========================================================================= */
+    const LIVE_STREAMS = {
+      sat: {
+        dayLabel: "Samedi 5 déc. · Relais Mixte",
+        youtubeId: "D4LTBnsrHk4",
+        youtubeUrl: "https://youtube.com/live/D4LTBnsrHk4",
+        fbUrl: "https://fb.me/e/a5A5AYCsl",
+        startIso: "2026-12-05T15:00:00+01:00",
+        endIso: "2026-12-05T16:30:00+01:00"
+      },
+      sun: {
+        dayLabel: "Dimanche 6 déc. · Championnats",
+        youtubeId: "64KFYvtpnDw",
+        youtubeUrl: "https://youtube.com/live/64KFYvtpnDw",
+        fbUrl: "https://fb.me/e/lHjHpeKOn",
+        startIso: "2026-12-06T10:45:00+01:00",
+        endIso: "2026-12-06T16:45:00+01:00"
+      }
+    };
+
+    function getDefaultLiveKey() {
+      // Bascule automatiquement sur le live de Dimanche une fois le Relais Mixte de Samedi terminé
+      return Date.now() > new Date(LIVE_STREAMS.sat.endIso).getTime() ? "sun" : "sat";
+    }
 
     function initLiveBanner() {
       const pill = document.getElementById("liveStatusPill");
@@ -2095,65 +2949,66 @@
       const sub = document.getElementById("liveSub");
       const btnText = document.getElementById("liveBtnText");
 
-      pill.classList.remove("is-live", "is-upcoming");
+      function updateBanner() {
+        const now = Date.now();
+        const key = getDefaultLiveKey();
+        const stream = LIVE_STREAMS[key];
+        const startMs = new Date(stream.startIso).getTime();
+        const endMs = new Date(stream.endIso).getTime();
 
-      if (LIVE_CONFIG.status === "live") {
-        pill.classList.add("is-live");
-        label.textContent = "En direct";
-        title.textContent = "Suivez la course en direct";
-        sub.textContent = "Diffusion vidéo en direct depuis la Vallée de la Seiche.";
-        btnText.textContent = "Regarder le direct";
-        return;
-      }
+        pill.classList.remove("is-live", "is-upcoming");
 
-      if (LIVE_CONFIG.status === "replay") {
-        label.textContent = "Replay disponible";
-        title.textContent = "Revoir le Championnat de Bretagne";
-        sub.textContent = "Revivez les courses sur notre chaîne YouTube.";
-        btnText.textContent = "Voir le replay";
-        return;
-      }
-
-      pill.classList.add("is-upcoming");
-      label.textContent = "Direct programmé";
-      title.textContent = "Diffusion vidéo YouTube Live";
-      btnText.textContent = LIVE_CONFIG.youtubeVideoId ? "Accéder au live" : "Chaîne YouTube";
-
-      function tickCountdown() {
-        const diff = new Date(LIVE_CONFIG.startIso).getTime() - Date.now();
-        if (diff <= 0) {
-          sub.textContent = "Prise d'antenne imminente sur YouTube.";
+        if (now >= startMs && now <= endMs) {
+          pill.classList.add("is-live");
+          label.textContent = "En direct";
+          title.textContent = `Direct Vidéo — ${stream.dayLabel}`;
+          sub.textContent = "Retransmission en direct depuis la Vallée de la Seiche (YouTube & Facebook).";
+          btnText.textContent = "Regarder le direct";
           return;
         }
+
+        if (key === "sun" && now > endMs) {
+          label.textContent = "Replays disponibles";
+          title.textContent = "Revoir le Championnat de Bretagne";
+          sub.textContent = "Retrouvez les courses de samedi et dimanche en replay sur YouTube.";
+          btnText.textContent = "Voir les replays";
+          return;
+        }
+
+        pill.classList.add("is-upcoming");
+        label.textContent = "Direct programmé";
+        title.textContent = `Direct Vidéo — ${stream.dayLabel}`;
+        btnText.textContent = "Accéder au direct";
+
+        const diff = startMs - now;
         const d = Math.floor(diff / 86400000);
         const h = Math.floor((diff % 86400000) / 3600000);
         const m = Math.floor((diff % 3600000) / 60000);
-        if (d > 0) sub.textContent = `Démarre dans ${d} j ${h} h · Lien YouTube prêt avant le départ.`;
-        else if (h > 0) sub.textContent = `Démarre dans ${h} h ${String(m).padStart(2, "0")} min.`;
-        else sub.textContent = `Démarre dans ${Math.max(1, m)} min.`;
+        if (d > 0) sub.textContent = `Démarre dans ${d} j ${h} h · Samedi 15h00 & Dimanche dès 10h45.`;
+        else if (h > 0) sub.textContent = `Démarre dans ${h} h ${String(m).padStart(2, "0")} min · Diffusion YouTube & Facebook Live.`;
+        else sub.textContent = `Démarre dans ${Math.max(1, m)} min · Prise d'antenne imminente.`;
       }
-      tickCountdown();
-      setInterval(tickCountdown, 30000);
+
+      updateBanner();
+      setInterval(updateBanner, 30000);
     }
 
-    function openLiveModal() {
-      const iframe = document.getElementById("liveIframe");
-      const extLink = document.getElementById("liveExternalLink");
-      const id = (LIVE_CONFIG.youtubeVideoId || "").trim();
-      extLink.href = id ? `https://www.youtube.com/watch?v=${id}` : LIVE_CONFIG.youtubeUrl;
+    function selectLiveStream(key) {
+      const stream = LIVE_STREAMS[key] || LIVE_STREAMS.sun;
+      document.getElementById("liveTabSat").classList.toggle("active", key === "sat");
+      document.getElementById("liveTabSun").classList.toggle("active", key === "sun");
+      document.getElementById("liveModalTitle").textContent = `Direct Vidéo — ${stream.dayLabel}`;
+      document.getElementById("liveModalCaption").textContent = `US Vern Cyclisme · Réalisation Gwelet Production`;
+      document.getElementById("liveExternalLink").href = stream.youtubeUrl;
+      document.getElementById("liveFbLink").href = stream.fbUrl;
 
-      if (id) {
-        iframe.removeAttribute("srcdoc");
-        iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
-      } else {
-        iframe.src = "";
-        iframe.srcdoc = `
-          <body style="margin:0;background:#0B0D10;color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;padding:20px;box-sizing:border-box;">
-            <div style="width:48px;height:48px;border-radius:12px;background:rgba(166,28,36,0.16);color:#EB6770;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px;">▶</div>
-            <div style="font-weight:700;font-size:15px;margin-bottom:6px;">Direct en attente de démarrage</div>
-            <div style="color:#A0AAB8;font-size:13px;max-width:340px;line-height:1.45;">Le flux vidéo sera activé dès le lancement de la retransmission sur YouTube.</div>
-          </body>`;
-      }
+      const iframe = document.getElementById("liveIframe");
+      iframe.removeAttribute("srcdoc");
+      iframe.src = `https://www.youtube.com/embed/${stream.youtubeId}?autoplay=1&rel=0`;
+    }
+
+    function openLiveModal(forceKey) {
+      selectLiveStream(forceKey || getDefaultLiveKey());
       document.getElementById("liveModal").classList.add("open");
       document.body.style.overflow = "hidden";
     }
@@ -2213,8 +3068,8 @@
         lat: 48.036850, lon: -1.607100
       },
       village: {
-        title: "Village Partenaires",
-        desc: "Stands et animations des partenaires officiels au bord de l'étang, près de l'Entrée 3.",
+        title: "Village Partenaires & Espace VIP",
+        desc: "Stands partenaires et accueil espace réceptif VIP (sur présentation d'une Invitation VIP) près de l'Entrée 3.",
         lat: 48.037900, lon: -1.607900
       },
       podium: {
@@ -2260,8 +3115,8 @@
         lat: 48.038203, lon: -1.608274, mapX: 26.8, mapY: 27.5
       },
       e4: {
-        title: "Entrée 4 — Sud (Sans espèces)",
-        desc: "Accès Officiels & dépannage public par CB (6 €) ou QR uniquement.",
+        title: "Entrée 4 — Sud (Officiels / VIP · Sans espèces)",
+        desc: "Accès Officiels, invités VIP et public par CB (6 €) ou QR uniquement.",
         lat: 48.035486, lon: -1.606926, mapX: 37.8, mapY: 79.5
       },
       e5: {
@@ -2654,58 +3509,78 @@
     }
 
     /* =========================================================================
-       6. LISTE DES ENGAGÉS (SANS NUMÉROS DE DOSSARDS)
+       6. LISTE OFFICIELLE DES ENGAGÉS (357 ENGAGEMENTS · SANS DOSSARDS)
        ========================================================================= */
-    const ENGAGES_LIST = [
-      // Prêt à recevoir la liste officielle FFC :
-      // { name: "NOM Prénom", club: "Nom du club", cat: "Élite / Open" }
-    ];
+    const ENGAGES_LIST = [{"n":"BATTEUX Yoann","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Open 2","g":"elite_open"},{"n":"BAUDEMONT Theo","c":"EMERAUDE CYCLING TEAM","k":"Open 3","g":"elite_open"},{"n":"BOSCHER Joris","c":"TEAM SPRINT ENERGY","k":"Open 1","g":"elite_open"},{"n":"BOURHIS Julien","c":"VS SCAEROIS","k":"Open 3","g":"elite_open"},{"n":"COUGOULAT LE STUNFF Noé","c":"OC LOCMINE","k":"Open 3","g":"elite_open"},{"n":"DAVID Nicolas","c":"CC ERGUE GABERIC","k":"Open 1","g":"elite_open"},{"n":"DERVILY Romain","c":"EMERAUDE CYCLING TEAM","k":"Open 3","g":"elite_open"},{"n":"DREANO Victor","c":"VC PAYS DE LORIENT","k":"Open 1","g":"elite_open"},{"n":"FILLAUT Miguel","c":"TEAM SPRINT ENERGY","k":"Open 2","g":"elite_open"},{"n":"GARNIER Matteo","c":"VC PAYS DE LOUDEAC","k":"Open 1","g":"elite_open"},{"n":"GUEDARD Sam","c":"TEAM SPRINT ENERGY","k":"Open 3","g":"elite_open"},{"n":"GUERILLON Enzo","c":"TEAM SPRINT ENERGY","k":"Open 1","g":"elite_open"},{"n":"GUEROC Alexis","c":"VC PLELANAIS","k":"Open 3","g":"elite_open"},{"n":"GUILLEMET Axel","c":"EC QUEVENOISE","k":"Open 2","g":"elite_open"},{"n":"GUILLEMET Timothe","c":"EC QUEVENOISE","k":"Open 2","g":"elite_open"},{"n":"GUILLEMOT Nathan","c":"EC QUEVENOISE","k":"Open 2","g":"elite_open"},{"n":"HENRYE SEYDOUX Oswald","c":"CC LIFFRE","k":"Open 1","g":"elite_open"},{"n":"HUBY Thomas","c":"CC UZELAIS","k":"Open 2","g":"elite_open"},{"n":"JESTIN Nolan","c":"VS DRENNECOIS","k":"Open 3","g":"elite_open"},{"n":"JOUANOLLE Mael","c":"TEAM LA CREPE DE BROCELIANDE","k":"Open 1","g":"elite_open"},{"n":"JUTEL Paul François","c":"VELOPLAIZ","k":"Élite","g":"elite_open"},{"n":"LE BIGOT Alexandre","c":"AC PAYS DE BAUD","k":"Open 2","g":"elite_open"},{"n":"LE BITTER Youenn","c":"CC RENNES METROPOLE","k":"Open 3","g":"elite_open"},{"n":"LE BOURHIS Pierre","c":"VC PAYS DE LOUDEAC","k":"Open 1","g":"elite_open"},{"n":"LE DEVEHAT Yoann","c":"EC QUEVENOISE","k":"Open 2","g":"elite_open"},{"n":"LE FUR Dylan","c":"VC PAYS DE LORIENT","k":"Open 2","g":"elite_open"},{"n":"LE GOFF Hugo","c":"VC PAYS DE LOUDEAC","k":"Open 2","g":"elite_open"},{"n":"LE PALLEC Mathis","c":"OC LOCMINE","k":"Open 3","g":"elite_open"},{"n":"LECLERCQ Julien","c":"CC GUIDELOIS","k":"Open 3","g":"elite_open"},{"n":"LESGO Mathias","c":"DYNAMIC BIKE LOCMINE","k":"Open 3","g":"elite_open"},{"n":"LUCAS Maël","c":"VC PLELANAIS","k":"Open 2","g":"elite_open"},{"n":"LUCAS Timeo","c":"US VERN CYCLISME","k":"Open 2","g":"elite_open"},{"n":"MAUDOUIT Olivier","c":"ASPTT RENNES CYCLISME","k":"Open 2","g":"elite_open"},{"n":"MELLIER Alexandre","c":"TEAM SPRINT ENERGY","k":"Open 2","g":"elite_open"},{"n":"MOISAN Killian","c":"OC LOCMINE","k":"Open 2","g":"elite_open"},{"n":"MONTREUIL Nolan","c":"VC PLELANAIS","k":"Open 2","g":"elite_open"},{"n":"OLLIVIER Gurvan","c":"TEAM SPRINT ENERGY","k":"Open 2","g":"elite_open"},{"n":"PASCO Victor","c":"VS QUIMPEROIS","k":"Open 2","g":"elite_open"},{"n":"PAVOINE Julien","c":"VELOCE VANNETAIS CYCLISME","k":"Open 3","g":"elite_open"},{"n":"PERRAUD Christopher","c":"VELOCE VANNETAIS CYCLISME","k":"Open 3","g":"elite_open"},{"n":"PITHON Karl","c":"LA CLIQUE CYCLING TEAM","k":"Open 2","g":"elite_open"},{"n":"PRUD'HOMME Herve","c":"TEAM COTE DE GRANIT ROSE","k":"Open 3","g":"elite_open"},{"n":"ROUINSARD Felix","c":"VC PAYS DE LOUDEAC","k":"Open 1","g":"elite_open"},{"n":"TANGUY Louis","c":"TEAM SPORTBREIZH","k":"Open 1","g":"elite_open"},{"n":"AVELINE Christophe","c":"KICLOS BREST METROPOLE CYCLISME","k":"Access 4","g":"access"},{"n":"BACHELOT Gérard","c":"ASPTT RENNES CYCLISME","k":"Access 4","g":"access"},{"n":"BENIS Nicolas","c":"VELO CLUB DU GOLFE SURZUR","k":"Access 3","g":"access"},{"n":"BRAULT Antoine","c":"US LA GACILLY CYCLISME","k":"Access 1","g":"access"},{"n":"CARRIOU Thomas","c":"UC QUIMPERLOISE","k":"Access 1","g":"access"},{"n":"CARUSO Hadrien","c":"TEAM ARKEA","k":"Access 3","g":"access"},{"n":"CHENARD Frederic","c":"VCS BETTONNAIS","k":"Access 4","g":"access"},{"n":"CHEVREL Jerome","c":"VCS BETTONNAIS","k":"Access 3","g":"access"},{"n":"CHOUPAUX Ronan","c":"EC PLUVIGNOISE","k":"Access 1","g":"access"},{"n":"COLINEAUX Maxime","c":"TEAM PODIOCOM JANZE","k":"Access 1","g":"access"},{"n":"COLOMBEL Theo","c":"VCS BETTONNAIS","k":"Access 1","g":"access"},{"n":"DELABYE Théo","c":"CC BOURG BLANC","k":"Access 2","g":"access"},{"n":"DERVILY Benoit","c":"EMERAUDE CYCLING TEAM","k":"Access 4","g":"access"},{"n":"DIAS Aurelien","c":"TEAM SPRINT ENERGY","k":"Access 3","g":"access"},{"n":"FAISANT Jerome","c":"CC LIFFRE","k":"Access 4","g":"access"},{"n":"GERARD Franck","c":"VCS BETTONNAIS","k":"Access 4","g":"access"},{"n":"GOAREGUER Killian","c":"TEAM XC DU LEGUER","k":"Access 4","g":"access"},{"n":"GUILLO Fabien","c":"EC QUEVENOISE","k":"Access 2","g":"access"},{"n":"HERVE Thibault","c":"TEAM SPRINT ENERGY","k":"Access 2","g":"access"},{"n":"HUBY Jean Michel","c":"CC UZELAIS","k":"Access 1","g":"access"},{"n":"KERLOUET Erwan","c":"HERMINE CYC. DU TREGOR","k":"Access 3","g":"access"},{"n":"KERLOUET Vincent","c":"HERMINE CYC. DU TREGOR","k":"Access 3","g":"access"},{"n":"LE CLEC'H Julien","c":"VC PAYS DE GUINGAMP 22","k":"Access 3","g":"access"},{"n":"LE GALLIC Ludovic","c":"CHASSEURS DE GOURIN","k":"Access 3","g":"access"},{"n":"LE PARC Quentin","c":"OC LOCMINE","k":"Access 1","g":"access"},{"n":"LEDUC Fabien","c":"OBOBIKE","k":"Access 1","g":"access"},{"n":"LOIZEAU Stephane","c":"TEAM SPRINT ENERGY","k":"Access 1","g":"access"},{"n":"MADEC Élie","c":"VS PLOUMAGOAR","k":"Access 3","g":"access"},{"n":"MICHEL Julien","c":"VCS BETTONNAIS","k":"Access 3","g":"access"},{"n":"MOREAU Maxime","c":"CC BOURG BLANC","k":"Access 3","g":"access"},{"n":"OLIVRY Manuel","c":"TEAM TED DIT AUTISME","k":"Access 3","g":"access"},{"n":"ORAIN Aristide","c":"VC PLELANAIS","k":"Access 1","g":"access"},{"n":"PATY Mickael","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Access 4","g":"access"},{"n":"PAVOINE Stephane","c":"VELOCE VANNETAIS CYCLISME","k":"Access 1","g":"access"},{"n":"QUELEN Benoit","c":"HERMINE CYC. DU TREGOR","k":"Access 3","g":"access"},{"n":"SOURDIN Matthieu","c":"CC LIFFRE","k":"Access 3","g":"access"},{"n":"SUET Cédric","c":"CC LIFFRE","k":"Access 3","g":"access"},{"n":"TARDIVEL Clement","c":"TEAM LA GODASSE","k":"Access 2","g":"access"},{"n":"TIGEOT Bernard","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Access 4","g":"access"},{"n":"TOULLEC David","c":"TEAM ALLROADS 56","k":"Access 1","g":"access"},{"n":"AGUILLON Penelope","c":"US VERN CYCLISME","k":"Femmes 17+","g":"femmes"},{"n":"AMICE Florine","c":"TEAM MEGRIT","k":"Femmes 17+","g":"femmes"},{"n":"ANNEZO Valentine","c":"VELOCE VANNETAIS CYCLISME","k":"U17 F","g":"femmes"},{"n":"AVELINE Enora","c":"OC LOCMINE","k":"Femmes 17+","g":"femmes"},{"n":"BASSET Camille","c":"VC PAYS DE LOUDEAC","k":"Femmes 17+","g":"femmes"},{"n":"BEUVE Maëlys","c":"ECOLE VTT DU LIE","k":"Femmes 17+","g":"femmes"},{"n":"BOUETARD RICHER Albane","c":"US VERN CYCLISME","k":"U17 F","g":"femmes"},{"n":"BREDARD Alice","c":"REDON OC","k":"Femmes 17+","g":"femmes"},{"n":"CHEDALEUX Alana","c":"VELOCE VANNETAIS CYCLISME","k":"U17 F","g":"femmes"},{"n":"CHEVREL Lina","c":"VCS BETTONNAIS","k":"U17 F","g":"femmes"},{"n":"CONANEC Ines","c":"LA PETITE REINE DU LOCH","k":"Femmes 17+","g":"femmes"},{"n":"CUTULLIC Morgane","c":"MOELAN CYCLO CLUB","k":"U17 F","g":"femmes"},{"n":"FERIR Katell","c":"VC LAILLE VALLONS DE VILAINE","k":"U17 F","g":"femmes"},{"n":"GLON Manuella","c":"OUST LANVAUX VTT","k":"Femmes 17+","g":"femmes"},{"n":"JESTIN Lea","c":"VS DRENNECOIS","k":"U17 F","g":"femmes"},{"n":"KERLOC'H DAGORN Erell","c":"LA PETITE REINE DU LOCH","k":"Femmes 17+","g":"femmes"},{"n":"KLEINCLAUSS Coline","c":"MOELAN CYCLO CLUB","k":"Femmes 17+","g":"femmes"},{"n":"LE COUEDIC HENIN Noemie","c":"VC PAYS DE LOUDEAC","k":"Femmes 17+","g":"femmes"},{"n":"LE GUILLOUX Lana","c":"OC LOCMINE","k":"Femmes 17+","g":"femmes"},{"n":"LE HIR Alexa","c":"T.OXYGENE PLOUDAL PORTSALL","k":"Femmes 17+","g":"femmes"},{"n":"LEBRETON Eloane","c":"VC PAYS DE LOUDEAC","k":"Femmes 17+","g":"femmes"},{"n":"LEPRESTRE Emma","c":"OC CYCL.CESSONNAIS","k":"U17 F","g":"femmes"},{"n":"MARTIN Emeline","c":"TEAM PAYS DINAN GUINEFORT","k":"Femmes 17+","g":"femmes"},{"n":"MELLIER Zélia","c":"TEAM TED DIT AUTISME","k":"U17 F","g":"femmes"},{"n":"POTTIER Camille","c":"VC DE L'EVRON COETMIEUX","k":"Femmes 17+","g":"femmes"},{"n":"RIGAUX Alizee","c":"TEAM SPRINT ENERGY","k":"Femmes 17+","g":"femmes"},{"n":"ROUILLON Lilwenn","c":"UC ALREENNE","k":"U17 F","g":"femmes"},{"n":"YANNIC Erell","c":"EC LANDERNEAU","k":"U17 F","g":"femmes"},{"n":"ANDRE Loen","c":"TEAM XC DU LEGUER","k":"U19 H","g":"u19"},{"n":"AVELINE Lilian","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"n":"BALBOUS Nathanael","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"n":"BESNARD Antoine","c":"VS QUIMPEROIS","k":"U19 H","g":"u19"},{"n":"BOURBIGOT Tom","c":"CC ERGUE GABERIC","k":"U19 H","g":"u19"},{"n":"BRIAND Come","c":"AC NOYAL/CHATILLON FORMATION","k":"U19 H","g":"u19"},{"n":"CALVEZ Robin","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"n":"CHEMILLÉ Nathan","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"n":"CONAN Enzo","c":"VS SCAEROIS","k":"U19 H","g":"u19"},{"n":"COURTIN Matis","c":"CC RENNES METROPOLE","k":"U19 H","g":"u19"},{"n":"DESMOTS Achille","c":"VC LAILLE VALLONS DE VILAINE","k":"U19 H","g":"u19"},{"n":"FERIR Arthur","c":"VC LAILLE VALLONS DE VILAINE","k":"U19 H","g":"u19"},{"n":"GERARD MARTIN Ewen","c":"US VERN CYCLISME","k":"U19 H","g":"u19"},{"n":"GIRARD Lou","c":"VC PAYS DE LOUDEAC","k":"U19 H","g":"u19"},{"n":"GLÉAU Nathaël","c":"CC RENNES METROPOLE","k":"U19 H","g":"u19"},{"n":"GUERILLON Jules","c":"US LA GACILLY CYCLISME","k":"U19 H","g":"u19"},{"n":"GUÉHO Axel","c":"AC LANESTER 56","k":"U19 H","g":"u19"},{"n":"HAQUIN Timael","c":"TEAM BIKERS 22","k":"U19 H","g":"u19"},{"n":"HUBY Pierre","c":"CC UZELAIS","k":"U19 H","g":"u19"},{"n":"IHUEL Soen","c":"CC ERGUE GABERIC","k":"U19 H","g":"u19"},{"n":"KERISIT Nolan","c":"VC PAYS DE LOUDEAC","k":"U19 H","g":"u19"},{"n":"LAOUENAN Robin","c":"VS SCAEROIS","k":"U19 H","g":"u19"},{"n":"LE BARH Kylann","c":"VS SCAEROIS","k":"U19 H","g":"u19"},{"n":"LE BELLEC LEENAERT Louis","c":"TEAM COTE DE GRANIT ROSE","k":"U19 H","g":"u19"},{"n":"LE BRAS Bastien","c":"US LA GACILLY CYCLISME","k":"U19 H","g":"u19"},{"n":"LE DU Thomas","c":"VS SCAEROIS","k":"U19 H","g":"u19"},{"n":"LE FOLL Teo","c":"AULNE OLYMPIQUE CYCLISTE","k":"U19 H","g":"u19"},{"n":"LE LAY Mathéo","c":"UC BRIOCHINE","k":"U19 H","g":"u19"},{"n":"LOHEZIC Mael","c":"CAMORS VTT","k":"U19 H","g":"u19"},{"n":"LUCAS Axel","c":"CC UZELAIS","k":"U19 H","g":"u19"},{"n":"MADEC Rafael","c":"VS PLOUMAGOAR","k":"U19 H","g":"u19"},{"n":"MOREL Nolan","c":"US VERN CYCLISME","k":"U19 H","g":"u19"},{"n":"PINARD Pierre Alexis","c":"AC NOYAL/CHATILLON FORMATION","k":"U19 H","g":"u19"},{"n":"POIRIER Ethan","c":"VC LAILLE VALLONS DE VILAINE","k":"U19 H","g":"u19"},{"n":"POUPON Lilian","c":"AC NOYAL/CHATILLON FORMATION","k":"U19 H","g":"u19"},{"n":"ROPARS Glenn","c":"TEAM XC DU LEGUER","k":"U19 H","g":"u19"},{"n":"ROUE Timeo","c":"OC LOCMINE","k":"U19 H","g":"u19"},{"n":"SIMON Mathis","c":"LANDIVISIENNE CYCLISTE","k":"U19 H","g":"u19"},{"n":"THEAU Pacome","c":"VS RIEUXOIS 56","k":"U19 H","g":"u19"},{"n":"TRÉMELO Léopold","c":"VELOCE VANNETAIS CYCLISME","k":"U19 H","g":"u19"},{"n":"VAUGRENARD Léandre","c":"VELOCE VANNETAIS CYCLISME","k":"U19 H","g":"u19"},{"n":"ABGRALL Loen","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"n":"ATUG Bayram","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"n":"BARBIER Timothe","c":"US VERN CYCLISME","k":"U17 H","g":"u17h"},{"n":"BATAILLE Tristan","c":"US LA GACILLY CYCLISME","k":"U17 H","g":"u17h"},{"n":"BAZILLON Mewen","c":"PAYS DE FOUGERES CYCLISME","k":"U17 H","g":"u17h"},{"n":"BESNARD COLAS Ismael","c":"CC MONCONTOUR","k":"U17 H","g":"u17h"},{"n":"BINARD Ehoarn","c":"US LA GACILLY CYCLISME","k":"U17 H","g":"u17h"},{"n":"BOCQUENE Maël","c":"VELO TAUPONT","k":"U17 H","g":"u17h"},{"n":"BOISHARDY Lohan","c":"ECOLE VTT DU LIE","k":"U17 H","g":"u17h"},{"n":"BOSCHER Corentin","c":"UC BRIOCHINE","k":"U17 H","g":"u17h"},{"n":"BOUDARD Yann","c":"CC VITREEN","k":"U17 H","g":"u17h"},{"n":"CARUSO Ewen","c":"VS SCAEROIS","k":"U17 H","g":"u17h"},{"n":"CHALMEL Romain","c":"TEAM SPRINT ENERGY","k":"U17 H","g":"u17h"},{"n":"CHARRIER Titouan","c":"VC LAILLE VALLONS DE VILAINE","k":"U17 H","g":"u17h"},{"n":"CHENARD Ethan","c":"VCS BETTONNAIS","k":"U17 H","g":"u17h"},{"n":"CHEROT ZHU Odilon","c":"CC LIFFRE","k":"U17 H","g":"u17h"},{"n":"CHOFFAT Justin","c":"REDON OC","k":"U17 H","g":"u17h"},{"n":"CLEMENT Emilien","c":"AC NOYAL/CHATILLON FORMATION","k":"U17 H","g":"u17h"},{"n":"CLOVIS Noham","c":"VELOCE VANNETAIS CYCLISME","k":"U17 H","g":"u17h"},{"n":"COLIN Theo","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"n":"CONAN Nolan","c":"VS SCAEROIS","k":"U17 H","g":"u17h"},{"n":"GALLOU Alexis","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"n":"GAUVRY Sacha","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"n":"GLOUX Cassandre","c":"VCS BETTONNAIS","k":"U17 H","g":"u17h"},{"n":"GOAREGUER Dewi","c":"TEAM XC DU LEGUER","k":"U17 H","g":"u17h"},{"n":"GROLIER Baptiste","c":"TEAM SPRINT ENERGY","k":"U17 H","g":"u17h"},{"n":"GROUSSAIN Enzo","c":"CYCLISME LANGUEUX TREGUEUX","k":"U17 H","g":"u17h"},{"n":"GUILLERY Warren","c":"TEAM SPRINT ENERGY","k":"U17 H","g":"u17h"},{"n":"GUILLOUX Tristan","c":"CC RENNES METROPOLE","k":"U17 H","g":"u17h"},{"n":"GÉRARD Edgar","c":"VCS BETTONNAIS","k":"U17 H","g":"u17h"},{"n":"HALL Leandre","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"n":"HAQUIN Ewen","c":"TEAM BIKERS 22","k":"U17 H","g":"u17h"},{"n":"HELO Louis","c":"UC QUIMPERLOISE","k":"U17 H","g":"u17h"},{"n":"HOUSSAIS Samuel","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"n":"JANNELLO Yann","c":"UC ALREENNE","k":"U17 H","g":"u17h"},{"n":"JEHANNO Lucas","c":"OC LOCMINE","k":"U17 H","g":"u17h"},{"n":"LABORY Ewen","c":"VS SCAEROIS","k":"U17 H","g":"u17h"},{"n":"LE BIHAN Clement","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"n":"LE BIHAN Evann","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"n":"LE COZ OLLIVIER Gaël","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"n":"LE DEVENTEC Liam","c":"TEAM SPRINT ENERGY","k":"U17 H","g":"u17h"},{"n":"LE DORS Melaine","c":"UC QUIMPERLOISE","k":"U17 H","g":"u17h"},{"n":"LE MOING Théo","c":"UC ALREENNE","k":"U17 H","g":"u17h"},{"n":"LEICK Matilin","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"n":"LOGODIN Youenn","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"n":"MACE Matheo","c":"TEAM PAYS DINAN GUINEFORT","k":"U17 H","g":"u17h"},{"n":"MAUBEC Mahé","c":"CC RENNES METROPOLE","k":"U17 H","g":"u17h"},{"n":"MESSIN Lucas","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U17 H","g":"u17h"},{"n":"ORAND BRESSET Axel","c":"ECOLE VTT DU LIE","k":"U17 H","g":"u17h"},{"n":"ORTEGA MARTIN Clement","c":"VELOCE VANNETAIS CYCLISME","k":"U17 H","g":"u17h"},{"n":"PACHOCINSKI Enzo","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U17 H","g":"u17h"},{"n":"PAJOT ORAIN Milo","c":"VC LAILLE VALLONS DE VILAINE","k":"U17 H","g":"u17h"},{"n":"PEDRON Solal","c":"CLUB CYCLISTE CHATEAUGIRON","k":"U17 H","g":"u17h"},{"n":"PINARD Baudouin","c":"AC NOYAL/CHATILLON FORMATION","k":"U17 H","g":"u17h"},{"n":"QUERO Alexis","c":"CYCLISME LANGUEUX TREGUEUX","k":"U17 H","g":"u17h"},{"n":"QUINTIN Leon","c":"VS QUIMPEROIS","k":"U17 H","g":"u17h"},{"n":"RANNOU LE BLOAS Glenn","c":"UC CARHAIX","k":"U17 H","g":"u17h"},{"n":"RANNOU Raphael","c":"CC ERGUE GABERIC","k":"U17 H","g":"u17h"},{"n":"ROMEUR Elouan","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U17 H","g":"u17h"},{"n":"ROUDAUT Melvin","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U17 H","g":"u17h"},{"n":"SALGUES Noe","c":"AC NOYAL/CHATILLON FORMATION","k":"U17 H","g":"u17h"},{"n":"SAUVE Louison","c":"VC PAYS DE LOUDEAC","k":"U17 H","g":"u17h"},{"n":"TREHIN Lucas","c":"OC LOCMINE","k":"U17 H","g":"u17h"},{"n":"VAILLANT Sacha","c":"EC LANDERNEAU","k":"U17 H","g":"u17h"},{"n":"BAZILLON Manoe","c":"PAYS DE FOUGERES CYCLISME","k":"U15 H","g":"u15"},{"n":"BECU HEULOT Solène","c":"OC CYCL.CESSONNAIS","k":"U15 F","g":"u15"},{"n":"BELLANGER Romain","c":"UC PAYS DE JOSSELIN","k":"U15 H","g":"u15"},{"n":"BESNARD Clement","c":"VS QUIMPEROIS","k":"U15 H","g":"u15"},{"n":"BLANCHARD Eloann","c":"VTT COTES D'ARMOR HILLION","k":"U15 H","g":"u15"},{"n":"BONNET Louis","c":"VC PLELANAIS","k":"U15 H","g":"u15"},{"n":"BOUEDO BURBAN Gabin","c":"OC LOCMINE","k":"U15 H","g":"u15"},{"n":"BOURET Neal","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"n":"BROUARD Elie","c":"VTT COTES D'ARMOR HILLION","k":"U15 H","g":"u15"},{"n":"BROUARD Naomie","c":"VTT COTES D'ARMOR HILLION","k":"U15 F","g":"u15"},{"n":"CHALMEL Noah","c":"VC DINANNAIS","k":"U15 H","g":"u15"},{"n":"CHENEVIERE Kleo","c":"CLUB CYCLISTE CHATEAUGIRON","k":"U15 F","g":"u15"},{"n":"CHEVREL Théo","c":"VCS BETTONNAIS","k":"U15 H","g":"u15"},{"n":"COTTEAUX Eli","c":"CLUB CYCLISTE CHATEAUGIRON","k":"U15 H","g":"u15"},{"n":"CUTULLIC Léon","c":"MOELAN CYCLO CLUB","k":"U15 H","g":"u15"},{"n":"EUDES Hippolyte","c":"VTT ST THURIAL BROCELIANDE","k":"U15 H","g":"u15"},{"n":"FLAGEUL Briac","c":"VC PAYS DE LOUDEAC","k":"U15 H","g":"u15"},{"n":"GARIDO ALLEE Axelle","c":"AC PAYS DE BAUD","k":"U15 F","g":"u15"},{"n":"GARNIER Pierre","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"n":"GAUVRY Agathe","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 F","g":"u15"},{"n":"GAUVRY Juliette","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 F","g":"u15"},{"n":"GERARD MARTIN Sohann","c":"TEAM SPRINT ENERGY","k":"U15 H","g":"u15"},{"n":"GREAUX Noah","c":"VS SCAEROIS","k":"U15 H","g":"u15"},{"n":"GRIMAULT Axel","c":"PAYS DE FOUGERES CYCLISME","k":"U15 H","g":"u15"},{"n":"GUILLERME Gaëtan","c":"CC RENNES METROPOLE","k":"U15 H","g":"u15"},{"n":"GUILLOT Mathis","c":"CLUB CYCLISTE CHATEAUGIRON","k":"U15 H","g":"u15"},{"n":"HENRY Olympe","c":"CC ERGUE GABERIC","k":"U15 F","g":"u15"},{"n":"HENRYE SEYDOUX Capucin","c":"CC LIFFRE","k":"U15 H","g":"u15"},{"n":"JAGLIN Corentin","c":"CC UZELAIS","k":"U15 H","g":"u15"},{"n":"JAGLIN Étienne","c":"CC UZELAIS","k":"U15 H","g":"u15"},{"n":"JAOUEN Mathieu","c":"TEAM SPRINT ENERGY","k":"U15 H","g":"u15"},{"n":"JOUVROT Nils","c":"CC MONCONTOUR","k":"U15 H","g":"u15"},{"n":"JUBERT Apolline","c":"CC ERGUE GABERIC","k":"U15 F","g":"u15"},{"n":"KERLOUET Jules","c":"EC PLESTIN PAYS TREGOR","k":"U15 H","g":"u15"},{"n":"KERSUZAN Eden","c":"EC PLUVIGNOISE","k":"U15 H","g":"u15"},{"n":"LAVIGNE Valentine","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 F","g":"u15"},{"n":"LE BRAS Imran","c":"EC PLESTIN PAYS TREGOR","k":"U15 H","g":"u15"},{"n":"LE CORRE Nathéo","c":"CC PLANCOETIN","k":"U15 H","g":"u15"},{"n":"LE DROGUEN Tyago","c":"VELOCE VANNETAIS CYCLISME","k":"U15 H","g":"u15"},{"n":"LE FOLL Arthur","c":"AULNE OLYMPIQUE CYCLISTE","k":"U15 H","g":"u15"},{"n":"LE GALL Ewen","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 H","g":"u15"},{"n":"LE GALLOUDEC Aodran","c":"AC PAYS DE BAUD","k":"U15 H","g":"u15"},{"n":"LE GOFF Timeo","c":"CC ERGUE GABERIC","k":"U15 H","g":"u15"},{"n":"LE HIR Maëly","c":"T.OXYGENE PLOUDAL PORTSALL","k":"U15 F","g":"u15"},{"n":"LE MARRE Soan","c":"AC LANESTER 56","k":"U15 H","g":"u15"},{"n":"LE MOIGNE Maxence","c":"VS SCAEROIS","k":"U15 H","g":"u15"},{"n":"LE MOING Maël","c":"UC ALREENNE","k":"U15 H","g":"u15"},{"n":"LEGROUX Lenny","c":"UC CARHAIX","k":"U15 H","g":"u15"},{"n":"LEPRESTRE Elwann","c":"OC CYCL.CESSONNAIS","k":"U15 H","g":"u15"},{"n":"LERAY Jules","c":"US VERN CYCLISME","k":"U15 H","g":"u15"},{"n":"LIGER Timothee","c":"OC CYCL.CESSONNAIS","k":"U15 H","g":"u15"},{"n":"LOISANCE Louwen","c":"CC LIFFRE","k":"U15 H","g":"u15"},{"n":"LOUPIAC Alexis","c":"CC ERGUE GABERIC","k":"U15 H","g":"u15"},{"n":"LUCAS Antoine","c":"CC UZELAIS","k":"U15 H","g":"u15"},{"n":"MAUGER Lucas","c":"CC LIFFRE","k":"U15 H","g":"u15"},{"n":"MOREAU Robin","c":"TEAM SPRINT ENERGY","k":"U15 H","g":"u15"},{"n":"MORVAN Louann","c":"EC PAYS DU LEFF","k":"U15 F","g":"u15"},{"n":"MOUSSU Hugo","c":"CC VITREEN","k":"U15 H","g":"u15"},{"n":"OLIVRY Aodren","c":"TEAM TED DIT AUTISME","k":"U15 H","g":"u15"},{"n":"OLLIVIER Victor","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"n":"PALMEN Adam","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"n":"PASQUE PIED Paul","c":"US VERN CYCLISME","k":"U15 H","g":"u15"},{"n":"PEURON Baptiste","c":"AC PAYS DE BAUD","k":"U15 H","g":"u15"},{"n":"PICOL Nathan","c":"MOELAN CYCLO CLUB","k":"U15 H","g":"u15"},{"n":"POTTIER Ruben","c":"CC PLANCOETIN","k":"U15 H","g":"u15"},{"n":"QUERO Maël","c":"CYCLISME LANGUEUX TREGUEUX","k":"U15 H","g":"u15"},{"n":"RIOT Félicien","c":"UC ALREENNE","k":"U15 H","g":"u15"},{"n":"RUZ Amaël","c":"VELOCE VANNETAIS CYCLISME","k":"U15 H","g":"u15"},{"n":"THEAU Julian","c":"VS RIEUXOIS 56","k":"U15 H","g":"u15"},{"n":"TILLY Josselin","c":"EC PLESTIN PAYS TREGOR","k":"U15 H","g":"u15"},{"n":"VERARDO Ronan","c":"UC QUIMPERLOISE","k":"U15 H","g":"u15"},{"n":"VERRON Marc","c":"VC LAILLE VALLONS DE VILAINE","k":"U15 H","g":"u15"},{"n":"JUBERT Apolline","c":"CC ERGUE GABERIC","k":"Relais Mixte","g":"relais"},{"n":"IHUEL Soen","c":"CC ERGUE GABERIC","k":"Relais Mixte","g":"relais"},{"n":"LOUPIAC Alexis","c":"CC ERGUE GABERIC","k":"Relais Mixte","g":"relais"},{"n":"RANNOU Raphael","c":"CC ERGUE GABERIC","k":"Relais Mixte","g":"relais"},{"n":"PERRIN Idriel","c":"CC LIFFRE","k":"Relais Mixte","g":"relais"},{"n":"BIORET Martin","c":"CC LIFFRE","k":"Relais Mixte","g":"relais"},{"n":"CHEROT ZHU Odilon","c":"CC LIFFRE","k":"Relais Mixte","g":"relais"},{"n":"HENRYE SEYDOUX Oswald","c":"CC LIFFRE","k":"Relais Mixte","g":"relais"},{"n":"CHENEVIERE Kleo","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Relais Mixte","g":"relais"},{"n":"GUILLOT Mathis","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Relais Mixte","g":"relais"},{"n":"PEDRON Solal","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Relais Mixte","g":"relais"},{"n":"TIGEOT Bernard","c":"CLUB CYCLISTE CHATEAUGIRON","k":"Relais Mixte","g":"relais"},{"n":"GAUVRY Juliette","c":"CYCLISME LANGUEUX TREGUEUX","k":"Relais Mixte","g":"relais"},{"n":"GROUSSAIN Enzo","c":"CYCLISME LANGUEUX TREGUEUX","k":"Relais Mixte","g":"relais"},{"n":"QUERO Alexis","c":"CYCLISME LANGUEUX TREGUEUX","k":"Relais Mixte","g":"relais"},{"n":"QUERO Maël","c":"CYCLISME LANGUEUX TREGUEUX","k":"Relais Mixte","g":"relais"},{"n":"YANNIC Erell","c":"EC LANDERNEAU","k":"Relais Mixte","g":"relais"},{"n":"ABGRALL Loen","c":"EC LANDERNEAU","k":"Relais Mixte","g":"relais"},{"n":"GALLOU Alexis","c":"EC LANDERNEAU","k":"Relais Mixte","g":"relais"},{"n":"VAILLANT Sacha","c":"EC LANDERNEAU","k":"Relais Mixte","g":"relais"},{"n":"LEICK Matilin","c":"EC LANDERNEAU","k":"Relais · Remp.","g":"relais"},{"n":"YANNIC Erwan","c":"EC LANDERNEAU","k":"Relais · Remp.","g":"relais"},{"n":"AVELINE Enora","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"LE GUILLOUX Lana","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"LOHEZIC LE PALLEC Léa","c":"OC LOCMINE","k":"Relais · Remp.","g":"relais"},{"n":"BALBOUS Nathanael","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"BOUEDO BURBAN Gabin","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"CHEMILLÉ Nathan","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"COUGOULAT LE STUNFF Noé","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"LE PALLEC Mathis","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"TREHIN Lucas","c":"OC LOCMINE","k":"Relais Mixte","g":"relais"},{"n":"CALVEZ Robin","c":"OC LOCMINE","k":"Relais · Remp.","g":"relais"},{"n":"RIGAUX Alizee","c":"TEAM SPRINT ENERGY","k":"Relais Mixte","g":"relais"},{"n":"GROLIER Baptiste","c":"TEAM SPRINT ENERGY","k":"Relais Mixte","g":"relais"},{"n":"GUILLERY Warren","c":"TEAM SPRINT ENERGY","k":"Relais Mixte","g":"relais"},{"n":"OLLIVIER Gurvan","c":"TEAM SPRINT ENERGY","k":"Relais Mixte","g":"relais"},{"n":"BOSCHER Joris","c":"TEAM SPRINT ENERGY","k":"Relais · Remp.","g":"relais"},{"n":"MELLIER Zélia","c":"TEAM TED DIT AUTISME","k":"Relais Mixte","g":"relais"},{"n":"FORTIN Jules","c":"TEAM TED DIT AUTISME","k":"Relais Mixte","g":"relais"},{"n":"OLIVRY Aodren","c":"TEAM TED DIT AUTISME","k":"Relais Mixte","g":"relais"},{"n":"OLIVRY Manuel","c":"TEAM TED DIT AUTISME","k":"Relais Mixte","g":"relais"},{"n":"PARLOT Thibaut","c":"TEAM TED DIT AUTISME","k":"Relais · Remp.","g":"relais"},{"n":"ROUILLON Lilwenn","c":"UC ALREENNE","k":"Relais Mixte","g":"relais"},{"n":"JANNELLO Yann","c":"UC ALREENNE","k":"Relais Mixte","g":"relais"},{"n":"LE MOING Théo","c":"UC ALREENNE","k":"Relais Mixte","g":"relais"},{"n":"MARCHAND Antonin","c":"UC ALREENNE","k":"Relais Mixte","g":"relais"},{"n":"AGUILLON Penelope","c":"US VERN CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"BARBIER Timothe","c":"US VERN CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"GERARD MARTIN Ewen","c":"US VERN CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"LUCAS Timeo","c":"US VERN CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"POULY Quentin","c":"VC DE L'EVRON COETMIEUX","k":"Relais Mixte","g":"relais"},{"n":"FERIR Katell","c":"VC LAILLE VALLONS DE VILAINE","k":"Relais Mixte","g":"relais"},{"n":"FERIR Arthur","c":"VC LAILLE VALLONS DE VILAINE","k":"Relais Mixte","g":"relais"},{"n":"GARNIER Pierre","c":"VC LAILLE VALLONS DE VILAINE","k":"Relais Mixte","g":"relais"},{"n":"PAJOT ORAIN Milo","c":"VC LAILLE VALLONS DE VILAINE","k":"Relais Mixte","g":"relais"},{"n":"LE COUEDIC HENIN Noemie","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"LEBRETON Eloane","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"ATUG Bayram","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"FLAGEUL Briac","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"GARNIER Matteo","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"GIRARD Lou","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"LE GOFF Hugo","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"SAUVE Louison","c":"VC PAYS DE LOUDEAC","k":"Relais Mixte","g":"relais"},{"n":"CHEDALEUX Alana","c":"VELOCE VANNETAIS CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"ORTEGA MARTIN Clement","c":"VELOCE VANNETAIS CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"PERRAUD Christopher","c":"VELOCE VANNETAIS CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"TRÉMELO Léopold","c":"VELOCE VANNETAIS CYCLISME","k":"Relais Mixte","g":"relais"},{"n":"ORTEGA MARTIN Thibault","c":"VELOCE VANNETAIS CYCLISME","k":"Relais · Remp.","g":"relais"}];
 
     let activeRiderCat = "all";
+    let ridersLimit = 12;
+
+    function normStr(s) {
+      return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
 
     function setRiderCat(cat, btnEl) {
       activeRiderCat = cat;
+      ridersLimit = 15;
       document.querySelectorAll("#riderCatBar .pill").forEach(p => p.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
+      if (btnEl) {
+        btnEl.classList.add("active");
+      } else {
+        const m = document.querySelector(`#riderCatBar .pill[data-cat="${cat}"]`);
+        if (m) m.classList.add("active");
+      }
+      renderRiders();
+    }
+
+    function expandRidersList() {
+      ridersLimit = 500;
       renderRiders();
     }
 
     function renderRiders() {
       const box = document.getElementById("ridersListContainer");
       const badge = document.getElementById("ridersCountBadge");
-      const q = (document.getElementById("riderSearchInput").value || "").toLowerCase().trim();
-
-      if (ENGAGES_LIST.length === 0) {
-        badge.textContent = "Publication imminente";
-        box.innerHTML = `
-          <div style="padding:14px 16px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;font-size:0.8rem;color:var(--text-2);line-height:1.45;">
-            La liste des coureurs engagés sera affichée ici dès clôture des engagements FFC (nom, club et catégorie).
-          </div>`;
-        return;
-      }
+      const moreBtn = document.getElementById("ridersMoreBtn");
+      const q = normStr(document.getElementById("riderSearchInput").value).trim();
 
       const list = ENGAGES_LIST.filter(r => {
-        const matchCat = activeRiderCat === "all" || r.cat.toLowerCase().includes(activeRiderCat.toLowerCase());
-        const matchQ = !q || r.name.toLowerCase().includes(q) || r.club.toLowerCase().includes(q) || r.cat.toLowerCase().includes(q);
-        return matchCat && matchQ;
+        const matchCat = activeRiderCat === "all" || r.g === activeRiderCat;
+        if (!matchCat) return false;
+        if (!q) return true;
+        return normStr(r.n).includes(q) || normStr(r.c).includes(q) || normStr(r.k).includes(q);
       });
 
-      badge.textContent = `${list.length} coureur${list.length > 1 ? "s" : ""}`;
+      badge.textContent = `${list.length} engagé${list.length > 1 ? "s" : ""}`;
 
       if (list.length === 0) {
         box.innerHTML = `<div style="padding:12px;font-size:0.8rem;color:var(--text-2);">Aucun coureur trouvé pour cette recherche.</div>`;
+        moreBtn.classList.add("hidden");
         return;
       }
 
-      box.innerHTML = list.map(r => `
-        <div class="rider-row">
+      const cap = q ? 80 : ridersLimit;
+      const visible = list.slice(0, cap);
+
+      box.innerHTML = visible.map(r => {
+        const isUsv = r.c.toUpperCase().includes("US VERN");
+        return `
+        <div class="rider-row${isUsv ? " is-usv" : ""}">
           <div class="rider-info">
-            <div class="rider-name">${r.name}</div>
-            <div class="rider-club">${r.club}</div>
+            <div class="rider-name">${isUsv ? '<span class="usv-dot" title="US Vern Cyclisme"></span>' : ""}${r.n}</div>
+            <div class="rider-club">${r.c}</div>
           </div>
-          <span class="cat-tag">${r.cat}</span>
-        </div>
-      `).join("");
+          <span class="cat-tag">${r.k}</span>
+        </div>`;
+      }).join("");
+
+      const remaining = list.length - visible.length;
+      if (remaining > 0) {
+        moreBtn.textContent = `Afficher les ${remaining} autres coureurs (${list.length} au total)`;
+        moreBtn.classList.remove("hidden");
+      } else {
+        moreBtn.classList.add("hidden");
+      }
     }
 
     /* =========================================================================
@@ -2815,26 +3690,272 @@
       update();
     }
 
+    /* =========================================================================
+       9. BANDEAU "EN CE MOMENT SUR LE CIRCUIT" (100% AUTOMATIQUE)
+       ========================================================================= */
+    const RACE_SCHEDULE = [
+      { id: "sat_relais", label: "Relais Mixte des Clubs", shortTime: "Sam. 15h00", start: "2026-12-05T15:00:00+01:00", end: "2026-12-05T15:40:00+01:00" },
+      { id: "sun_u15",    label: "U15 Hommes & Femmes",    shortTime: "Dim. 11h00", start: "2026-12-06T11:00:00+01:00", end: "2026-12-06T11:28:00+01:00" },
+      { id: "sun_u17",    label: "U17 Hommes",             shortTime: "Dim. 11h45", start: "2026-12-06T11:45:00+01:00", end: "2026-12-06T12:20:00+01:00" },
+      { id: "sun_femmes", label: "Femmes 17+ & U17 F",     shortTime: "Dim. 13h15", start: "2026-12-06T13:15:00+01:00", end: "2026-12-06T13:58:00+01:00" },
+      { id: "sun_u19",    label: "U19 Hommes",             shortTime: "Dim. 14h00", start: "2026-12-06T14:00:00+01:00", end: "2026-12-06T14:45:00+01:00" },
+      { id: "sun_elites", label: "Élites, Open & Access H",shortTime: "Dim. 15h15", start: "2026-12-06T15:15:00+01:00", end: "2026-12-06T16:20:00+01:00" }
+    ];
+
+    function updateLiveRaceStatus() {
+      const strip = document.getElementById("nowStrip");
+      const text = document.getElementById("nowText");
+      const nowMs = Date.now();
+
+      // Nettoyer les anciens badges dans le programme
+      document.querySelectorAll(".schedule-row.is-current").forEach(el => el.classList.remove("is-current"));
+      document.querySelectorAll(".race-now-badge").forEach(el => el.remove());
+      strip.classList.remove("is-racing", "is-done");
+
+      const currentIdx = RACE_SCHEDULE.findIndex(r => nowMs >= new Date(r.start).getTime() && nowMs <= new Date(r.end).getTime());
+
+      if (currentIdx !== -1) {
+        const cur = RACE_SCHEDULE[currentIdx];
+        const next = RACE_SCHEDULE[currentIdx + 1];
+        strip.classList.add("is-racing");
+        text.innerHTML = next
+          ? `En course : <strong>${cur.label}</strong> · Suivant : ${next.label} (${next.shortTime.replace(/^(Sam|Dim)\.\s*/, "")})`
+          : `En course : <strong>${cur.label}</strong> · Dernière épreuve du week-end`;
+
+        const row = document.querySelector(`[data-race-id="${cur.id}"]`);
+        if (row) {
+          row.classList.add("is-current");
+          const nameEl = row.querySelector(".schedule-name");
+          if (nameEl) nameEl.insertAdjacentHTML("beforeend", '<span class="race-now-badge">En cours</span>');
+        }
+        return;
+      }
+
+      const nextRace = RACE_SCHEDULE.find(r => new Date(r.start).getTime() > nowMs);
+      if (nextRace) {
+        const diffMin = Math.round((new Date(nextRace.start).getTime() - nowMs) / 60000);
+        if (diffMin <= 90) {
+          text.innerHTML = `Prochain départ dans <strong>${Math.max(1, diffMin)} min</strong> : ${nextRace.label} (${nextRace.shortTime.replace(/^(Sam|Dim)\.\s*/, "")})`;
+        } else {
+          text.innerHTML = `Prochain temps fort : <strong>${nextRace.label}</strong> · ${nextRace.shortTime}`;
+        }
+        return;
+      }
+
+      strip.classList.add("is-done");
+      text.innerHTML = `Courses terminées · <strong>Consultez les résultats et le replay vidéo</strong>`;
+    }
+
+    /* =========================================================================
+       10. TIROIRS REPLIABLES, PARTAGE, RÉSULTATS & ESPACE BÉNÉVOLES
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function toggleAcc(id) {
+      const item = document.getElementById(id);
+      if (!item) return;
+      const open = item.classList.toggle("open");
+      const btn = item.querySelector(".acc-btn");
+      if (btn) btn.setAttribute("aria-expanded", String(open));
+    }
+
+    function renderRidersInfo() {
+      const el = document.getElementById("ridersInfoContainer");
+      if (!el) return;
+      el.innerHTML = `
+        <div class="info-bullets two-col">
+          <div class="info-box"><strong>Retrait des dossards (horaires stricts)</strong><p>${RIDERS_INFO.permanence}</p></div>
+          <div class="info-box"><strong>Contenu des enveloppes</strong><p>${RIDERS_INFO.enveloppe}</p></div>
+          <div class="info-box"><strong>Retour transpondeur &amp; dossard</strong><p>${RIDERS_INFO.retour}</p></div>
+          <div class="info-box"><strong>Protocole &amp; contrôle antidopage</strong><p>${RIDERS_INFO.podiums}</p></div>
+        </div>
+        <div class="info-box" style="margin-top:10px;border-color:rgba(166,28,36,0.32);">
+          <strong>Poste de dépannage — Nettoyage à sec uniquement</strong>
+          <p>${RIDERS_INFO.depannage}</p>
+        </div>`;
+    }
+
+    function renderBuvetteMenu() {
+      const el = document.getElementById("buvetteMenuContainer");
+      if (!el) return;
+      const showPrice = BUVETTE_MENU.pricesPublished;
+      const rowHtml = item => `
+        <div class="menu-row">
+          <span>${item.name}</span>
+          ${showPrice && item.price ? `<strong>${item.price}</strong>` : ""}
+        </div>`;
+
+      el.innerHTML = `
+        <div class="menu-block">
+          <div class="menu-block-head">
+            <span class="menu-block-title"><i class="fa-solid fa-beer-mug-empty" style="color:var(--accent-text);margin-right:6px;"></i>Buvette du haut (Centre circuit)</span>
+            <span class="menu-block-tag">Boissons uniquement</span>
+          </div>
+          ${BUVETTE_MENU.haut.map(rowHtml).join("")}
+        </div>
+        <div class="menu-block">
+          <div class="menu-block-head">
+            <span class="menu-block-title"><i class="fa-solid fa-utensils" style="color:var(--accent-text);margin-right:6px;"></i>Buvette du bas &amp; Restauration</span>
+            <span class="menu-block-tag">Près arrivée</span>
+          </div>
+          ${BUVETTE_MENU.basRepas.map(rowHtml).join("")}
+        </div>
+        <div class="menu-foot-note">
+          ${showPrice ? "" : "Tarifs affichés sur place aux comptoirs. "}${BUVETTE_MENU.paymentNote}${BUVETTE_MENU.consigneNote ? " · " + BUVETTE_MENU.consigneNote : ""}
+        </div>`;
+    }
+
+    function shareGuide() {
+      const cleanUrl = window.location.origin + window.location.pathname;
+      const shareData = {
+        title: "Guide Spectateurs — BZH Cyclo-Cross 2026",
+        text: "Plan du circuit, horaires, buvettes, direct vidéo et parkings GPS à Vern-sur-Seiche :",
+        url: cleanUrl
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cleanUrl).then(() => showToast("Lien du guide copié !")).catch(() => showToast(cleanUrl));
+      } else {
+        showToast("Copiez l'adresse dans votre navigateur");
+      }
+    }
+
+    function openResults() {
+      document.getElementById("resultsModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeResultsModal() {
+      document.getElementById("resultsModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function openTelegramme() {
+      if (POST_EVENT_CONFIG.telegrammeUrl && POST_EVENT_CONFIG.telegrammeUrl.trim() !== "") {
+        window.open(POST_EVENT_CONFIG.telegrammeUrl.trim(), "_blank", "noopener");
+      } else {
+        showToast("Articles et vidéos Le Télégramme disponibles après l'épreuve");
+      }
+    }
+
+    function renderVolunteerModal() {
+      const body = document.getElementById("volunteerModalBody");
+      if (!body) return;
+
+      const contactsHtml = VOLUNTEER_CONFIG.contacts.map(c => {
+        const hasPhone = c.phone && c.phone.trim() !== "";
+        const cleanTel = hasPhone ? c.phone.replace(/[^+\d]/g, "") : "";
+        return `
+          <div class="vol-contact">
+            <div class="vol-contact-info">
+              <div class="vol-contact-role">${c.role}</div>
+              <div class="vol-contact-name">${c.name}</div>
+            </div>
+            ${hasPhone
+              ? `<a href="tel:${cleanTel}" class="vol-call-btn"><i class="fa-solid fa-phone"></i> Appeler</a>`
+              : `<span class="vol-call-btn pending">N° sur WhatsApp</span>`}
+          </div>`;
+      }).join("");
+
+      body.innerHTML = `
+        <div class="vol-box">
+          <div class="vol-box-title"><i class="fa-solid fa-phone-volume"></i> Contacts rapides terrain</div>
+          <div class="vol-contacts-grid">${contactsHtml}</div>
+        </div>
+
+        <div class="vol-box">
+          <div class="vol-box-title"><i class="fa-solid fa-ticket"></i> Mémo Entrées &amp; Billetterie (Dimanche)</div>
+          <ul class="vol-list">
+            <li><strong>Samedi :</strong> accès gratuit (pas de billetterie, pas de buvette).</li>
+            <li><strong>Dimanche :</strong> <strong>6 €</strong> par personne (CB Tap to Pay, espèces ou QR) · <strong>Gratuit moins de 12 ans</strong>.</li>
+            <li><strong>Rendu monnaie à 6 € :</strong> pensez au réflexe <em>« Auriez-vous 1 € ? »</em> sur un billet de 10 € pour économiser les pièces de 2 €.</li>
+          </ul>
+          <div class="ticket-pills">
+            <span class="t-pill spect">Invitation Spectateur (bandeau bleu) → Circuit</span>
+            <span class="t-pill vip">Invitation VIP (bandeau noir &amp; or) → Circuit + VIP</span>
+          </div>
+        </div>
+
+        <div class="vol-box alert-box">
+          <div class="vol-box-title"><i class="fa-solid fa-droplet-slash"></i> Consigne Eau / Lavage (Zéro conflit)</div>
+          <ul class="vol-list">
+            <li><strong>Autorisé :</strong> gourde personnelle pour boire, brosses et chiffons (nettoyage à sec).</li>
+            <li><strong>Interdit :</strong> jerricans, pulvérisateurs, nettoyeurs autonomes, seaux et packs d'eau.</li>
+            <li><strong>En cas de refus :</strong> ne bloquez pas la file et ne cherchez pas le conflit. Relevez simplement le <strong>numéro de dossard</strong> ou le <strong>club</strong> et prévenez le PC Course (les arbitres FFC appliquent la mise hors course).</li>
+          </ul>
+        </div>
+
+        <div class="vol-box">
+          <div class="vol-box-title"><i class="fa-solid fa-mug-hot"></i> Vie pratique bénévoles</div>
+          <ul class="vol-list">
+            <li><strong>Accueil &amp; matériel :</strong> ${VOLUNTEER_CONFIG.accueilNote}</li>
+            <li><strong>Repas &amp; pauses :</strong> ${VOLUNTEER_CONFIG.repasNote}</li>
+          </ul>
+        </div>`;
+    }
+
+    function openVolunteerModal() {
+      renderVolunteerModal();
+      document.getElementById("volunteerModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeVolunteerModal() {
+      document.getElementById("volunteerModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function copyVolunteerLink() {
+      const url = window.location.origin + window.location.pathname + "?benevole=1";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast("Lien bénévoles (?benevole=1) copié !")).catch(() => showToast(url));
+      } else {
+        showToast("guide.html?benevole=1");
+      }
+    }
+
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") { closeMapModal(); closeLiveModal(); }
+      if (e.key === "Escape") { closeMapModal(); closeLiveModal(); closeResultsModal(); closeVolunteerModal(); }
     });
 
     document.addEventListener("DOMContentLoaded", () => {
       initLiveBanner();
+      updateLiveRaceStatus();
+      setInterval(updateLiveRaceStatus, 30000);
+      renderRidersInfo();
+      renderBuvetteMenu();
       renderRiders();
       renderPartners();
       initScrollSpy();
 
-      // Détection automatique si le QR code inclut ?pos=p1, ?pos=e1, ?pos=e6...
       const params = new URLSearchParams(window.location.search);
+
+      // Détection automatique si le QR code inclut ?pos=p1, ?pos=e1, ?pos=e6...
       const posParam = (params.get("pos") || "").toLowerCase().trim();
       if (posParam && KNOWN_ORIGINS[posParam]) {
         setManualPos(posParam);
       }
 
-      // Sélectionne Samedi automatiquement le 5 décembre 2026
-      const now = new Date();
-      if (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() === 5) {
+      // Accès direct à la fiche bénévoles via ?benevole=1
+      if (params.get("benevole") === "1") {
+        openVolunteerModal();
+      }
+
+      // Affiche Samedi par défaut jusqu'à samedi 17h00, puis bascule automatiquement sur Dimanche
+      const satEndMs = new Date("2026-12-05T17:00:00+01:00").getTime();
+      if (Date.now() > satEndMs) {
+        switchDay("sun");
+      } else {
         switchDay("sat");
       }
     });
