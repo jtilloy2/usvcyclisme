@@ -2694,7 +2694,7 @@
           </div>
         </div>
         <div class="day-note">
-          Entrée <strong>6 €</strong> (CB sans contact, espèces ou billet en ligne) · Gratuit pour les moins de 12 ans.
+          Entrée <strong>6 €</strong> (billetterie ouverte de <strong>8h00 à 15h00</strong> · CB sans contact, espèces ou billet en ligne) · Gratuit pour les moins de 12 ans · Contrôle accréditations (Arbitres, Presse, VIP &amp; Invitations) aux entrées.
         </div>
       </div>
     </section>
@@ -2895,11 +2895,7 @@
       <a href="https://www.linkedin.com/in/us-vern-cyclisme-270074350/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn" onclick="return openNativeApp(event, this.href, 'linkedin')"><i class="fa-brands fa-linkedin-in"></i></a>
     </div>
     <div>&copy; 2026 Championnat de Bretagne de Cyclo-Cross · Vallée de la Seiche, 35770 Vern-sur-Seiche · <a href="championnat-bzh.html" style="color:var(--text);font-weight:700;">US Vern Cyclisme</a></div>
-    <div>
-      <button type="button" class="footer-vol-link" onclick="openVolunteerModal()">
-        <i class="fa-solid fa-vest"></i> Espace bénévoles
-      </button>
-    </div>
+
   </footer>
 
   <!-- NAVIGATION BASSE FIXE (CENTRÉE DANS MAX-WIDTH 780PX) -->
@@ -3003,7 +2999,7 @@
   </div>
 
   <!-- MODALE 3 : ESPACE BÉNÉVOLES CACHÉ (?benevole=1 OU LIEN DISCRET PIED DE PAGE) -->
-  <div class="modal-backdrop" id="volunteerModal" onclick="if(event.target===this) closeVolunteerModal()">
+  <div class="modal-backdrop hidden" id="volunteerModal" aria-hidden="true" onclick="if(event.target===this) closeVolunteerModal()">
     <div class="modal-sheet" style="max-width: 680px;">
       <div class="modal-head">
         <h3 class="modal-title"><i class="fa-solid fa-vest" style="color:var(--accent-text);margin-right:7px;"></i>Mémo Équipe Bénévoles (130 pers.)</h3>
@@ -3076,20 +3072,20 @@
       depannage: "Arrêté préfectoral : aucun poste de lavage et aucun bidon d'eau personnel autorisé sur le site, au poste ou sur les parkings. Nettoyage à sec uniquement (brosses et chiffons autorisés)."
     };
 
-    // ESPACE BÉNÉVOLES (?benevole=1) — Contacts officiels du badge & outils Entrées
+    // ESPACE BÉNÉVOLES — DÉSACTIVÉ & MASQUÉ POUR LE PUBLIC (zéro numéro perso dans le code source)
+    const VOLUNTEER_PORTAL_ENABLED = false;
     const VOLUNTEER_CONFIG = {
       contacts: [
-        { role: "Coordination", name: "Mickaël Guillard", phone: "06 81 89 20 83" },
-        { role: "Circuit & Logistique", name: "Eliot Collilieux Arena", phone: "06 30 08 45 38" },
-        { role: "Responsable Bénévoles", name: "Martial Cherel", phone: "06 23 74 80 84" },
-        { role: "Responsable Entrées (TPE / QR)", name: "Julien Tilloy", phone: "06 23 43 74 05" },
-        { role: "Responsable Secours", name: "Sylvie Crublet", phone: "06 89 31 08 91" }
+        { role: "Coordination", name: "Mickaël Guillard", phone: "" },
+        { role: "Circuit & Logistique", name: "Eliot Collilieux Arena", phone: "" },
+        { role: "Responsable Entrées (TPE / QR)", name: "Julien Tilloy", phone: "" },
+        { role: "Responsable Secours", name: "Sylvie Crublet", phone: "" }
       ],
-      qrScanUrl: "https://us-vern-cyclisme-6554a7a96f529.assoconnect.com/collect/bar/742611",
+      qrScanUrl: "",
       t2pAndroidUrl: "https://play.google.com/store/apps/details?id=com.assoconnect.t2p",
       t2pIosUrl: "https://apps.apple.com/fr/app/assoconnect-tap-to-pay/id6743760346",
-      accueilNote: "Rendez-vous dimanche matin à 8h00 précises à l'accueil bénévoles (retrait des gilets, badges, feuilles de poste et consignes).",
-      repasNote: "Café et repas bénévoles prévus sur site dimanche (suivez les consignes de votre responsable de secteur pour les rotations)."
+      accueilNote: "Dimanche : RDV 8h00 (brief · entrées ouvertes 8h00 → 15h00). Garez-vous au Parking Bénévoles (au-dessus du départ), puis passez voir Yves à la Zone Bénévoles (buvette) pour récupérer votre badge et gilet. Contacts : passer par vos référents (ne pas appeler Martial).",
+      repasNote: "Zone Bénévoles (buvette) disponible pour manger le midi + repas tous ensemble dimanche soir après le démontage."
     };
 
     /* =========================================================================
@@ -4153,9 +4149,9 @@
             <li><strong>Scan QR billets :</strong> aucune application nécessaire, ouvrez simplement le lien web ci-dessous.</li>
           </ul>
           <div class="vol-tools-row">
-            <a href="${VOLUNTEER_CONFIG.qrScanUrl}" target="_blank" rel="noopener" class="btn-primary" style="min-height:36px;padding:7px 13px;font-size:0.75rem;">
+            ${VOLUNTEER_CONFIG.qrScanUrl ? `<a href="${VOLUNTEER_CONFIG.qrScanUrl}" target="_blank" rel="noopener" class="btn-primary" style="min-height:36px;padding:7px 13px;font-size:0.75rem;">
               <i class="fa-solid fa-qrcode"></i> Scanner les billets (Web)
-            </a>
+            </a>` : ""}
             <a href="${VOLUNTEER_CONFIG.t2pAndroidUrl}" target="_blank" rel="noopener" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.75rem;">
               <i class="fa-brands fa-android"></i> Tap to Pay Android
             </a>
@@ -4168,8 +4164,9 @@
         <div class="vol-box">
           <div class="vol-box-title"><i class="fa-solid fa-ticket"></i> Mémo Entrées &amp; Billetterie (Dimanche)</div>
           <ul class="vol-list">
-            <li><strong>Samedi :</strong> accès gratuit (pas de billetterie, pas de buvette).</li>
-            <li><strong>Dimanche :</strong> <strong>6 €</strong> par personne (CB Tap to Pay, espèces ou QR) · <strong>Gratuit moins de 12 ans</strong>.</li>
+            <li><strong>Samedi :</strong> accès libre gratuit (pas de permanence entrées, pas de buvette).</li>
+            <li><strong>Dimanche :</strong> RDV 8h00 pour le brief · ouverture entrées <strong>8h00 → 15h00</strong> · <strong>6 €</strong> (CB AssoConnect, espèces ou en ligne) · <strong>Gratuit -12 ans</strong>.</li>
+            <li><strong>Accréditations :</strong> contrôle des listes Arbitres, Presse, VIP &amp; Invitations.</li>
             <li><strong>Rendu monnaie à 6 € :</strong> pensez au réflexe <em>« Auriez-vous 1 € ? »</em> sur un billet de 10 € pour économiser les pièces de 2 €.</li>
           </ul>
           <div class="ticket-pills">
@@ -4197,6 +4194,7 @@
     }
 
     function openVolunteerModal() {
+      if (!VOLUNTEER_PORTAL_ENABLED) return;
       renderVolunteerModal();
       document.getElementById("volunteerModal").classList.add("open");
       document.body.style.overflow = "hidden";
@@ -4238,8 +4236,8 @@
         setManualPos(posParam);
       }
 
-      // Accès direct à la fiche bénévoles via ?benevole=1
-      if (params.get("benevole") === "1") {
+      // Espace bénévoles désactivé pour la version publique (zéro exposition)
+      if (VOLUNTEER_PORTAL_ENABLED && params.get("benevole") === "1") {
         openVolunteerModal();
       }
 
