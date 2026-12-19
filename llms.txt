@@ -21,7 +21,6 @@ Lien direct Championnat de Bretagne de Cyclo-Cross 2026 : https://bzh2026.usvern
 ## Structure du site
 - Accueil : https://usverncyclisme.fr/index.html
 - Championnat de Bretagne Cyclo-Cross 2026 : https://usverncyclisme.fr/championnat-bzh.html
-- Espace Partenaires BZH 2026 (Club des 20) : https://usverncyclisme.fr/partenaires-bzh.html
 - Sections sportives (École de vélo, U15, U17, U19, Féminines, Régionale) : https://usverncyclisme.fr/section.html
 - Stade de Vélo : https://usverncyclisme.fr/stadevelo.html
 - Événements du club : https://usverncyclisme.fr/evenements.html

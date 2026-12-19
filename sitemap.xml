@@ -9,10 +9,6 @@
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://usverncyclisme.fr/partenaires-bzh.html</loc>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://usverncyclisme.fr/section.html</loc>
     <priority>0.8</priority>
   </url>
@@ -59,5 +55,37 @@
   <url>
     <loc>https://usverncyclisme.fr/politique-confidentialite.html</loc>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://usverncyclisme.fr/guide.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://usverncyclisme.fr/cyclisme_feminin.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://usverncyclisme.fr/regionale_homme.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://usverncyclisme.fr/u15.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://usverncyclisme.fr/u17.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://usverncyclisme.fr/u19.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://usverncyclisme.fr/presse.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://usverncyclisme.fr/visibilite.html</loc>
+    <priority>0.5</priority>
   </url>
 </urlset>
