@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Championnat de Bretagne de Cyclo-Cross 2026 les 5 et 6 décembre à Vern-sur-Seiche. Programme officiel, billetterie, tracé 2,7 km et plans d'accès.">
+  <meta name="description" content="Championnat de Bretagne de Cyclo-Cross 2026 les 5 et 6 décembre à Vern-sur-Seiche. Retour sur l'événement organisé par l'US Vern Cyclisme : le projet, le programme, le tracé de 2,7 km, les résultats et les partenaires.">
   <meta property="og:title" content="Championnat de Bretagne de Cyclo-Cross 2026 - US Vern">
   <meta property="og:description" content="5 et 6 Décembre 2026 à Vern-sur-Seiche. L'élite du cyclo-cross breton.">
   <meta property="og:image" content="https://usverncyclisme.fr/affiche/cyclo-cross.jpg">
@@ -635,7 +635,7 @@
 
       <div class="d-flex align-items-center gap-2 d-lg-none">
         <a href="guide.html" class="btn btn-action" style="font-size: 0.7rem; padding: 6px 11px; white-space: nowrap;">
-          <i class="fa-solid fa-mobile-screen-button me-1"></i>Guide Jour J
+          <i class="fa-solid fa-trophy me-1"></i>Résultats
         </a>
         <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNavbarBzh" aria-controls="mobileNavbarBzh" aria-expanded="false" aria-label="Menu">
           <span class="navbar-toggler-icon"></span>
@@ -644,10 +644,9 @@
 
       <div class="collapse navbar-collapse justify-content-end" id="mobileNavbarBzh">
         <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-3 gap-lg-0 mobile-nav-drawer p-lg-0 mt-lg-0 bg-transparent border-0">
-          <a href="guide.html" class="nav-link-custom me-lg-4 text-usv"><i class="fa-solid fa-mobile-screen-button me-1"></i>Guide Jour J</a>
+          <a href="guide.html" class="nav-link-custom me-lg-4 text-usv"><i class="fa-solid fa-trophy me-1"></i>Résultats &amp; replay</a>
           <a href="#programme" class="nav-link-custom me-lg-4">Programme</a>
           <a href="#circuit" class="nav-link-custom me-lg-4">Circuit</a>
-          <a href="#infos" class="nav-link-custom me-lg-4">Billetterie & Accès</a>
           <a href="#partenaires" onclick="openPartnersFromNav()" class="nav-link-custom me-lg-3">Partenaires</a>
           
           <div class="d-flex align-items-center pt-2 pt-lg-0 border-top border-secondary border-lg-0">
@@ -664,55 +663,35 @@
     </div>
   </nav>
 
-  <!-- HERO AVEC COMPTE À REBOURS -->
+  <!-- HERO : RETOUR SUR L'ÉVÉNEMENT (TERMINÉ) -->
   <section class="hero-bzh text-center">
     <div class="container reveal">
-      <p class="text-usv fw-bold mb-3 title-font" style="font-size: 0.95rem;">Passion • Dépassement • Partage • Bretagne</p>
+      <p class="text-usv fw-bold mb-3 title-font" style="font-size: 0.95rem;">Projet majeur 2026 • Retour sur l'événement</p>
       <h1 class="display-3 text-white title-font mb-2">Championnat de Bretagne</h1>
       <h2 class="display-5 text-white title-font mb-4">Cyclo-Cross 2026</h2>
       <p class="fs-5 mb-4 text-white" style="font-weight: 600; letter-spacing: 1px;">5 & 6 Décembre 2026 <span class="mx-2 text-usv">•</span> Vern-sur-Seiche</p>
 
-      <!-- COMPTE À REBOURS -->
-      <div class="countdown-wrapper" id="bzhCountdown">
-        <div class="countdown-item">
-          <span class="countdown-value" id="cd-days">--</span>
-          <span class="countdown-label">Jours</span>
-        </div>
-        <div class="countdown-item">
-          <span class="countdown-value" id="cd-hours">--</span>
-          <span class="countdown-label">Heures</span>
-        </div>
-        <div class="countdown-item">
-          <span class="countdown-value" id="cd-mins">--</span>
-          <span class="countdown-label">Min</span>
-        </div>
-        <div class="countdown-item">
-          <span class="countdown-value" id="cd-secs">--</span>
-          <span class="countdown-label">Sec</span>
-        </div>
-      </div>
+      <p class="fs-5 mb-4 mx-auto" style="max-width: 680px;">Merci aux coureurs, aux bénévoles, aux partenaires et au public d'avoir fait de ce week-end une grande fête du cyclo-cross breton !</p>
 
       <div class="d-flex justify-content-center gap-3 flex-wrap mt-2">
-        <a href="guide.html" class="btn btn-action"><i class="fa-solid fa-mobile-screen-button me-2"></i>Guide Jour J (Direct &amp; Plans)</a>
-        <a href="#infos" class="btn btn-outline-light">Billetterie &amp; Accès</a>
+        <a href="guide.html" class="btn btn-action"><i class="fa-solid fa-trophy me-2"></i>Résultats &amp; replay</a>
         <button class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#videoModal">Voir le teaser</button>
       </div>
     </div>
   </section>
 
-  <!-- ACCÈS DIRECT AU GUIDE INTERACTIF JOUR J -->
+  <!-- ARCHIVE DU GUIDE JOUR J (RÉSULTATS, REPLAY) -->
   <section class="container pt-5 pb-2 reveal">
     <div class="guide-spotlight d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
       <div>
-        <span class="guide-pill mb-2"><span class="guide-pill-dot"></span> En ligne • Optimisé mobile</span>
-        <h3 class="title-font text-white fs-4 mb-2">Guide Officiel Jour J — Spectateurs &amp; Coureurs</h3>
-        <p class="mb-0" style="max-width: 660px;">Retrouvez sur une seule page pensée pour le téléphone toutes les infos en temps réel sur le circuit de la Vallée de la Seiche.</p>
+        <span class="guide-pill mb-2"><span class="guide-pill-dot"></span> Archive • Événement terminé</span>
+        <h3 class="title-font text-white fs-4 mb-2">Résultats, replay &amp; guide du week-end</h3>
+        <p class="mb-0" style="max-width: 660px;">Le guide utilisé pendant le championnat reste en ligne : résultats, replay vidéo, liste des engagés et plans du circuit de la Vallée de la Seiche.</p>
         <div class="guide-chips">
-          <span class="guide-chip"><i class="fa-brands fa-youtube"></i>Direct vidéo</span>
+          <span class="guide-chip"><i class="fa-brands fa-youtube"></i>Replay vidéo</span>
           <span class="guide-chip"><i class="fa-solid fa-map-location-dot"></i>Plans &amp; GPS</span>
-          <span class="guide-chip"><i class="fa-solid fa-users"></i>357 engagés &amp; dossards</span>
-          <span class="guide-chip"><i class="fa-solid fa-utensils"></i>Buvettes &amp; tarifs</span>
-          <span class="guide-chip"><i class="fa-solid fa-trophy"></i>Résultats</span>
+          <span class="guide-chip"><i class="fa-solid fa-users"></i>357 engagés</span>
+                    <span class="guide-chip"><i class="fa-solid fa-trophy"></i>Résultats</span>
         </div>
       </div>
       <div class="flex-shrink-0">
@@ -728,8 +707,8 @@
     <div class="row align-items-center g-4 g-lg-5">
       <div class="col-lg-6 reveal">
         <h3 class="display-6 title-font text-white mb-4">L'élite du<br><span class="text-usv">Cyclo-Cross Breton</span></h3>
-        <p class="fs-5">Les 5 et 6 décembre 2026, l'US Vern Cyclisme accueille le Championnat de Bretagne sur le site de la Vallée de la Seiche. Un week-end de sport de haut niveau réunissant les meilleurs spécialistes régionaux sur un tracé exigeant.</p>
-        <p class="fs-5 mb-0">Plus qu'une compétition, c'est un grand rassemblement populaire pensé pour les athlètes, le public et les partenaires du territoire.</p>
+        <p class="fs-5">Les 5 et 6 décembre 2026, l'US Vern Cyclisme a accueilli le Championnat de Bretagne de Cyclo-Cross sur le site de la Vallée de la Seiche. Un week-end de sport de haut niveau qui a réuni les meilleurs spécialistes régionaux sur un tracé exigeant.</p>
+        <p class="fs-5 mb-0">Plus qu'une compétition, ce projet porté pendant des mois par les bénévoles du club a été un grand rassemblement populaire pour les athlètes, le public et les partenaires du territoire.</p>
       </div>
       <div class="col-lg-6 reveal">
         <div class="pro-card p-4 p-md-5" style="border-left: 4px solid var(--usv-bordeaux);">
@@ -737,8 +716,8 @@
           <ul class="list-unstyled mb-0 fs-5">
             <li class="mb-3"><strong class="text-white">6 courses</strong> <span class="text-muted">réparties sur 2 jours</span></li>
             <li class="mb-3"><strong class="text-white">14 titres</strong> <span class="text-muted">décernés (de U15 à Élite)</span></li>
-            <li class="mb-3"><strong class="text-white">300 coureurs</strong> <span class="text-muted">attendus</span></li>
-            <li><strong class="text-white">3 000 spectateurs</strong> <span class="text-muted">sur le week-end</span></li>
+            <li class="mb-3"><strong class="text-white">357 coureurs</strong> <span class="text-muted">engagés</span></li>
+            <li><strong class="text-white">1 circuit de 2,7 km</strong> <span class="text-muted">à la Vallée de la Seiche</span></li>
           </ul>
         </div>
       </div>
@@ -750,8 +729,8 @@
        ========================================================= -->
   <section id="programme" class="container py-5 my-4 my-md-5 reveal">
     <div class="text-center mb-5">
-      <h3 class="title-font text-white display-6 mb-2">Programme des Courses</h3>
-      <p class="mx-auto" style="max-width: 650px;">Horaires officiels du week-end. Appel des coureurs 15 minutes avant chaque départ.</p>
+      <h3 class="title-font text-white display-6 mb-2">Le programme du week-end</h3>
+      <p class="mx-auto" style="max-width: 650px;">Rappel des courses disputées les 5 et 6 décembre 2026.</p>
     </div>
 
     <div class="row g-4 align-items-stretch">
@@ -827,12 +806,11 @@
     </div>
   </section>
 
-  <!-- BÉNÉVOLES (LIEN DOODLE) -->
+  <!-- REMERCIEMENTS BÉNÉVOLES -->
   <section class="container py-4 mb-5 reveal">
     <div class="pro-card p-4 p-md-5 text-center" style="background: linear-gradient(135deg, rgba(158, 27, 27, 0.08), transparent); border-color: rgba(158, 27, 27, 0.3);">
-      <h3 class="title-font text-white mb-3">Vivez la course de l'intérieur</h3>
-      <p class="mb-4 mx-auto fs-5" style="max-width: 700px;">Un événement d'une telle ampleur repose sur l'engagement de son équipe. Sécurité, logistique, accueil : l'US Vern Cyclisme recherche des bénévoles pour encadrer cette fête du sport breton.</p>
-      <a id="doodleBenevoleLink" href="https://doodle.com/group-poll/participate/erpRX5kb/vote" target="_blank" rel="noopener" class="btn btn-action">Rejoindre l'organisation</a>
+      <h3 class="title-font text-white mb-3">Merci aux bénévoles</h3>
+      <p class="mb-0 mx-auto fs-5" style="max-width: 700px;">Un événement d'une telle ampleur repose sur l'engagement de toute une équipe. Sécurité, logistique, accueil, buvettes : merci à toutes celles et ceux qui ont donné de leur temps pour faire vivre cette fête du sport breton.</p>
     </div>
   </section>
 
@@ -883,7 +861,7 @@
   <section id="partenaires" class="py-5 my-4 my-md-5">
     <div class="container text-center reveal">
       <h3 class="title-font text-white display-6 mb-2">Nos Partenaires</h3>
-      <p class="mb-4 mx-auto" style="max-width: 680px;">Merci aux institutions et aux entreprises qui soutiennent l'US Vern Cyclisme et le Championnat de Bretagne 2026.</p>
+      <p class="mb-4 mx-auto" style="max-width: 680px;">Merci aux institutions et aux entreprises qui soutiennent l'US Vern Cyclisme et ont rendu possible le Championnat de Bretagne 2026.</p>
 
       <!-- BANDEAU DÉFILANT INFINI (Défile sur PC, tablette et téléphone) -->
       <div class="partners-carousel-container mb-4">
@@ -911,7 +889,7 @@
   <!-- SOCIAL WALL INSTAGRAM -->
   <section class="container py-5 my-4 my-md-5 reveal">
     <div class="mb-4 mb-md-5 border-bottom border-secondary pb-3 d-flex justify-content-between align-items-end">
-      <h3 class="title-font text-white fs-4 mb-0">Suivez la préparation sur Instagram</h3>
+      <h3 class="title-font text-white fs-4 mb-0">Revivez l'événement sur Instagram</h3>
       <span class="d-md-none small text-muted ms-2 text-nowrap">Glisser</span>
     </div>
     
@@ -928,104 +906,6 @@
         <img loading="lazy" src="photo/vraie-photo-insta-3.jpg" alt="Stories de préparation">
         <div class="social-overlay"><i class="fa-brands fa-instagram"></i></div>
       </a>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       BILLETTERIE & PLANS D'ACCÈS DÉFINITIFS + BOUTONS GPS WAZE
-       ========================================================= -->
-  <section id="infos" class="py-5 mt-5" style="background-color: #0f1115; border-top: 1px solid var(--glass-border);">
-    <div class="container py-4 py-md-5 reveal">
-      
-      <div class="mb-5 text-center">
-        <h3 class="title-font text-white display-6">Billetterie & Plans d'Accès</h3>
-      </div>
-
-      <!-- BILLETTERIE ASSOCONNECT + TARIF PUBLIC JUSTE EN DESSOUS -->
-      <div class="row mb-5 justify-content-center">
-        <div class="col-lg-8">
-          <div class="pro-card p-4 p-md-5 text-center" style="border-top: 3px solid var(--usv-bordeaux);">
-            <h4 class="text-white title-font mb-2">Billetterie Officielle</h4>
-            <p class="fs-6 mb-4 text-muted">Réservez dès maintenant vos places en ligne pour le Championnat de Bretagne. Paiement 100 % sécurisé.</p>
-            
-            <button class="btn btn-action mb-4" data-bs-toggle="modal" data-bs-target="#billetterieModal">
-              Accéder à la billetterie
-            </button>
-
-            <div class="pt-3 border-top border-secondary text-muted small">
-              <strong class="text-white">Tarifs public :</strong> Samedi 5 décembre : Entrée gratuite &nbsp;•&nbsp; Dimanche 6 décembre : <strong class="text-white">6 €</strong> (Gratuit pour les moins de 12 ans)
-            </div>
-            <div class="mt-3">
-              <a href="guide.html" class="small text-white text-decoration-underline fw-bold">
-                <i class="fa-solid fa-mobile-screen-button text-usv me-1"></i>Accéder au Guide Jour J (Direct YouTube, dossards, buvettes &amp; GPS)
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- LES 2 PLANS D'ACCÈS OFFICIELS AVEC BOUTON GPS WAZE -->
-      <div class="row g-4 align-items-stretch">
-        
-        <!-- PLAN ACCÈS SPECTATEURS ET OFFICIELS -->
-        <div class="col-lg-6">
-          <div class="plan-card-wrapper p-3 p-md-4" style="border-top: 3px solid var(--usv-bordeaux);">
-            <h4 class="text-white title-font fs-5 mb-2">Plan Accès Spectateurs & Officiels</h4>
-            <p class="small mb-3">
-              Itinéraires fléchés depuis la D173 (Route d'Angers) vers les <strong>Parkings Spectateurs P1 à P4</strong> et le <strong>Parking Officiels (P*)</strong>.
-            </p>
-            
-            <div class="map-preview mb-3 mt-auto" onclick="openPlanModal('photo/plan-acces-spectateurs.jpg', 'Plan Accès Spectateurs et Officiels')">
-              <img loading="lazy" src="photo/plan-acces-spectateurs.jpg" alt="Plan Accès Spectateurs et Officiels - Parkings P1 à P4 et P*">
-              <div class="map-overlay">
-                <span class="btn btn-outline-light btn-sm">Agrandir le plan</span>
-              </div>
-            </div>
-
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2">
-              <span class="small text-muted">Parkings P1 à P4 & P*</span>
-              <div class="d-flex align-items-center gap-2">
-                <a href="https://waze.com/ul?ll=48.035778,-1.598153&navigate=yes" target="_blank" rel="noopener" class="btn-waze">
-                  <i class="fa-brands fa-waze"></i> GPS Waze
-                </a>
-                <a href="photo/plan-acces-spectateurs.jpg" download="Plan-Acces-Spectateurs-Officiels-BZH2026.jpg" class="btn btn-outline-light py-1 px-3" style="font-size: 0.75rem;">
-                  Télécharger
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PLAN ACCÈS COUREURS -->
-        <div class="col-lg-6">
-          <div class="plan-card-wrapper p-3 p-md-4" style="border-top: 3px solid #0057b8;">
-            <h4 class="text-white title-font fs-5 mb-2">Plan Accès Coureurs & Permanence</h4>
-            <p class="small mb-3">
-              Accès dédiés aux compétiteurs et équipes (secteur Collège Théodore Monod) : <strong>Parkings Coureurs P1 à P3</strong>, <strong>Camping-Cars</strong>, <strong>Dossards</strong> et <strong>Contrôle Anti-Dopage</strong>.
-            </p>
-            
-            <div class="map-preview mb-3 mt-auto" onclick="openPlanModal('photo/plan-acces-coureurs.jpg', 'Plan Accès Coureurs & Permanence')">
-              <img loading="lazy" src="photo/plan-acces-coureurs.jpg" alt="Plan Accès Coureurs - Parkings P1 à P3 et Permanences">
-              <div class="map-overlay">
-                <span class="btn btn-outline-light btn-sm">Agrandir le plan</span>
-              </div>
-            </div>
-
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2">
-              <span class="small text-muted">Parkings P1 à P3 Coureurs & Dossards</span>
-              <div class="d-flex align-items-center gap-2">
-                <a href="https://waze.com/ul?ll=48.042800,-1.609288&navigate=yes" target="_blank" rel="noopener" class="btn-waze">
-                  <i class="fa-brands fa-waze"></i> GPS Waze
-                </a>
-                <a href="photo/plan-acces-coureurs.jpg" download="Plan-Acces-Coureurs-BZH2026.jpg" class="btn btn-outline-light py-1 px-3" style="font-size: 0.75rem;">
-                  Télécharger
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
     </div>
   </section>
 
@@ -1068,27 +948,6 @@
     </div>
   </div>
 
-  <!-- MODAL : BILLETTERIE ASSOCONNECT -->
-  <div class="modal fade" id="billetterieModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-xl" style="max-width: 1140px;">
-      <div class="modal-content" style="background: #ffffff; border-radius: 10px; overflow: hidden; border: 2px solid var(--usv-bordeaux);">
-        <div class="modal-header border-bottom-0 pb-3 pt-3 px-4" style="background: var(--bg-darkest);">
-          <h5 class="modal-title fw-bold text-white title-font fs-5">Billetterie Officielle</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
-        </div>
-        <div class="modal-body p-0 text-center" style="height: 80vh; overflow-y: auto;">
-          <iframe id="iframe_assoconnect_public" 
-                  src="https://us-vern-cyclisme-6554a7a96f529.assoconnect.com/collect/description/742611-p-championnat-de-bretagne-de-cyclo-cross-2026-billetterie?iframe=1" 
-                  width="100%" 
-                  height="100%" 
-                  style="border: 0; min-height: 800px;" 
-                  scrolling="auto">
-          </iframe>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- MODAL : VIDÉO TEASER -->
   <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -1105,51 +964,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    const DOODLE_BENEVOLES_URL = "https://doodle.com/group-poll/participate/erpRX5kb/vote";
-
-    /* =========================================================
-       COMPTE À REBOURS (5 DÉCEMBRE 2026)
-       ========================================================= */
-    function initCountdown() {
-      const targetDate = new Date("2026-12-05T09:00:00+01:00").getTime();
-      const endDate = new Date("2026-12-06T18:00:00+01:00").getTime();
-      const box = document.getElementById("bzhCountdown");
-      const daysEl = document.getElementById("cd-days");
-      const hoursEl = document.getElementById("cd-hours");
-      const minsEl = document.getElementById("cd-mins");
-      const secsEl = document.getElementById("cd-secs");
-      if (!daysEl || !box) return;
-      let timer;
-
-      function updateTimer() {
-        const now = Date.now();
-        const diff = targetDate - now;
-
-        if (now >= endDate) {
-          box.innerHTML = '<span class="badge bg-dark px-3 py-2 fs-6 title-font text-wrap lh-base">Merci à tous ! Rendez-vous très vite</span>';
-          clearInterval(timer);
-          return;
-        }
-        if (diff <= 0) {
-          box.innerHTML = '<span class="badge bg-danger px-3 py-2 fs-6 title-font">Événement en cours</span>';
-          clearInterval(timer);
-          return;
-        }
-
-        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const s = Math.floor((diff % (1000 * 60)) / 1000);
-
-        daysEl.textContent = String(d).padStart(2, "0");
-        hoursEl.textContent = String(h).padStart(2, "0");
-        minsEl.textContent = String(m).padStart(2, "0");
-        secsEl.textContent = String(s).padStart(2, "0");
-      }
-
-      timer = setInterval(updateTimer, 1000);
-      updateTimer();
-    }
 
     const PARTNER_CATEGORIES = [
       {
@@ -1250,13 +1064,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", function() {
-      initCountdown();
       renderPartners();
-
-      const doodleBtn = document.getElementById('doodleBenevoleLink');
-      if (doodleBtn && DOODLE_BENEVOLES_URL) {
-        doodleBtn.href = DOODLE_BENEVOLES_URL;
-      }
 
       if (window.location.hash === "#partenaires") {
         openPartnersFromNav();
