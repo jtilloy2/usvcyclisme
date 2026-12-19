@@ -3,7 +3,7 @@
    Couleurs d'origine : Rouge/Bordeaux et Bleu
    ========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap');
+/* Polices Google chargées via <link> dans chaque page (plus rapide qu'un @import) */
 
 :root {
   --bordeaux: #9e1b1b;           /* Rouge/Bordeaux d'origine */
@@ -277,3 +277,14 @@ footer {
   border-top: 5px solid var(--bordeaux);
   margin-top: auto !important; /* Pousse le footer tout en bas de la page */
 }
+/* === CORRECTIFS AUDIT === */
+/* Images : garder les proportions quand width/height sont renseignés dans le HTML */
+img { height: auto; }
+
+/* Mobile : les gouttières g-5 (3rem) dépassent du conteneur et créent un scroll horizontal */
+@media (max-width: 575.98px) {
+  .row.g-5, .row.gx-5 { --bs-gutter-x: 1.5rem; }
+}
+
+/* Zones cliquables du footer plus faciles à toucher sur mobile */
+footer p a { display: inline-block; padding: 6px 2px; }
