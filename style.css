@@ -60,6 +60,14 @@ header {
   border-radius: 8px;
 }
 
+/* Bootstrap 5.3 : le bouton du sous-menu (hors .navbar) perd ses valeurs par défaut ;
+   on remet celles de Bootstrap 5.0 pour garder le même rendu. */
+.navbarSection .navbar-toggler {
+  padding: 0.25rem 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
 /* === CORRECTION DU SOUS-MENU (Sections) === */
 .navbarSection {
   background-color: var(--bleu-clair);
