@@ -1958,111 +1958,20 @@
     .after-desc { font-size: 0.78rem; color: var(--text-2); line-height: 1.45; }
     .after-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .footer-vol-link {
-      background: transparent;
-      border: none;
-      color: var(--text-3);
-      font-size: 0.72rem;
-      cursor: pointer;
-      padding: 6px 8px;
-      margin-top: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      opacity: 0.72;
-      transition: opacity 0.16s ease, color 0.16s ease;
-    }
 
-    .footer-vol-link:hover { opacity: 1; color: var(--text-2); }
 
-    /* Contenu Modale Bénévoles */
-    .vol-body {
-      padding: 16px;
-      overflow-y: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
 
-    .vol-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
 
-    .vol-box.alert-box {
-      border-color: rgba(166, 28, 36, 0.35);
-      background: linear-gradient(180deg, rgba(166, 28, 36, 0.08) 0%, var(--surface-2) 100%);
-    }
 
-    .vol-box-title {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
 
-    .vol-box-title i { color: var(--accent-text); }
 
-    .vol-contacts-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
 
-    @media (min-width: 560px) {
-      .vol-contacts-grid { grid-template-columns: 1fr 1fr; }
-    }
 
-    .vol-contact {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
 
-    .vol-contact-info { min-width: 0; }
-    .vol-contact-role { font-size: 0.78rem; font-weight: 700; color: var(--text); line-height: 1.25; }
-    .vol-contact-name { font-size: 0.72rem; color: var(--text-2); margin-top: 2px; }
 
-    .vol-call-btn {
-      background: var(--surface-3);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
 
-    .vol-call-btn:hover { background: var(--accent); border-color: var(--accent); }
-    .vol-call-btn.pending { opacity: 0.55; pointer-events: none; font-weight: 600; }
 
-    .vol-list {
-      margin: 0;
-      padding-left: 17px;
-      font-size: 0.78rem;
-      color: var(--text-2);
-      line-height: 1.5;
-    }
 
-    .vol-list li { margin-bottom: 5px; }
-    .vol-list li:last-child { margin-bottom: 0; }
-    .vol-list strong { color: var(--text); }
 
     .ticket-pills {
       display: flex;
@@ -2214,43 +2123,9 @@
     }
 
 
-    .vol-urgences {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      padding: 9px 12px;
-      background: rgba(166, 28, 36, 0.22);
-      border: 1px solid rgba(235, 103, 112, 0.4);
-      border-radius: 9px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: #FECACA;
-    }
 
-    .vol-urg-btns {
-      display: flex;
-      gap: 6px;
-    }
 
-    .vol-urg-btn {
-      background: var(--accent);
-      color: #ffffff;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-decoration: none;
-    }
 
-    .vol-tools-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
 
     .menu-subhead {
       font-size: 0.69rem;
@@ -2978,23 +2853,6 @@
     </div>
   </div>
 
-  <!-- MODALE 3 : ESPACE BÉNÉVOLES CACHÉ (?benevole=1 OU LIEN DISCRET PIED DE PAGE) -->
-  <div class="modal-backdrop hidden" id="volunteerModal" aria-hidden="true" onclick="if(event.target===this) closeVolunteerModal()">
-    <div class="modal-sheet" style="max-width: 680px;">
-      <div class="modal-head">
-        <h3 class="modal-title"><i class="fa-solid fa-vest" style="color:var(--accent-text);margin-right:7px;"></i>Mémo Équipe Bénévoles (130 pers.)</h3>
-        <button type="button" class="icon-btn" onclick="closeVolunteerModal()" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="vol-body" id="volunteerModalBody"></div>
-      <div class="modal-foot">
-        <span>Lien privé : <strong>guide.html?benevole=1</strong></span>
-        <button type="button" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.75rem;" onclick="copyVolunteerLink()">
-          <i class="fa-regular fa-copy"></i> Copier le lien bénévoles
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- TOAST DISCRET -->
   <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
 
@@ -3050,22 +2908,6 @@
       retour: "Retour obligatoire du <strong>dossard ET du transpondeur</strong> à la Salle de la Seiche après votre course. <strong>Tout transpondeur non retourné dimanche soir sera facturé 100 €.</strong>",
       podiums: "Protocole : les 3 premiers de chaque épreuve doivent se présenter dans un délai maximum de <strong>15 minutes</strong> (art. 1.2.112 FFC). Contrôle antidopage à la Salle de la Seiche.",
       depannage: "Arrêté préfectoral : aucun poste de lavage et aucun bidon d'eau personnel autorisé sur le site, au poste ou sur les parkings. Nettoyage à sec uniquement (brosses et chiffons autorisés)."
-    };
-
-    // ESPACE BÉNÉVOLES — DÉSACTIVÉ & MASQUÉ POUR LE PUBLIC (zéro numéro perso dans le code source)
-    const VOLUNTEER_PORTAL_ENABLED = false;
-    const VOLUNTEER_CONFIG = {
-      contacts: [
-        { role: "Coordination", name: "", phone: "" },
-        { role: "Circuit & Logistique", name: "", phone: "" },
-        { role: "Responsable Entrées (TPE / QR)", name: "", phone: "" },
-        { role: "Responsable Secours", name: "", phone: "" }
-      ],
-      qrScanUrl: "",
-      t2pAndroidUrl: "https://play.google.com/store/apps/details?id=com.assoconnect.t2p",
-      t2pIosUrl: "https://apps.apple.com/fr/app/assoconnect-tap-to-pay/id6743760346",
-      accueilNote: "Dimanche : RDV 8h00 (brief · entrées ouvertes 8h00 → 15h00). Garez-vous au Parking Bénévoles (au-dessus du départ), puis passez à la Zone Bénévoles (buvette) pour récupérer votre badge et gilet. Contacts : passer par vos référents (ne pas appeler Martial).",
-      repasNote: "Zone Bénévoles (buvette) disponible pour manger le midi + repas tous ensemble dimanche soir après le démontage."
     };
 
     /* =========================================================================
@@ -4089,114 +3931,8 @@
       }
     }
 
-    function renderVolunteerModal() {
-      const body = document.getElementById("volunteerModalBody");
-      if (!body) return;
-
-      const contactsHtml = VOLUNTEER_CONFIG.contacts.map(c => {
-        const hasPhone = c.phone && c.phone.trim() !== "";
-        const cleanTel = hasPhone ? c.phone.replace(/[^+\d]/g, "") : "";
-        return `
-          <div class="vol-contact">
-            <div class="vol-contact-info">
-              <div class="vol-contact-role">${c.role}</div>
-              <div class="vol-contact-name">${c.name}${hasPhone ? ` · <strong>${c.phone}</strong>` : ""}</div>
-            </div>
-            ${hasPhone
-              ? `<a href="tel:${cleanTel}" class="vol-call-btn"><i class="fa-solid fa-phone"></i> Appeler</a>`
-              : `<span class="vol-call-btn pending">N° sur WhatsApp</span>`}
-          </div>`;
-      }).join("");
-
-      body.innerHTML = `
-        <div class="vol-box">
-          <div class="vol-box-title"><i class="fa-solid fa-phone-volume"></i> Contacts rapides terrain (Badge)</div>
-          <div class="vol-contacts-grid">${contactsHtml}</div>
-          <div class="vol-urgences">
-            <span><i class="fa-solid fa-kit-medical" style="margin-right:6px;"></i>URGENCES</span>
-            <div class="vol-urg-btns">
-              <a href="tel:18" class="vol-urg-btn">18</a>
-              <a href="tel:15" class="vol-urg-btn">15</a>
-              <a href="tel:112" class="vol-urg-btn">112</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="vol-box">
-          <div class="vol-box-title"><i class="fa-solid fa-mobile-screen-button"></i> Outils Entrées — Tap to Pay (CB) &amp; Scan QR</div>
-          <ul class="vol-list">
-            <li><strong>Équipe par entrée :</strong> min. <strong>2 smartphones Tap to Pay (CB 6 €)</strong> + <strong>1 smartphone scan QR</strong>.</li>
-            <li><strong>Tap to Pay (CB) :</strong> smartphone NFC chargé (+ batterie externe). <strong>Aucun compte à créer</strong> — téléchargez l'appli puis envoyez un message privé à <strong>Julien</strong> pour recevoir votre code d'activation club (valable 24h, actif jusqu'à dimanche).</li>
-            <li><strong>Scan QR billets :</strong> aucune application nécessaire, ouvrez simplement le lien web ci-dessous.</li>
-          </ul>
-          <div class="vol-tools-row">
-            ${VOLUNTEER_CONFIG.qrScanUrl ? `<a href="${VOLUNTEER_CONFIG.qrScanUrl}" target="_blank" rel="noopener" class="btn-primary" style="min-height:36px;padding:7px 13px;font-size:0.75rem;">
-              <i class="fa-solid fa-qrcode"></i> Scanner les billets (Web)
-            </a>` : ""}
-            <a href="${VOLUNTEER_CONFIG.t2pAndroidUrl}" target="_blank" rel="noopener" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.75rem;">
-              <i class="fa-brands fa-android"></i> Tap to Pay Android
-            </a>
-            <a href="${VOLUNTEER_CONFIG.t2pIosUrl}" target="_blank" rel="noopener" class="btn-ghost" style="min-height:36px;padding:7px 12px;font-size:0.75rem;">
-              <i class="fa-brands fa-apple"></i> Tap to Pay iPhone
-            </a>
-          </div>
-        </div>
-
-        <div class="vol-box">
-          <div class="vol-box-title"><i class="fa-solid fa-ticket"></i> Mémo Entrées &amp; Billetterie (Dimanche)</div>
-          <ul class="vol-list">
-            <li><strong>Samedi :</strong> accès libre gratuit (pas de permanence entrées, pas de buvette).</li>
-            <li><strong>Dimanche :</strong> RDV 8h00 pour le brief · ouverture entrées <strong>8h00 → 15h00</strong> · <strong>6 €</strong> (CB AssoConnect, espèces ou en ligne) · <strong>Gratuit -12 ans</strong>.</li>
-            <li><strong>Accréditations :</strong> contrôle des listes Arbitres, Presse, VIP &amp; Invitations.</li>
-            <li><strong>Rendu monnaie à 6 € :</strong> pensez au réflexe <em>« Auriez-vous 1 € ? »</em> sur un billet de 10 € pour économiser les pièces de 2 €.</li>
-          </ul>
-          <div class="ticket-pills">
-            <span class="t-pill spect">Invitation Spectateur (bandeau bleu) → Circuit</span>
-            <span class="t-pill vip">Invitation VIP (bandeau noir &amp; or) → Circuit + VIP</span>
-          </div>
-        </div>
-
-        <div class="vol-box alert-box">
-          <div class="vol-box-title"><i class="fa-solid fa-droplet-slash"></i> Consigne Eau / Lavage (Zéro conflit)</div>
-          <ul class="vol-list">
-            <li><strong>Autorisé :</strong> gourde personnelle pour boire, brosses et chiffons (nettoyage à sec).</li>
-            <li><strong>Interdit :</strong> jerricans, pulvérisateurs, nettoyeurs autonomes, seaux et packs d'eau.</li>
-            <li><strong>En cas de refus :</strong> ne bloquez pas la file et ne cherchez pas le conflit. Relevez simplement le <strong>numéro de dossard</strong> ou le <strong>club</strong> et prévenez le PC Course (les arbitres FFC appliquent la mise hors course).</li>
-          </ul>
-        </div>
-
-        <div class="vol-box">
-          <div class="vol-box-title"><i class="fa-solid fa-mug-hot"></i> Vie pratique bénévoles</div>
-          <ul class="vol-list">
-            <li><strong>Accueil &amp; matériel :</strong> ${VOLUNTEER_CONFIG.accueilNote}</li>
-            <li><strong>Repas &amp; pauses :</strong> ${VOLUNTEER_CONFIG.repasNote}</li>
-          </ul>
-        </div>`;
-    }
-
-    function openVolunteerModal() {
-      if (!VOLUNTEER_PORTAL_ENABLED) return;
-      renderVolunteerModal();
-      document.getElementById("volunteerModal").classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeVolunteerModal() {
-      document.getElementById("volunteerModal").classList.remove("open");
-      document.body.style.overflow = "";
-    }
-
-    function copyVolunteerLink() {
-      const url = window.location.origin + window.location.pathname + "?benevole=1";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => showToast("Lien bénévoles (?benevole=1) copié !")).catch(() => showToast(url));
-      } else {
-        showToast("guide.html?benevole=1");
-      }
-    }
-
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") { closeMapModal(); closeLiveModal(); closeResultsModal(); closeVolunteerModal(); }
+      if (e.key === "Escape") { closeMapModal(); closeLiveModal(); closeResultsModal(); }
     });
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -4217,10 +3953,6 @@
         setManualPos(posParam);
       }
 
-      // Espace bénévoles désactivé pour la version publique (zéro exposition)
-      if (VOLUNTEER_PORTAL_ENABLED && params.get("benevole") === "1") {
-        openVolunteerModal();
-      }
 
       // Affiche Samedi par défaut jusqu'à samedi 17h00, puis bascule automatiquement sur Dimanche
       const satEndMs = new Date("2026-12-05T17:00:00+01:00").getTime();
