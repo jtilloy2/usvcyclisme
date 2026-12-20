@@ -12,14 +12,13 @@
   <link rel="canonical" href="https://usverncyclisme.fr/stadevelo.html">
   <meta property="og:type" content="website">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
   <title>US Vern Cyclisme - Stade de Vélo</title>
   <link rel="icon" type="image/webp" href="logo/logo.webp">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 </head>
 <body>
 
@@ -95,9 +94,19 @@
       
       <!-- Colonne Vidéo -->
       <div class="col-lg-6 text-center">
-        <div class="ratio ratio-16x9 shadow-lg rounded-modern overflow-hidden" style="border-radius: 15px;">
-          <iframe src="https://www.youtube-nocookie.com/embed/qlKdu1Ztkf4" title="Vidéo du Stade de Vélo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border: none;"></iframe>
+        <div id="yt-consent-container" class="ratio ratio-16x9 shadow-lg rounded-modern overflow-hidden" style="border-radius: 15px;">
+          <!-- Vidéo chargée seulement après accord (YouTube dépose des traceurs) -->
+          <div class="d-flex flex-column justify-content-center align-items-center bg-dark text-white p-4">
+            <i class="fa-brands fa-youtube fs-1 mb-3" style="color: #ff0000;"></i>
+            <p class="small px-3 mb-0">Pour lire cette vidéo, vous devez accepter le chargement de contenus depuis YouTube, qui peut déposer des traceurs.</p>
+            <button type="button" onclick="loadYoutubeVideo()" class="btn btn-danger rounded-pill mt-3">Accepter et voir la vidéo</button>
+          </div>
         </div>
+        <script>
+          function loadYoutubeVideo() {
+            document.getElementById('yt-consent-container').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/qlKdu1Ztkf4?autoplay=1" title="Vidéo du Stade de Vélo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border: none;"></iframe>';
+          }
+        </script>
       </div>
 
       <!-- Colonne Carrousel -->
@@ -167,6 +176,6 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 </body>
 </html>
