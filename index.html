@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bannière (image principale) : téléchargée dès le début, version allégée sur mobile -->
+  <link rel="preload" as="image" href="photo/banniere-1000.webp" fetchpriority="high" media="(max-width: 767.98px)">
+  <link rel="preload" as="image" href="photo/banniere.webp" fetchpriority="high" media="(min-width: 768px)">
   <title>US Vern Cyclisme (USV Cyclisme) | Club de vélo en Ille-et-Vilaine (35)</title>
   <meta name="description" content="Site officiel de l'US Vern Cyclisme (USV Cyclisme - Union Sportive de Vern Cyclisme) à Vern-sur-Seiche (35). École de vélo, route, VTT, cyclo-cross, Nationale Dames et Championnat de Bretagne 2026.">
   
@@ -177,7 +180,7 @@
         <p class="lh-lg">Fermement engagé dans la formation des jeunes, le club met également un point d'honneur à <strong>valoriser le cyclisme féminin</strong> grâce à un encadrement dédié (l'US Vern Cyclisme a d'ailleurs été pionnier en créant la première division nationale féminine bretonne en 2018). En 2025, le club a inauguré son magnifique "Stade Vélo" à la Vallée de la Seiche, dédié à l'apprentissage en toute sécurité.</p>
       </div>
       <div class="col-lg-6 text-center">
-        <img width="1500" height="1000" src="photo/PhotoClub.webp" alt="L'équipe de l'US Vern Cyclisme (USV Cyclisme)" class="img-fluid rounded-modern shadow-lg">
+        <img width="1500" height="1000" src="photo/PhotoClub.webp" srcset="photo/PhotoClub-800.webp 800w, photo/PhotoClub-1200.webp 1200w, photo/PhotoClub.webp 1500w" sizes="(min-width: 992px) 50vw, 100vw" alt="L'équipe de l'US Vern Cyclisme (USV Cyclisme)" class="img-fluid rounded-modern shadow-lg">
       </div>
     </div>
   </section>
@@ -205,7 +208,7 @@
           <h3 class="fw-bold mb-4 text-dark">Projet majeur 2026</h3>
           
           <div class="card shadow-sm border-0 mb-4 overflow-hidden" style="border-radius: 15px;">
-            <img loading="lazy" src="affiche/cyclo-cross.jpg" alt="Affiche Cyclo-Cross 2026" class="card-img-top" style="height: 250px; object-fit: cover;">
+            <img loading="lazy" src="affiche/cyclo-cross.jpg" srcset="affiche/cyclo-cross-800.webp 800w, affiche/cyclo-cross-1080.webp 1080w" sizes="(min-width: 992px) 50vw, 100vw" alt="Affiche Cyclo-Cross 2026" class="card-img-top" style="height: 250px; object-fit: cover;">
             <div class="card-body p-4 text-white" style="background-color: #030405;">
               <h4 class="fw-bold mb-3" style="color: #EB6770;">CHAMPIONNAT DE BRETAGNE 2026</h4>
               <p class="mb-4">Les 5 & 6 décembre 2026, l'US Vern Cyclisme a accueilli l'élite du cyclo-cross breton à la Vallée de la Seiche. Retour sur ce grand week-end : le projet, le circuit, le programme et les partenaires qui l'ont rendu possible.</p>
@@ -227,7 +230,7 @@
           <a href="entente.html" class="btn btn-outline-danger btn-lg rounded-pill mt-3 px-4 shadow-sm">Découvrir l'Entente</a>
         </div>
         <div class="col-lg-6 order-1 order-lg-2 text-center">
-          <img loading="lazy" src="photo/photo_equipe.webp" alt="Entente ECPR" class="img-fluid rounded-modern shadow-sm" style="max-height: 350px; object-fit: cover;">
+          <img loading="lazy" src="photo/photo_equipe.webp" srcset="photo/photo_equipe-800.webp 800w, photo/photo_equipe-1200.webp 1200w, photo/photo_equipe.webp 2000w" sizes="(min-width: 992px) 50vw, 100vw" alt="Entente ECPR" class="img-fluid rounded-modern shadow-sm" style="max-height: 350px; object-fit: cover;">
         </div>
       </div>
     </div>

@@ -146,6 +146,11 @@ body .btn {
   justify-content: center;
 }
 
+/* Mobile : bannière allégée (1000 px, 98 Ko au lieu de 288 Ko), préchargée dans index.html */
+@media (max-width: 767.98px) {
+  .hero-banner { background-image: url("photo/banniere-1000.webp"); }
+}
+
 .hero-banner::before {
   content: '';
   position: absolute;
