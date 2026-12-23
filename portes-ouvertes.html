@@ -87,8 +87,8 @@
             <form action="https://docs.google.com/forms/d/e/1FAIpQLSeVGyZq0Koo8a1GxGgo2i29_ZRn2LoJGbp2PO6CXjgM5zFgqQ/formResponse" method="POST" target="_blank">
               
               <h4 class="fs-5 fw-bold mt-4 text-dark border-bottom pb-2">Dates de portes ouvertes</h4>
-              <div class="mb-4 text-start">
-                <label class="form-label fw-bold text-dark">À quelle(s) séance(s) de portes ouvertes souhaitez-vous inscrire votre enfant ?</label>
+              <div class="mb-4 text-start" role="group" aria-labelledby="po-seances">
+                <label id="po-seances" class="form-label fw-bold text-dark">À quelle(s) séance(s) de portes ouvertes souhaitez-vous inscrire votre enfant ?</label>
                 <div class="form-check mt-2">
                   <input class="form-check-input border-secondary" type="checkbox" name="entry.1211919812" value="Mercredi 17 Juin à partir de 13h55" id="date1">
                   <label class="form-check-label" for="date1">Mercredi 17 Juin à partir de 13h55</label>
@@ -102,52 +102,47 @@
               <h4 class="fs-5 fw-bold mt-5 text-dark border-bottom pb-2">Information responsable légal</h4>
               <div class="row">
                 <div class="col-md-6 mb-3 text-start">
-                  <label class="form-label fw-bold text-dark">Nom du responsable légal</label>
-                  <input type="text" class="form-control form-control-lg border-0 shadow-sm" name="entry.575977717" required>
+                  <label for="po-nom-resp" class="form-label fw-bold text-dark">Nom du responsable légal</label>
+                  <input type="text" class="form-control form-control-lg border-0 shadow-sm" id="po-nom-resp" name="entry.575977717" required>
                 </div>
                 <div class="col-md-6 mb-3 text-start">
-                  <label class="form-label fw-bold text-dark">Prénom du responsable légal</label>
-                  <input type="text" class="form-control form-control-lg border-0 shadow-sm" name="entry.328016569" required>
+                  <label for="po-prenom-resp" class="form-label fw-bold text-dark">Prénom du responsable légal</label>
+                  <input type="text" class="form-control form-control-lg border-0 shadow-sm" id="po-prenom-resp" name="entry.328016569" required>
                 </div>
               </div>
               <div class="row">
                 <div class="col-md-6 mb-3 text-start">
-                  <label class="form-label fw-bold text-dark">Téléphone du responsable légal</label>
-                  <input type="tel" class="form-control form-control-lg border-0 shadow-sm" name="entry.917267279" required>
+                  <label for="po-tel-resp" class="form-label fw-bold text-dark">Téléphone du responsable légal</label>
+                  <input type="tel" class="form-control form-control-lg border-0 shadow-sm" id="po-tel-resp" name="entry.917267279" required>
                 </div>
                 <div class="col-md-6 mb-4 text-start">
-                  <label class="form-label fw-bold text-dark">Email du responsable légal</label>
-                  <input type="email" class="form-control form-control-lg border-0 shadow-sm" name="entry.865391473" required>
+                  <label for="po-email-resp" class="form-label fw-bold text-dark">Email du responsable légal</label>
+                  <input type="email" class="form-control form-control-lg border-0 shadow-sm" id="po-email-resp" name="entry.865391473" required>
                 </div>
               </div>
 
               <h4 class="fs-5 fw-bold mt-4 text-dark border-bottom pb-2">Informations sur l'enfant</h4>
               <div class="row">
                 <div class="col-md-6 mb-3 text-start">
-                  <label class="form-label fw-bold text-dark">Nom de l'enfant</label>
-                  <input type="text" class="form-control form-control-lg border-0 shadow-sm" name="entry.608024291" required>
+                  <label for="po-nom-enfant" class="form-label fw-bold text-dark">Nom de l'enfant</label>
+                  <input type="text" class="form-control form-control-lg border-0 shadow-sm" id="po-nom-enfant" name="entry.608024291" required>
                 </div>
                 <div class="col-md-6 mb-3 text-start">
-                  <label class="form-label fw-bold text-dark">Prénom de l'enfant</label>
-                  <input type="text" class="form-control form-control-lg border-0 shadow-sm" name="entry.1631276392" required>
+                  <label for="po-prenom-enfant" class="form-label fw-bold text-dark">Prénom de l'enfant</label>
+                  <input type="text" class="form-control form-control-lg border-0 shadow-sm" id="po-prenom-enfant" name="entry.1631276392" required>
                 </div>
               </div>
               
               <div class="mb-3 text-start">
-                <label class="form-label fw-bold text-dark">Date de naissance</label>
-                <input type="date" class="form-control form-control-lg border-0 shadow-sm" name="entry.1666238122" required>
+                <label for="po-naissance" class="form-label fw-bold text-dark">Date de naissance</label>
+                <input type="date" class="form-control form-control-lg border-0 shadow-sm" id="po-naissance" name="entry.1666238122" required>
               </div>
 
               <div class="mb-4 text-start">
-                <label class="form-label fw-bold text-dark">Avez vous quelque chose à ajouter ?</label>
-                <textarea class="form-control form-control-lg border-0 shadow-sm" name="entry.190964463" rows="3"></textarea>
+                <label for="po-remarque" class="form-label fw-bold text-dark">Avez vous quelque chose à ajouter ?</label>
+                <textarea class="form-control form-control-lg border-0 shadow-sm" id="po-remarque" name="entry.190964463" rows="3"></textarea>
               </div>
 
-              <div class="text-center">
-                <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill fw-bold py-3 mt-3 shadow-sm">
-                  <i class="fa-solid fa-paper-plane me-2"></i>Envoyer l'inscription
-                </button>
-              </div>
               <div class="mb-4 text-start bg-white p-3 rounded border border-light shadow-sm">
                 <div class="form-check">
                   <input class="form-check-input border-secondary" type="checkbox" id="rgpdConsent" required>
@@ -155,6 +150,11 @@
                     * En soumettant ce formulaire, j'accepte que l'US Vern Cyclisme traite ces informations pour gérer l'inscription de mon enfant. <a href="politique-confidentialite.html" target="_blank" rel="noopener" style="color: var(--bordeaux); text-decoration: underline;">Lire notre politique de confidentialité</a>.
                   </label>
                 </div>
+              </div>
+              <div class="text-center">
+                <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill fw-bold py-3 mt-3 shadow-sm">
+                  <i class="fa-solid fa-paper-plane me-2"></i>Envoyer l'inscription
+                </button>
               </div>
             </form>
           </div>
