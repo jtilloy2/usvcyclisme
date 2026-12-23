@@ -29,7 +29,7 @@
     </div>
   </header>
 
-  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Menu principal">
     <div class="container">
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Ouvrir le menu">
         <span class="navbar-toggler-icon"></span>
@@ -45,11 +45,13 @@
           <li class="nav-item"><a class="nav-link" href="nouscontacter.html">Contact</a></li>
           <li class="nav-item"><a class="nav-link active" href="entente.html">L'Entente</a></li>
           
-          <!-- <li class="nav-item"><a class="nav-link" href="presse.html">Presse</a></li> -->
+          <li class="nav-item"><a class="nav-link" href="presse.html">Presse</a></li>
         </ul>
       </div>
     </div>
   </nav>
+
+  <main id="contenu" class="d-flex flex-column">
 
   <section class="container my-5">
     <div class="text-center mb-5">
@@ -87,6 +89,8 @@
     </div>
   </section>
 
+  </main>
+
   <footer class="text-white text-center p-4 mt-auto" style="background-color: #030405;">
     <div class="container">
       <div class="d-flex justify-content-center align-items-center gap-4 mb-3">
@@ -94,12 +98,13 @@
         <a href="https://www.instagram.com/usvern.cyclisme" target="_blank" rel="noopener" class="text-decoration-none"><img loading="lazy" src="logo/logoinsta.webp" alt="Instagram US Vern" style="height:30px; border-radius: 8px;"></a>
         <a href="https://www.linkedin.com/in/us-vern-cyclisme-270074350/" target="_blank" rel="noopener" class="text-decoration-none"><img loading="lazy" src="logo/LinkedIn_logo.png" alt="LinkedIn US Vern" style="height:30px; border-radius: 8px;"></a>
       </div>
-      <p class="mb-0 text-white-50">&copy; 2026 US Vern Cyclisme - Tous droits réservés<br>
+      <p class="mb-0 text-white-50">&copy; <span class="js-annee">2026</span> US Vern Cyclisme - Tous droits réservés<br>
         <a href="mentionslegales.html" class="text-white-50 text-decoration-underline" style="transition: 0.3s;">Mentions Légales</a> | 
         <a href="politique-confidentialite.html" class="text-white-50 text-decoration-underline" style="transition: 0.3s;">Politique de Confidentialité</a>
       </p>
     </div>
   </footer>
+  <script>/* Année du © mise à jour automatiquement */ document.querySelectorAll('.js-annee').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
 
   <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>

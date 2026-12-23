@@ -85,7 +85,7 @@
       letter-spacing: 0.5px;
     }
     
-    .text-usv { color: var(--usv-bordeaux) !important; }
+    .text-usv { color: #EB6770 !important; } /* rouge clair lisible sur fond noir (avant #9e1b1b : 2,5:1) */
     p { line-height: 1.7; color: var(--text-muted); }
     
     /* Cartes sobres */
@@ -650,9 +650,9 @@
           <a href="#partenaires" onclick="openPartnersFromNav()" class="nav-link-custom me-lg-3">Partenaires</a>
           
           <div class="d-flex align-items-center pt-2 pt-lg-0 border-top border-secondary border-lg-0">
-            <a href="https://www.instagram.com/usvern.cyclisme" target="_blank" rel="noopener" class="nav-social-icon ms-0 ms-lg-3"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.facebook.com/usverncyclisme35" target="_blank" rel="noopener" class="nav-social-icon"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://www.linkedin.com/in/us-vern-cyclisme-270074350/" target="_blank" rel="noopener" class="nav-social-icon me-lg-3"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/usvern.cyclisme" target="_blank" rel="noopener" class="nav-social-icon ms-0 ms-lg-3" aria-label="Instagram US Vern Cyclisme"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.facebook.com/usverncyclisme35" target="_blank" rel="noopener" class="nav-social-icon" aria-label="Facebook US Vern Cyclisme"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/us-vern-cyclisme-270074350/" target="_blank" rel="noopener" class="nav-social-icon me-lg-3" aria-label="LinkedIn US Vern Cyclisme"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
           </div>
 
           <a href="nospartenaires.html" class="btn btn-outline-light ms-lg-2" style="font-size: 0.75rem; padding: 8px 14px; white-space: nowrap;">
@@ -662,6 +662,8 @@
       </div>
     </div>
   </nav>
+
+  <main id="contenu">
 
   <!-- HERO : RETOUR SUR L'ÉVÉNEMENT (TERMINÉ) -->
   <section class="hero-bzh text-center">
@@ -910,16 +912,18 @@
   </section>
 
   <!-- FOOTER -->
+  </main>
+
   <footer class="text-center p-5" style="background-color: #000000; border-top: 1px solid rgba(255,255,255,0.05);">
     <div class="container">
       <div class="d-flex justify-content-center mb-4 gap-3">
-        <a href="https://www.instagram.com/usvern.cyclisme" target="_blank" rel="noopener" class="nav-social-icon ms-0"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.facebook.com/usverncyclisme35" target="_blank" rel="noopener" class="nav-social-icon"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="https://www.linkedin.com/in/us-vern-cyclisme-270074350/" target="_blank" rel="noopener" class="nav-social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.instagram.com/usvern.cyclisme" target="_blank" rel="noopener" class="nav-social-icon ms-0" aria-label="Instagram US Vern Cyclisme"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/usverncyclisme35" target="_blank" rel="noopener" class="nav-social-icon" aria-label="Facebook US Vern Cyclisme"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/in/us-vern-cyclisme-270074350/" target="_blank" rel="noopener" class="nav-social-icon" aria-label="LinkedIn US Vern Cyclisme"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
       </div>
-      <p class="mb-0 small text-muted">&copy; 2026 Championnat de Bretagne de Cyclo-Cross<br>Organisation : <a href="index.html" class="text-white text-decoration-none fw-bold">US Vern Cyclisme</a><br>
-        <a href="mentionslegales.html" class="text-muted text-decoration-underline mt-2 d-inline-block me-3">Mentions Légales</a>
-        <a href="politique-confidentialite.html" class="text-muted text-decoration-underline mt-2 d-inline-block">Politique de Confidentialité</a>
+      <p class="mb-0 small text-white-50">&copy; 2026 Championnat de Bretagne de Cyclo-Cross<br>Organisation : <a href="index.html" class="text-white text-decoration-none fw-bold">US Vern Cyclisme</a><br>
+        <a href="mentionslegales.html" class="text-white-50 text-decoration-underline mt-2 d-inline-block me-3">Mentions Légales</a>
+        <a href="politique-confidentialite.html" class="text-white-50 text-decoration-underline mt-2 d-inline-block">Politique de Confidentialité</a>
       </p>
     </div>
   </footer>
@@ -933,7 +937,7 @@
     <div class="modal-dialog modal-dialog-centered modal-xl" style="max-width: 1200px;">
       <div class="modal-content" style="background: var(--bg-darkest); border: 1px solid var(--glass-border); border-radius: 10px; overflow: hidden;">
         <div class="modal-header border-bottom-0 pb-2 pt-3 px-4">
-          <h5 class="modal-title fw-bold text-white title-font fs-5" id="planZoomModalTitle">Plan Officiel</h5>
+          <h4 class="modal-title fw-bold text-white title-font fs-5" id="planZoomModalTitle">Plan Officiel</h4>
           <div class="d-flex align-items-center gap-2">
             <a id="planZoomDownloadBtn" href="photo/plan-circuit-2-7km.jpg" download class="btn btn-sm btn-outline-light py-1 px-3" style="font-size: 0.75rem;">
               Télécharger

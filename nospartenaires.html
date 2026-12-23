@@ -29,7 +29,7 @@
     </div>
   </header>
 
-  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Menu principal">
     <div class="container">
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Ouvrir le menu">
         <span class="navbar-toggler-icon"></span>
@@ -44,15 +44,17 @@
           <li class="nav-item"><a class="nav-link" href="evenements.html">Événements</a></li>
           <li class="nav-item"><a class="nav-link" href="nouscontacter.html">Contact</a></li>
           <li class="nav-item"><a class="nav-link" href="entente.html">L'Entente</a></li>
-          <!-- <li class="nav-item"><a class="nav-link" href="presse.html">Presse</a></li> -->
+          <li class="nav-item"><a class="nav-link" href="presse.html">Presse</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <nav class="navbarSection navbar-expand-lg navbar-dark mt-4">
+  <main id="contenu" class="d-flex flex-column">
+
+  <nav class="navbarSection navbar-expand-lg navbar-dark mt-4" aria-label="Sous-menu Sections">
     <div class="container">
-      <button class="navbar-toggler border-0 mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav2" aria-label="Ouvrir le menu">
+      <button class="navbar-toggler border-0 mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav2" aria-label="Ouvrir le sous-menu Sections">
         <span class="navbar-toggler-icon"></span> Sous-menu Partenaires
       </button>
       <div class="collapse navbar-collapse justify-content-center" id="navbarNav2">
@@ -77,16 +79,18 @@
     </div>
 
     <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
-      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://www.citec-rennes.com/" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img src="logo/logoCITEC.webp" class="card-img-top p-3" alt="CITEC" style="height:250px; object-fit:contain;"><div class="card-body"><h5 class="card-title fw-bold">CITEC Rennes</h5></div></a></div></div>
-      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://www.harmonie-mutuelle.fr/" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img loading="lazy" src="logo/logoharmonie.webp" class="card-img-top p-3" alt="Harmonie Mutuelle" style="height:250px; object-fit:contain;"><div class="card-body"><h5 class="card-title fw-bold">Harmonie Mutuelle</h5></div></a></div></div>
-      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://www.e.leclerc/mag/e-leclerc-vern" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img loading="lazy" src="logo/Logoleclerc.webp" class="card-img-top p-3" alt="Leclerc Vern sur Seiche" style="height:250px; object-fit:contain;"><div class="card-body"><h5 class="card-title fw-bold">Leclerc Vern sur Seiche</h5></div></a></div></div>
-      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://www.century21dreano.com/" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img loading="lazy" src="logo/logocentury21.webp" class="card-img-top p-3" alt="Century 21 Dréano Immobilier" style="height:250px; object-fit:contain;"><div class="card-body"><h5 class="card-title fw-bold">Groupe CENTURY 21 Dréano</h5></div></a></div></div>
-      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://www.linkedin.com/company/ferr%C3%A9h%C3%B4tels/" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img loading="lazy" src="logo/logoFerreHotel.webp" class="card-img-top p-3" alt="Ferre Hotel" style="height:250px; object-fit:contain;"><div class="card-body"><h5 class="card-title fw-bold">Ferre Hotel</h5></div></a></div></div>
-      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://thermo2.fr/" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img loading="lazy" src="logo/logothermo2.webp" class="card-img-top p-3" alt="Thermo 2" style="height:250px; object-fit:contain;"><div class="card-body"><h5 class="card-title fw-bold">Thermo 2 Vern sur Seiche</h5></div></a></div></div>
-      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://www.decathlon.fr/store-view/magasin-de-sports-decathlon-rennes-chantepie-0070012200122?utm_campaign=fr_nc-cta-siteweb_f-aw_&utm_medium=organic&utm_source=googlelocal" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img loading="lazy" src="logo/logodecathlon.webp" class="card-img-top p-3" alt="Decathlon" style="height:250px; object-fit:contain;"><div class="card-body"><h5 class="card-title fw-bold">Decathlon</h5></div></a></div></div>
-      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://www.ille-et-vilaine.fr/" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img loading="lazy" src="logo/logoille-et-vilaine.png" class="card-img-top p-3" alt="ille-et-vilaine" style="height:250px; object-fit:contain;"><div class="card-body"><h5 class="card-title fw-bold">ille-et-vilaine</h5></div></a></div></div>
+      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://www.citec-rennes.com/" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img src="logo/logoCITEC.webp" class="card-img-top p-3" alt="CITEC" style="height:250px; object-fit:contain;"><div class="card-body"><h3 class="fs-5 card-title fw-bold">CITEC Rennes</h3></div></a></div></div>
+      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://www.harmonie-mutuelle.fr/" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img loading="lazy" src="logo/logoharmonie.webp" class="card-img-top p-3" alt="Harmonie Mutuelle" style="height:250px; object-fit:contain;"><div class="card-body"><h3 class="fs-5 card-title fw-bold">Harmonie Mutuelle</h3></div></a></div></div>
+      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://www.e.leclerc/mag/e-leclerc-vern" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img loading="lazy" src="logo/Logoleclerc.webp" class="card-img-top p-3" alt="Leclerc Vern sur Seiche" style="height:250px; object-fit:contain;"><div class="card-body"><h3 class="fs-5 card-title fw-bold">Leclerc Vern sur Seiche</h3></div></a></div></div>
+      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://www.century21dreano.com/" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img loading="lazy" src="logo/logocentury21.webp" class="card-img-top p-3" alt="Century 21 Dréano Immobilier" style="height:250px; object-fit:contain;"><div class="card-body"><h3 class="fs-5 card-title fw-bold">Groupe CENTURY 21 Dréano</h3></div></a></div></div>
+      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://www.linkedin.com/company/ferr%C3%A9h%C3%B4tels/" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img loading="lazy" src="logo/logoFerreHotel.webp" class="card-img-top p-3" alt="Ferre Hotel" style="height:250px; object-fit:contain;"><div class="card-body"><h3 class="fs-5 card-title fw-bold">Ferre Hotel</h3></div></a></div></div>
+      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://thermo2.fr/" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img loading="lazy" src="logo/logothermo2.webp" class="card-img-top p-3" alt="Thermo 2" style="height:250px; object-fit:contain;"><div class="card-body"><h3 class="fs-5 card-title fw-bold">Thermo 2 Vern sur Seiche</h3></div></a></div></div>
+      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://www.decathlon.fr/store-view/magasin-de-sports-decathlon-rennes-chantepie-0070012200122?utm_campaign=fr_nc-cta-siteweb_f-aw_&utm_medium=organic&utm_source=googlelocal" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img loading="lazy" src="logo/logodecathlon.webp" class="card-img-top p-3" alt="Decathlon" style="height:250px; object-fit:contain;"><div class="card-body"><h3 class="fs-5 card-title fw-bold">Decathlon</h3></div></a></div></div>
+      <div class="col"><div class="card h-100 text-center border-0 shadow-sm rounded-modern p-3"><a href="https://www.ille-et-vilaine.fr/" target="_blank" rel="noopener" class="text-decoration-none text-dark"><img loading="lazy" src="logo/logoille-et-vilaine.png" class="card-img-top p-3" alt="ille-et-vilaine" style="height:250px; object-fit:contain;"><div class="card-body"><h3 class="fs-5 card-title fw-bold">ille-et-vilaine</h3></div></a></div></div>
     </div>
   </section>
+
+  </main>
 
   <footer class="text-white text-center p-4 mt-auto" style="background-color: #030405;">
     <div class="container">
@@ -95,12 +99,13 @@
         <a href="https://www.instagram.com/usvern.cyclisme" target="_blank" rel="noopener" class="text-decoration-none"><img loading="lazy" src="logo/logoinsta.webp" alt="Instagram US Vern" style="height:30px; border-radius: 8px;"></a>
         <a href="https://www.linkedin.com/in/us-vern-cyclisme-270074350/" target="_blank" rel="noopener" class="text-decoration-none"><img loading="lazy" src="logo/LinkedIn_logo.png" alt="LinkedIn US Vern" style="height:30px; border-radius: 8px;"></a>
       </div>
-      <p class="mb-0 text-white-50">&copy; 2026 US Vern Cyclisme - Tous droits réservés<br>
+      <p class="mb-0 text-white-50">&copy; <span class="js-annee">2026</span> US Vern Cyclisme - Tous droits réservés<br>
         <a href="mentionslegales.html" class="text-white-50 text-decoration-underline" style="transition: 0.3s;">Mentions Légales</a> | 
         <a href="politique-confidentialite.html" class="text-white-50 text-decoration-underline" style="transition: 0.3s;">Politique de Confidentialité</a>
       </p>
     </div>
   </footer>
+  <script>/* Année du © mise à jour automatiquement */ document.querySelectorAll('.js-annee').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
