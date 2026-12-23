@@ -11,7 +11,7 @@
   --bleu-fonce: #003366;         /* Bleu foncé d'origine (titres cartes) */
   --bleu-primaire: #0066cc;      /* Bleu d'origine (boutons) */
   --bleu-primaire-dark: #004c99; /* Bleu foncé au survol */
-  --bleu-clair: #2c88bc;         /* Bleu d'origine (menu secondaire) */
+  --bleu-clair: #1f6f9e;         /* Menu secondaire (avant #2c88bc : contraste 3,9:1 → 5,5:1 avec le blanc) */
   --blanc: #ffffff;
   --gris-clair: #f8f9fa;
   --texte-sombre: #212529;
@@ -92,7 +92,7 @@ header {
 /* Indicateur de page active avec un fond élégant au lieu de grossir le texte */
 .navbarSection .nav-link:hover,
 .navbarSection .nav-link.active {
-  background-color: rgba(255, 255, 255, 0.25) !important; 
+  background-color: rgba(0, 0, 0, 0.25) !important; /* assombrit au lieu d'éclaircir : texte blanc lisible (8:1) */
   transform: translateY(-2px);
 }
 
