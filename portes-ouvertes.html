@@ -59,6 +59,12 @@
       <p class="lead text-muted mt-2">Inscrivez votre enfant pour découvrir l'École de Vélo</p>
     </div>
 
+    <!-- Bandeau hors période d'inscription : à retirer quand les inscriptions rouvrent (voir aussi le formulaire plus bas) -->
+    <div class="alert bg-white text-center shadow-sm mx-auto mb-5" style="max-width: 720px; border-left: 5px solid var(--bordeaux);">
+      <p class="fw-bold fs-5 mb-1" style="color: var(--bordeaux);"><i class="fa-solid fa-circle-info me-2" aria-hidden="true"></i>Inscriptions closes</p>
+      <p class="mb-0 text-dark">Les portes ouvertes de juin 2026 sont terminées. Prochaines portes ouvertes en 2027 : les dates seront annoncées sur cette page.</p>
+    </div>
+
     
 
     <div class="row justify-content-center mb-4 text-center">
@@ -78,7 +84,8 @@
       </a>
     </div>
 
-    <section id="formulaire" class="pt-5 border-top">
+    <!-- Formulaire masqué hors période d'inscription : pour le réactiver, mettre à jour les dates, retirer l'attribut « hidden » ci-dessous et le bandeau « Inscriptions closes » en haut de page -->
+    <section id="formulaire" class="pt-5 border-top" hidden>
       <div class="row justify-content-center mt-4">
         <div class="col-lg-8 col-md-10">
           <div class="card border-0 shadow-lg p-4 p-md-5 rounded-4 bg-light">
