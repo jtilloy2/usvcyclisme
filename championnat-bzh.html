@@ -984,7 +984,7 @@
           { name: "SARL Auguste & Pascal Maloeuvre", logo: "logo/sarl-maloeuvre.svg" },
           { name: "Belo Velo", logo: "logo/belo-velo.png" },
           { name: "Kotan", logo: "logo/KOTAN.png" },
-          { name: "CM Plomberie", logo: "logo/cm-plomberie.webp" },
+          { name: "CM Plomberie", logo: null }, // logo à fournir (logo/cm-plomberie.webp) : en attendant, le nom est affiché en texte
           { name: "Ferré Hôtels", logo: "logo/logoFerreHotel.webp" },
           { name: "BH Dépannage", logo: "logo/logoBHDEPANNAGE.png" },
           { name: "Le Télégramme", logo: "logo/Logo_du_Télégramme.jpg" }
@@ -1016,6 +1016,14 @@
 
     function createPartnerCardHTML(partner) {
       const safeName = partner.name.replace(/"/g, '&quot;');
+      // Partenaire sans logo (logo: null) : nom affiché en texte, sans requête d'image
+      if (!partner.logo) {
+        return `
+        <div class="partner-logo-box" title="${safeName}">
+          <span class="partner-fallback-text">${safeName}</span>
+        </div>
+      `;
+      }
       return `
         <div class="partner-logo-box" title="${safeName}">
           <img src="${partner.logo}" alt="${safeName}" 
